@@ -12,7 +12,7 @@ canvas{display:block}
 <canvas id="c" width="1080" height="1920"></canvas>
 <script src="data.js"></script>
 <script>
-const W=1080,H=1920,GY=1500,OFF=1.0;
+const W=1080,H=1920,GY=1500,OFF=1.0,MIR=true;
 const cv=document.getElementById('c'),g=cv.getContext('2d');
 const OL='#7E7A1E',OL2='#A6A23A',OLL='#D9D59A',INK='#3A2414',SUB='#8A6A50',BODY='#4A2814',FAR='#341b0c';
 const ST=DATA.st.map(x=>x+OFF),EN=DATA.en.map(x=>x+OFF),D=DATA.D;
@@ -116,7 +116,7 @@ function solve(p){const r=Math.PI/180,h=p.hip,ta=p.tor*r;
 function seg(x,a,b,w,col){x.strokeStyle=col;x.lineWidth=w;x.lineCap='round';x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()}
 function drawFig(p,X,s,alpha,opt={}){
  const S=solve(p);if(opt.hx)S.hc[0]+=opt.hx;const M=pt=>[X+pt[0]*s,GY-pt[1]*s];
- g.save();g.globalAlpha=alpha;
+ g.save();g.globalAlpha=alpha;if(MIR){g.translate(2*X,0);g.scale(-1,1)}
  const lw=w=>w*s;const foot=(ank,ang,col,w)=>{const r=Math.PI/180;seg(g,M(ank),M([ank[0]+40*Math.cos(ang*r),ank[1]+40*Math.sin(ang*r)]),lw(w),col)};
  // shadow
  if(!opt.noShadow){g.fillStyle='rgba(60,30,10,0.10)';g.beginPath();g.ellipse(X+(S.h[0]-20)*s,GY+4,120*s,12*s,0,0,7);g.fill()}
@@ -145,9 +145,9 @@ function drawFig(p,X,s,alpha,opt={}){
  for(const [[a,b],w] of na)seg(g,M(a),M(b),lw(w),BODY);
  {const pa=(p.pal===undefined?null:p.pal);if(pa!==null&&!(p.fin>0.5)){const r=Math.PI/180;const w0=S.AN[1];seg(g,M(w0),M([w0[0]+20*Math.cos(pa*r),w0[1]+20*Math.sin(pa*r)]),lw(24),BODY)}}
  if(p.fin>0.5){const r=Math.PI/180,pa=(p.pal||190)-22,w0=S.AN[1];seg(g,M(w0),M([w0[0]+14*Math.cos((pa+12)*r),w0[1]+14*Math.sin((pa+12)*r)]),lw(24),BODY);seg(g,M(w0),M([w0[0]+46*Math.cos(pa*r),w0[1]+46*Math.sin(pa*r)]),lw(10),BODY)}
- g.restore();return {S,M,HP,H:H_}}
+ g.restore();const Mo=pt=>{const m=M(pt);return MIR?[2*X-m[0],m[1]]:m};const mx=q=>MIR?[2*X-q[0],q[1]]:q;return {S,M:Mo,HP:mx(HP),H:mx(H_)}}
 function heartShape(x,y,r){g.beginPath();g.moveTo(x,y+r*0.9);g.bezierCurveTo(x-r*1.6,y-r*0.2,x-r*0.6,y-r*1.4,x,y-r*0.45);g.bezierCurveTo(x+r*0.6,y-r*1.4,x+r*1.6,y-r*0.2,x,y+r*0.9);g.fill()}
-function prayRug(X,s,a,len){g.save();g.globalAlpha=a;const x0=X-200*s,x1=X+150*s;g.fillStyle='#9E3A2E';g.beginPath();g.moveTo(x0+10,GY+2);g.lineTo(x1-10,GY+2);g.lineTo(x1,GY+14*s);g.lineTo(x0,GY+14*s);g.fill();
+function prayRug(X,s,a,len){g.save();g.globalAlpha=a;const x0=MIR?X-150*s:X-200*s,x1=MIR?X+200*s:X+150*s;g.fillStyle='#9E3A2E';g.beginPath();g.moveTo(x0+10,GY+2);g.lineTo(x1-10,GY+2);g.lineTo(x1,GY+14*s);g.lineTo(x0,GY+14*s);g.fill();
  g.strokeStyle='rgba(255,230,200,0.55)';g.lineWidth=2;for(let x=x0+20;x<x1-10;x+=26*s){g.beginPath();g.moveTo(x,GY+5);g.lineTo(x+8*s,GY+11*s);g.stroke()}g.restore()}
 
 // pose timeline
@@ -232,35 +232,35 @@ function drawIntro(t){const a=clamp((QUESTION+0.4-t)/0.5,0,1);if(a<=0)return;g.s
 function ring(cx,cy,r,p,col,a){if(p<=0)return;g.save();g.globalAlpha=a;g.strokeStyle=col;g.lineWidth=7;g.lineCap='round';g.beginPath();g.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+p*Math.PI*2);g.stroke();g.restore()}
 function drawOverlays(t,F,X){const st=stepAt(t);const S=F.S,M=F.M;
  // step1 qibla tag + heart
- if(st===1){const a=clamp((t-T0(38))/0.4,0,1)*clamp((STEPSTART[2]-t)/0.3,0,1);g.save();g.globalAlpha=a;g.fillStyle=OL;rr(150,930,190,64,32);g.fill();txt('القبلة',260,963,'900 36px Taj','#FFF8E6',a);
-  g.fillStyle='#FFF8E6';g.beginPath();g.moveTo(170,962);g.lineTo(192,948);g.lineTo(192,976);g.fill();g.restore()}
+ if(st===1){const a=clamp((t-T0(38))/0.4,0,1)*clamp((STEPSTART[2]-t)/0.3,0,1);g.save();g.globalAlpha=a;g.fillStyle=OL;rr(740,930,190,64,32);g.fill();txt('القبلة',820,963,'900 36px Taj','#FFF8E6',a);
+  g.fillStyle='#FFF8E6';g.beginPath();g.moveTo(910,962);g.lineTo(888,948);g.lineTo(888,976);g.fill();g.restore()}
  // step2 guides
  if(st===2){const a1=clamp((t-T0(54))/0.3,0,1)*clamp((T0(58)-t)/0.3,0,1);if(a1>0){g.save();g.globalAlpha=a1;g.setLineDash([10,8]);g.strokeStyle=OL;g.lineWidth=3;
-   const shY=M(S.sh)[1],earY=M(S.hc)[1];g.beginPath();g.moveTo(X-170,shY);g.lineTo(X+120,shY);g.stroke();g.beginPath();g.moveTo(X-170,earY);g.lineTo(X+120,earY);g.stroke();g.setLineDash([]);
-   txt('المنكبان',X+130,shY,'700 32px Taj',OL,a1,'right');txt('الأذنان',X+130,earY,'700 32px Taj',OL,clamp((t-T0(56))/0.3,0,1)*a1,'right');g.restore()}
-  const a2=clamp((t-T0(58))/0.3,0,1)*clamp((STEPSTART[3]-t)/0.3,0,1);if(a2>0){const H_=F.H;const tx=X-150,ty=GY+4;const pr=ease((t-T0(58))/0.8);g.save();g.globalAlpha=a2;g.setLineDash([6,10]);g.strokeStyle=OL;g.lineWidth=4;g.beginPath();g.moveTo(H_[0]-20,H_[1]+10);g.lineTo(lerp(H_[0]-20,tx,pr),lerp(H_[1]+10,ty,pr));g.stroke();g.setLineDash([]);
+   const shY=M(S.sh)[1],earY=M(S.hc)[1];g.beginPath();g.moveTo(X-120,shY);g.lineTo(X+170,shY);g.stroke();g.beginPath();g.moveTo(X-120,earY);g.lineTo(X+170,earY);g.stroke();g.setLineDash([]);
+   txt('المنكبان',X-130,shY,'700 32px Taj',OL,a1,'right');txt('الأذنان',X-130,earY,'700 32px Taj',OL,clamp((t-T0(56))/0.3,0,1)*a1,'right');g.restore()}
+  const a2=clamp((t-T0(58))/0.3,0,1)*clamp((STEPSTART[3]-t)/0.3,0,1);if(a2>0){const H_=F.H;const tx=X+150,ty=GY+4;const pr=ease((t-T0(58))/0.8);g.save();g.globalAlpha=a2;g.setLineDash([6,10]);g.strokeStyle=OL;g.lineWidth=4;g.beginPath();g.moveTo(H_[0]-20,H_[1]+10);g.lineTo(lerp(H_[0]-20,tx,pr),lerp(H_[1]+10,ty,pr));g.stroke();g.setLineDash([]);
    const gr=g.createRadialGradient(tx,ty,0,tx,ty,40);gr.addColorStop(0,'rgba(166,162,58,0.8)');gr.addColorStop(1,'rgba(166,162,58,0)');g.fillStyle=gr;g.beginPath();g.ellipse(tx,ty,48,16,0,0,7);g.fill();g.restore()}}
  // step6 back level + ring
- if(st===6){const a=clamp((t-T0(101))/0.3,0,1)*clamp((STEPSTART[7]-t)/0.3,0,1);if(a>0){const A=M(S.h),B=M(S.hc);g.save();g.globalAlpha=a;g.setLineDash([12,8]);g.strokeStyle=OL;g.lineWidth=4;g.beginPath();g.moveTo(A[0]+40,A[1]-48);g.lineTo(B[0]-50,A[1]-48);g.stroke();g.setLineDash([]);g.restore()}
-  const r=clamp((t-T0(109))/1.2,0,1);ring(X-60,GY-150,190,r,OL,clamp((STEPSTART[7]-t)/0.3,0,1))}
+ if(st===6){const a=clamp((t-T0(101))/0.3,0,1)*clamp((STEPSTART[7]-t)/0.3,0,1);if(a>0){const A=M(S.h),B=M(S.hc);g.save();g.globalAlpha=a;g.setLineDash([12,8]);g.strokeStyle=OL;g.lineWidth=4;g.beginPath();g.moveTo(A[0]-40,A[1]-48);g.lineTo(B[0]+50,A[1]-48);g.stroke();g.setLineDash([]);g.restore()}
+  const r=clamp((t-T0(109))/1.2,0,1);ring(X+60,GY-150,190,r,OL,clamp((STEPSTART[7]-t)/0.3,0,1))}
  // step8 seven points
- if(st===8||st===10){const pts=[[F.H[0]-14,GY-4,147],[M(S.AN[1])[0],GY-4,150],[M(S.AF[1])[0]+8,GY-4,150],[M(S.LN[0])[0],GY-4,151],[M(S.LF[0])[0]+8,GY-4,151],[M([S.p.aN[0]+40*Math.cos(S.p.fN*Math.PI/180),0])[0],GY-4,152],[M([S.p.aF[0]+40*Math.cos(S.p.fF*Math.PI/180),0])[0]+6,GY-4,152]];
+ if(st===8||st===10){const pts=[[F.H[0]+14,GY-4,147],[M(S.AN[1])[0],GY-4,150],[M(S.AF[1])[0]-8,GY-4,150],[M(S.LN[0])[0],GY-4,151],[M(S.LF[0])[0]-8,GY-4,151],[M([S.p.aN[0]+40*Math.cos(S.p.fN*Math.PI/180),0])[0],GY-4,152],[M([S.p.aF[0]+40*Math.cos(S.p.fF*Math.PI/180),0])[0]-6,GY-4,152]];
   const base=st===8?0:1;const fa=clamp((STEPSTART[st+1]-t)/0.3,0,1);
   pts.forEach((q,k)=>{const on=st===8?clamp((t-T0(q[2])-(k%2)*0.15)/0.25,0,1):clamp((t-STEPSTART[10]-0.6)/0.4,0,1);if(on<=0)return;const gr=g.createRadialGradient(q[0],q[1],0,q[0],q[1],26);gr.addColorStop(0,`rgba(214,190,60,${0.9*on*fa})`);gr.addColorStop(1,'rgba(214,190,60,0)');g.fillStyle=gr;g.beginPath();g.arc(q[0],q[1],26,0,7);g.fill();
    g.fillStyle=`rgba(126,122,30,${on*fa})`;g.beginPath();g.arc(q[0],q[1],7,0,7);g.fill();
    });
-  if(st===8){const lab=[['الجبهة مع الأنف',F.H[0]-14,147,265],['اليدان',M(S.AN[1])[0],150,478],['الركبتان',M(S.LN[0])[0]+4,151,650],['أطراف القدمين',M([S.p.aN[0]+40*Math.cos(S.p.fN*Math.PI/180),0])[0]+10,152,860]];lab.forEach(([l,x,ti,lx])=>{const on=clamp((t-T0(ti))/0.3,0,1)*fa;if(on<=0)return;g.save();g.globalAlpha=on;g.strokeStyle='rgba(126,122,30,0.55)';g.lineWidth=2.5;g.beginPath();g.moveTo(x,GY+10);g.lineTo(lx,GY+62);g.stroke();g.restore();txt(l,lx,GY+92,'900 32px Taj',OL,on)})}
-  if(st===8){const r=clamp((t-T0(154))/1.2,0,1);ring(X-40,GY-120,175,r,OL,fa)}}
+  if(st===8){const lab=[['الجبهة مع الأنف',F.H[0]+14,147,855],['اليدان',M(S.AN[1])[0],150,642],['الركبتان',M(S.LN[0])[0]-4,151,470],['أطراف القدمين',M([S.p.aN[0]+40*Math.cos(S.p.fN*Math.PI/180),0])[0]-10,152,260]];lab.forEach(([l,x,ti,lx])=>{const on=clamp((t-T0(ti))/0.3,0,1)*fa;if(on<=0)return;g.save();g.globalAlpha=on;g.strokeStyle='rgba(126,122,30,0.55)';g.lineWidth=2.5;g.beginPath();g.moveTo(x,GY+10);g.lineTo(lx,GY+62);g.stroke();g.restore();txt(l,lx,GY+92,'900 32px Taj',OL,on)})}
+  if(st===8){const r=clamp((t-T0(154))/1.2,0,1);ring(X+40,GY-120,175,r,OL,fa)}}
  // step9 feet highlight
  if(st===9){const f1=clamp((t-T0(168))/0.3,0,1)*clamp((T0(173)+0.2-t)/0.3,0,1),f2=clamp((t-T0(173))/0.3,0,1)*clamp((STEPSTART[10]-t)/0.3,0,1);
-  const L=M(S.p.aF),R=M(S.p.aN);if(f1>0){g.save();g.globalAlpha=f1;g.strokeStyle=OL;g.lineWidth=5;g.beginPath();g.ellipse(L[0]+30,L[1]-4,62,26,0,0,7);g.stroke();txt('اليسرى مفروشة',L[0]+30,GY+70,'900 34px Taj',OL,f1);g.restore()}
-  if(f2>0){g.save();g.globalAlpha=f2;g.strokeStyle=OL;g.lineWidth=5;g.beginPath();g.ellipse(R[0],R[1]+12,34,58,0,0,7);g.stroke();txt('اليمنى منصوبة',R[0]+40,GY+70,'900 34px Taj',OL,f2);g.restore()}}
+  const L=M(S.p.aF),R=M(S.p.aN);if(f1>0){g.save();g.globalAlpha=f1;g.strokeStyle=OL;g.lineWidth=5;g.beginPath();g.ellipse(L[0]-30,L[1]-4,62,26,0,0,7);g.stroke();txt('اليسرى مفروشة',L[0]-30,GY+70,'900 34px Taj',OL,f1);g.restore()}
+  if(f2>0){g.save();g.globalAlpha=f2;g.strokeStyle=OL;g.lineWidth=5;g.beginPath();g.ellipse(R[0],R[1]+12,34,58,0,0,7);g.stroke();txt('اليمنى منصوبة',R[0]-40,GY+70,'900 34px Taj',OL,f2);g.restore()}}
  // step11 mini rakah row on floor
  if(st===11){const a=clamp((t-T0(198))/0.4,0,1)*clamp((STEPSTART[12]-t)/0.3,0,1);if(a>0){const seq=['CHEST','RUKU','CHEST','SUJUD','JALSA','SUJUD'];const xs=[930,780,630,480,330,180];
    seq.forEach((n,k)=>{const ak=a*clamp((t-T0(198)-k*0.22)/0.3,0,1);if(ak<=0)return;g.save();g.translate(0,330);drawFig(POS[n],xs[k],0.30,ak,{noShadow:1});g.restore();if(k<5){const ax=xs[k]-78,ay=GY+250;g.save();g.globalAlpha=ak;g.strokeStyle=OL;g.lineWidth=5;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(ax+12,ay-12);g.lineTo(ax,ay);g.lineTo(ax+12,ay+12);g.stroke();g.restore()}});
    txt('ركعة كالأولى',560,GY+380,'900 38px Taj',OL,a)}}
  // step13 ring at salah upon prophet
- if(st===13){const r=clamp((t-T0(231))/1.0,0,1);ring(X-20,GY-210,170,r,OL,clamp((T0(238)-t)/0.4,0,1)*0.8)}
+ if(st===13){const r=clamp((t-T0(231))/1.0,0,1);ring(X+20,GY-210,170,r,OL,clamp((T0(238)-t)/0.4,0,1)*0.8)}
  // step14 taslim arcs
  if(st===14){for(const [ti,x,lab,yy] of [[263,540,'التسليمة الأولى عن اليمين',0],[269,540,'والثانية عن الشمال',72]]){const a=clamp((t-T0(ti))/0.3,0,1)*clamp((CLOSE0-t)/0.3,0,1);if(a<=0)continue;g.save();g.globalAlpha=a;g.font='900 32px Taj';const w=g.measureText(lab).width+44;g.fillStyle=OL;rr(x-w/2,GY+70+yy,w,58,29);g.fill();g.restore();txt(lab,x,GY+100+yy,'900 32px Taj','#FFF8E6',a)}}
 }
