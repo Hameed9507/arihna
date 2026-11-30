@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Taj;font-weight:900;src:url(fonts/tajawal-arabic-900-normal.woff2)}
+@font-face{font-family:Taj;font-weight:700;src:url(fonts/tajawal-arabic-700-normal.woff2)}
+@font-face{font-family:Kufi;font-weight:900;src:url(fonts/noto-kufi-arabic-arabic-900-normal.woff2)}
+@font-face{font-family:Amiri;font-weight:700;src:url(fonts/amiri-arabic-700-normal.woff2)}
+@font-face{font-family:Amiri;font-weight:400;src:url(fonts/amiri-arabic-400-normal.woff2)}
+html,body{margin:0;background:#000}canvas{display:block}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="data.js"></script>
+<script>
+const W=1080,H=1920,GY=1500,OFF=1.0;
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const IN='#2E8B57',IN2='#7DBE98',INL='#CDE8D7',INK='#3A2414',SUB='#7A6656',BODY='#4A2814',FAR='#341b0c';
+const ST=DATA.st.map(x=>x+OFF),EN=DATA.en.map(x=>x+OFF),D=DATA.D;
+const VEND=EN[EN.length-1];
+const T0=i=>ST[i];
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=clamp(x,0,1);return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
+const eob=x=>{x=clamp(x,0,1);const c1=1.5,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const lerp=(a,b,t)=>a+(b-a)*t;
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const ORD=['','الأول','الثاني','الثالث','الرابع','الخامس','السادس'];
+function rng(s){return function(){s=(s*16807)%2147483647;return s/2147483647}}
+// ---------- FIGURE ----------
+const LEN={tor:165,ua:92,fa:88,th:128,sh:122,neck:50,hr:38};
+const POS={
+ DOWN:{hip:[3,264],tor:90,ht:0,hN:[-4,230],hF:[2,232],eb:1,aN:[0,14],aF:[8,14],kb:-1,fN:180,fF:180,fin:0,pal:-90},
+ CHEST:{hip:[3,264],tor:90,ht:0,hN:[-50,384],hF:[-46,378],eb:1,aN:[0,14],aF:[8,14],kb:-1,fN:180,fF:180,fin:0,pal:150},
+ TAKBIR:{hip:[3,264],tor:90,ht:0,hN:[-44,466],hF:[-36,470],eb:1,aN:[0,14],aF:[8,14],kb:-1,fN:180,fF:180,fin:0,pal:90},
+ RUKU:{hip:[30,263],tor:180,ht:0,hN:null,hF:null,eb:1,aN:[2,14],aF:[10,14],kb:-1,fN:180,fF:180,fin:0,rk:1,pal:-90},
+ SUJUD:{hip:[40,150],tor:202,ht:43,hN:[-90,6],hF:[-84,6],eb:1,arm:0.8,aN:[150,40],aF:[158,40],kb:-1,fN:-95,fF:-95,fin:0,pal:180},
+ JALSA:{hip:[30,68],tor:92,ht:0,hN:[-62,58],hF:[-56,56],eb:1,kN:[-90,24],kF:[-86,18],aN:[30,40],aF:[38,16],kb:-1,fN:-95,fF:0,fin:0,pal:200},
+ TASH:{hip:[30,68],tor:92,ht:0,hN:[-62,58],hF:[-56,56],eb:1,kN:[-90,24],kF:[-86,18],aN:[30,40],aF:[38,16],kb:-1,fN:-95,fF:0,fin:1,pal:200},
+ TAWA:{hip:[40,42],tor:93,ht:0,hN:[-55,50],hF:[-49,48],eb:1,kN:[-90,22],kF:[-84,16],aN:[30,38],aF:[22,12],kb:-1,fN:-92,fF:0,fin:1,tw:1,pal:189},
+ TAWA0:{hip:[40,42],tor:93,ht:0,hN:[-55,50],hF:[-49,48],eb:1,kN:[-90,22],kF:[-84,16],aN:[30,38],aF:[22,12],kb:-1,fN:-92,fF:0,fin:0,tw:1,pal:189},
+};
+function precompute(){for(const k in POS){const p=POS[k];if(!p.kN){p.kN=ik(p.hip,p.aN,LEN.th,LEN.sh,p.kb)[0];p.kF=ik([p.hip[0]+4,p.hip[1]],p.aF,LEN.th,LEN.sh,p.kb)[0]}}}
+function ik(P0,T,a,b,bend){const dx=T[0]-P0[0],dy=T[1]-P0[1];let d=Math.hypot(dx,dy);d=clamp(d,Math.abs(a-b)+1,a+b-0.5);
+ const base=Math.atan2(dy,dx),al=Math.acos(clamp((a*a+d*d-b*b)/(2*a*d),-1,1));const j=[P0[0]+a*Math.cos(base+bend*al),P0[1]+a*Math.sin(base+bend*al)];
+ const ang=Math.atan2(T[1]-j[1],T[0]-j[0]);return [j,[j[0]+b*Math.cos(ang),j[1]+b*Math.sin(ang)]]}
+function mixPose(A,B,t){const o={};for(const k in B){const a=A[k],b=B[k];
+ if(Array.isArray(b)&&Array.isArray(a))o[k]=[lerp(a[0],b[0],t),lerp(a[1],b[1],t)];else if(typeof b==='number'&&typeof a==='number')o[k]=lerp(a,b,t);else o[k]=t<.5?a:b}
+ for(const k in A)if(!(k in o))o[k]=t<.5?A[k]:0;const aa=A.arm||1,bb=B.arm||1;o.arm=lerp(aa,bb,t);if(typeof A.pal==='number'&&typeof B.pal==='number')o.pal=lerp(A.pal,B.pal,t);return o}
+function solve(p){const r=Math.PI/180,h=p.hip,ta=p.tor*r;
+ const neck=[h[0]+LEN.tor*Math.cos(ta),h[1]+LEN.tor*Math.sin(ta)];
+ const sh=[h[0]+(LEN.tor-16)*Math.cos(ta),h[1]+(LEN.tor-16)*Math.sin(ta)];
+ const hc=[neck[0]+LEN.neck*Math.cos(ta+p.ht*r),neck[1]+LEN.neck*Math.sin(ta+p.ht*r)];
+ const LN=[p.kN,p.aN],LF=[p.kF,p.aF];
+ let hN=p.hN,hF=p.hF;const am=p.arm||1;if(!hN){const f=(k,o)=>{const dx=k[0]+o-sh[0],dy=k[1]-sh[1];const d=Math.hypot(dx,dy);const L=Math.min(d,178);return [sh[0]+dx/d*L,sh[1]+dy/d*L]};hN=f(LN[0],-14);hF=f(LF[0],-10)}
+ const AN=ik(sh,hN,LEN.ua*am,LEN.fa*am,p.eb),AF=ik([sh[0]+4,sh[1]],hF,LEN.ua*am,LEN.fa*am,p.eb);
+ return {h,neck,sh,hc,LN,LF,AN,AF,p}}
+function seg(x,a,b,w,col){x.strokeStyle=col;x.lineWidth=w;x.lineCap='round';x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()}
+function drawFig(p,X,s,alpha,opt={}){
+ const S=solve(p);if(opt.hx)S.hc[0]+=opt.hx;const M=pt=>[X+pt[0]*s,GY-pt[1]*s];
+ g.save();g.globalAlpha=alpha;
+ const lw=w=>w*s;const foot=(ank,ang,col,w)=>{const r=Math.PI/180;seg(g,M(ank),M([ank[0]+40*Math.cos(ang*r),ank[1]+40*Math.sin(ang*r)]),lw(w),col)};
+ // shadow
+ if(!opt.noShadow){g.fillStyle='rgba(60,30,10,0.10)';g.beginPath();g.ellipse(X+(S.h[0]-20)*s,GY+4,120*s,12*s,0,0,7);g.fill()}
+ const edge='rgba(250,236,218,0.95)';
+ // far arm, far leg
+ seg(g,M(S.LF[0]),M(p.aF),lw(36),FAR);seg(g,M([S.h[0]+4,S.h[1]]),M(S.LF[0]),lw(42),FAR);foot(p.aF,p.fF,FAR,22);
+ seg(g,M([S.sh[0]+4,S.sh[1]]),M(S.AF[0]),lw(30),FAR);seg(g,M(S.AF[0]),M(S.AF[1]),lw(26),FAR);
+ // torso
+ seg(g,M(S.h),M(S.neck),lw(60),BODY);{const m=[S.h[0]+0.35*(S.neck[0]-S.h[0]),S.h[1]+0.35*(S.neck[1]-S.h[1])];seg(g,M(m),M(S.neck),lw(76),BODY)}
+ // head
+ const H_=M(S.hc);g.fillStyle=BODY;g.beginPath();g.arc(H_[0],H_[1],LEN.hr*s,0,7);g.fill();
+ // near leg with light edge
+ const nl=[[ [S.h,S.LN[0]],46 ],[[S.LN[0],p.aN],40]];
+ for(const [[a,b],w] of nl)seg(g,M(a),M(b),lw(w+5),edge);
+ {const r=Math.PI/180;seg(g,M(p.aN),M([p.aN[0]+40*Math.cos(p.fN*r),p.aN[1]+40*Math.sin(p.fN*r)]),lw(27),edge)}
+ for(const [[a,b],w] of nl)seg(g,M(a),M(b),lw(w),BODY);foot(p.aN,p.fN,BODY,22);
+ // heart
+ const ta=p.tor*Math.PI/180;const hp=[S.h[0]+0.7*LEN.tor*Math.cos(ta)+(-22)*Math.cos(ta-Math.PI/2)*-1,S.h[1]+0.7*LEN.tor*Math.sin(ta)+(-22)*Math.sin(ta-Math.PI/2)*-1];
+ const HP=M(hp);const hg=(opt.heart||0);
+ const rad=(26+hg*40)*s;const gr=g.createRadialGradient(HP[0],HP[1],0,HP[0],HP[1],rad);gr.addColorStop(0,'rgba(255,211,122,'+(0.75+hg*0.25)+')');gr.addColorStop(1,'rgba(255,211,122,0)');
+ g.fillStyle=gr;g.beginPath();g.arc(HP[0],HP[1],rad,0,7);g.fill();
+ g.fillStyle='#FFD37A';heartShape(HP[0],HP[1],(7+hg*3)*s);
+ // near arm with edge
+ const na=[[[S.sh,S.AN[0]],34],[[S.AN[0],S.AN[1]],30]];
+ for(const [[a,b],w] of na)seg(g,M(a),M(b),lw(w+5),edge);
+ for(const [[a,b],w] of na)seg(g,M(a),M(b),lw(w),BODY);
+ {const pa=(p.pal===undefined?null:p.pal);if(pa!==null&&!(p.fin>0.5)){const r=Math.PI/180;const w0=S.AN[1];seg(g,M(w0),M([w0[0]+20*Math.cos(pa*r),w0[1]+20*Math.sin(pa*r)]),lw(24),BODY)}}
+ if(p.fin>0.5){const r=Math.PI/180,pa=(p.pal||190)-22,w0=S.AN[1];seg(g,M(w0),M([w0[0]+14*Math.cos((pa+12)*r),w0[1]+14*Math.sin((pa+12)*r)]),lw(24),BODY);seg(g,M(w0),M([w0[0]+46*Math.cos(pa*r),w0[1]+46*Math.sin(pa*r)]),lw(10),BODY)}
+ g.restore();return {S,M,HP,H:H_}}
+function heartShape(x,y,r){g.beginPath();g.moveTo(x,y+r*0.9);g.bezierCurveTo(x-r*1.6,y-r*0.2,x-r*0.6,y-r*1.4,x,y-r*0.45);g.bezierCurveTo(x+r*0.6,y-r*1.4,x+r*1.6,y-r*0.2,x,y+r*0.9);g.fill()}
+function prayRug(X,s,a,len){g.save();g.globalAlpha=a;const x0=X-200*s,x1=X+150*s;g.fillStyle='#9E3A2E';g.beginPath();g.moveTo(x0+10,GY+2);g.lineTo(x1-10,GY+2);g.lineTo(x1,GY+14*s);g.lineTo(x0,GY+14*s);g.fill();
+ g.strokeStyle='rgba(255,230,200,0.55)';g.lineWidth=2;for(let x=x0+20;x<x1-10;x+=26*s){g.beginPath();g.moveTo(x,GY+5);g.lineTo(x+8*s,GY+11*s);g.stroke()}g.restore()}
+// ---------- TEXT ----------
+function fitFont(lines,font,max){g.font=font;let m=0;for(const l of lines){m=Math.max(m,g.measureText(l).width)}return m>max?max/m:1}
+function wordsW(idx,font){g.font=font;const sp=g.measureText(' ').width;const ws=idx.map(i=>g.measureText(disp(i)).width);return {ws,sp,tot:ws.reduce((a,b)=>a+b,0)+sp*(idx.length-1)}}
+function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function txt(s,x,y,font,col,a=1,align='center'){g.save();g.globalAlpha=g.globalAlpha*a;g.font=font;g.fillStyle=col;g.textAlign=align;g.textBaseline='middle';g.direction='rtl';g.fillText(s,x,y);g.restore()}
+function badge(s,x,y,a,fs=40,fill=IN,col='#FFFFFF'){if(a<=0)return;g.save();g.globalAlpha=a;g.font=`900 ${fs}px Taj`;const w=g.measureText(s).width+fs*1.1;g.fillStyle=fill;rr(x-w/2,y-fs*0.78,w,fs*1.56,fs*0.78);g.fill();g.restore();txt(s,x,y+2,`900 ${fs}px Taj`,col,a)}
+function drawPage(p,t,y0){
+ const fade=clamp((t-p.t0)/0.25,0,1)*clamp((p.t1+0.05-t)/0.25,0,1);if(fade<=0)return 0;
+ const isD=p.k==='d';const fs=isD?(p.small?76:86):(p.big?82:68);const lh=isD?(p.small?102:116):(p.big?114:98);
+ const font=isD?`700 ${fs}px Amiri`:`900 ${fs}px Taj`;
+ let sc=1;for(const L of p.L){const m=wordsW(L,font);if(m.tot>(isD?840:900))sc=Math.min(sc,(isD?840:900)/m.tot)}
+ const fsz=fs*sc,F=isD?`700 ${fsz}px Amiri`:`900 ${fsz}px Taj`;
+ const hgt=p.L.length*lh*sc;
+ g.save();g.globalAlpha=fade;
+ if(isD){const cw=940,ch=hgt+70,cx=(W-cw)/2,cy=y0-20;g.shadowColor='rgba(40,55,65,0.16)';g.shadowBlur=30;g.shadowOffsetY=8;g.fillStyle='#FFFDF8';rr(cx,cy,cw,ch,28);g.fill();g.shadowColor='transparent';g.strokeStyle=IN;g.lineWidth=3;rr(cx,cy,cw,ch,28);g.stroke()}
+ g.textBaseline='middle';g.direction='rtl';
+ p.L.forEach((L,li)=>{const m=wordsW(L,F);let x=W/2+m.tot/2;const y=y0+(isD?35:0)+li*lh*sc+lh*sc/2;
+  if(p.ayah){const xr=W/2+m.tot/2+26,xl=W/2-m.tot/2-26,ba=clamp((t-ST[L[0]]+0.08)/0.12,0,1);g.save();g.globalAlpha=fade*ba;g.strokeStyle=IN;g.lineWidth=5;g.lineCap='round';g.beginPath();g.arc(xr-30,y,40,-0.95,0.95);g.stroke();g.beginPath();g.arc(xl+30,y,40,Math.PI-0.95,Math.PI+0.95);g.stroke();g.restore();g.globalAlpha=fade}
+  L.forEach((i,k)=>{const st=ST[i]-0.08;const a=clamp((t-st)/0.12,0,1);const w=m.ws[k];
+   if(a>0){g.globalAlpha=fade*a;const kk=(p.key||[]).includes(i);g.fillStyle=kk?IN:(isD?'#4A2C14':INK);g.font=F;g.textAlign='right';g.fillText(disp(i),x,y+(1-a)*10)}
+   x-=w+m.sp});
+ });
+ g.restore();return hgt+(isD?70:0)}
+
+// ================= EPISODE 12: صلاة المريض =================
+// ---------- extra poses (figure faces left before mirroring; x<0 is forward) ----------
+POS.BENT=Object.assign({},POS.CHEST,{tor:110,ht:10,hN:[-95,375],hF:[-91,369]});
+POS.CANE=Object.assign({},POS.CHEST,{tor:97,ht:4,hN:[-78,250],hF:[-62,380],pal:-90});
+POS.IMA_ST=Object.assign({},POS.CHEST,{tor:107,ht:24,hN:null,hF:null,pal:-90});
+POS.SIT={hip:[30,62],tor:92,ht:0,hN:[-62,56],hF:[-56,54],eb:1,kN:[-90,22],kF:[-86,16],aN:[30,36],aF:[38,14],kb:-1,fN:0,fF:0,fin:0,pal:200};
+POS.IMA_SIT=Object.assign({},POS.JALSA,{tor:126,ht:24,hN:[-72,60],hF:[-66,58]});
+POS.TARB={hip:[40,40],tor:92,ht:0,hN:[-12,160],hF:[-8,154],eb:1,kN:[-80,30],kF:[-72,36],aN:[-6,14],aF:[-38,16],kb:-1,fN:-8,fF:180,fin:0,pal:150};
+POS.TARB_RK=Object.assign({},POS.TARB,{tor:116,ht:14,hN:[-80,42],hF:[-72,48],pal:-90});
+POS.TARB_SJ=Object.assign({},POS.TARB,{tor:138,ht:26,hN:[-82,40],hF:[-74,46],pal:-90});
+POS.SUJ=Object.assign({},POS.SUJUD);
+POS.SIDE=Object.assign({},POS.CHEST,{aN:[12,22],aF:[18,22],hN:[-52,384],hF:[-48,378]});
+// ---------- timing helpers ----------
+const ORDF=['','الأولى','الثانية','الثالثة','الرابعة'],ORDM=['','الأول','الثاني','الثالث'];
+const GOLD='#E0A93B',GOLDL='#F6D58E';
+// ---------- PAGES ----------
+const P=[];
+function pg(k,L,o={}){P.push(Object.assign({k,L},o))}
+const R=(a,b)=>{const r=[];for(let i=a;i<=b;i++)r.push(i);return r};
+pg('t',[R(0,3),R(4,6),R(7,11),R(12,16)],{step:0,key:[1,2,3,15]});
+pg('d',[R(17,18),R(19,22),R(23,27)],{step:0,key:[18,22,27],src:'رواه البخاري',srcAt:27});
+pg('t',[R(28,30),R(31,32)],{step:0,key:[31,32],big:1,src:'كما رتّبها الشيخ ابن باز',srcAt:32});
+pg('t',[[33],R(34,36),R(37,38)],{step:1,key:[33,36]});
+pg('t',[R(39,40),R(41,44),R(45,46)],{step:1,key:[40,44,46],src:'فتوى «كيف يصلي المريض» للشيخ ابن عثيمين',srcAt:46});
+pg('t',[R(47,50),R(51,55)],{step:1,key:[53,55]});
+pg('t',[R(56,59)],{step:1,key:[57,59],big:1});
+pg('t',[R(60,63),R(64,65),R(66,67)],{step:1,key:[64,65,66,67],src:'أحكام صلاة المريض وطهارته للشيخ ابن باز',srcAt:67});
+pg('t',[[68],R(69,72),R(73,77)],{step:2,key:[68,77]});
+pg('t',[R(78,80),R(81,83),R(84,86)],{step:2,key:[83],src:'فتاوى نور على الدرب للشيخ ابن باز',srcAt:86});
+pg('t',[R(87,88),R(89,91),R(92,93)],{step:2,key:[88,91]});
+pg('t',[R(94,96),R(97,100)],{step:2,key:[95,98]});
+pg('t',[R(101,104),R(105,107)],{step:2,key:[102,104],src:'فتاوى نور على الدرب للشيخ ابن باز',srcAt:107});
+pg('t',[[108],R(109,112),R(113,115),R(116,117)],{step:3,key:[108,115,117]});
+pg('t',[R(118,121),R(122,123)],{step:3,key:[118,123]});
+pg('t',[[124],R(125,127)],{step:4,key:[124]});
+pg('t',[R(128,131),R(132,134)],{step:4,key:[131,134],src:'فتاوى نور على الدرب للشيخ ابن باز',srcAt:134});
+pg('t',[R(135,139),R(140,141)],{step:4,key:[138,140,141]});
+pg('t',[R(142,145),R(146,147)],{step:4,key:[142,145],src:'أحكام صلاة المريض وطهارته للشيخ ابن باز',srcAt:147});
+pg('t',[R(148,151)],{step:4,key:[150,151]});
+pg('t',[R(152,154),R(155,158),R(159,160),R(161,164)],{step:4,key:[154,160,164],src:'فتوى «كيف يصلي المريض» للشيخ ابن عثيمين',srcAt:164});
+pg('t',[R(165,166)],{step:5,key:[165,166],big:1,head:1});
+pg('t',[R(167,171),R(172,175),R(176,179)],{step:5,key:[168,174,177]});
+pg('t',[R(180,181),R(182,185),R(186,190),R(191,193)],{step:6,key:[181,185,193]});
+pg('t',[R(194,195)],{step:6,big:1});
+pg('d',[R(196,199)],{step:6,key:[199],src:'سورة التغابن ١٦',srcAt:199,ayah:1});
+pg('t',[R(200,202),R(203,207)],{step:7,key:[203,207]});
+pg('t',[R(208,211),R(212,214)],{step:7,key:[208,210,211,213,214]});
+pg('t',[R(215,216),R(217,220)],{step:7,key:[216,218]});
+pg('t',[R(221,223),R(224,226),[227]],{step:8,key:[227]});
+pg('t',[R(228,234)],{step:8});
+pg('d',[R(235,237),R(238,239),R(240,242),R(243,245),R(246,247)],{step:8,key:[240,242,246,247],small:1,src:'رواه البخاري',srcAt:247});
+const CARD0=ST[248]-0.25;
+P.forEach((p,i)=>{p.first=p.L[0][0];p.last=p.L[p.L.length-1].slice(-1)[0];p.t0=ST[p.first]-0.2});
+P.forEach((p,i)=>{p.t1=i<P.length-1?P[i+1].t0:CARD0});
+const NS=8;
+const STEPSTART=[];for(let s=1;s<=NS;s++){STEPSTART[s]=P.find(p=>p.step===s).t0+0.2}
+const TAN0=ST[167]-0.2; // first tanbih counter
+const QUESTION=T0(28), TOTAL=EN[258]+3.0;
+const AYAH={196:'فَاتَّقُوا',197:'اللَّهَ',198:'مَا',199:'اسْتَطَعْتُمْ'};
+const disp=i=>AYAH[i]||D[i];
+function stepAt(t){let s=0;for(let k=1;k<=NS;k++)if(t>=STEPSTART[k]-0.2)s=k;return s}
+
+// ---------- generic placement of the figure ----------
+function figAt(p,cx,cy,s,o={}){g.save();g.translate(cx,cy);if(o.rot)g.rotate(o.rot);if(o.mirror)g.scale(-1,1);g.translate(0,(o.base||250)*s-GY);const r=drawFig(p,0,s,o.a===undefined?1:o.a,Object.assign({noShadow:1},o));g.restore();return r}
+// supine body seen from above: head at bottom, feet up (toward the qibla)
+function frontFig(cx,cy,s,a,heart=0,nod=0){if(a<=0)return;g.save();g.globalAlpha=a;g.translate(cx,cy);g.scale(s,s);
+ const edge='rgba(250,236,218,0.95)';
+ const L=(x0,y0,x1,y1,w)=>{seg(g,[x0,y0],[x1,y1],w,BODY)},E=(x0,y0,x1,y1,w)=>{seg(g,[x0,y0],[x1,y1],w+6,edge)};
+ // legs
+ for(const sd of [-1,1]){E(sd*24,-30,sd*27,-238,42);}
+ for(const sd of [-1,1]){L(sd*24,-30,sd*27,-238,42);g.fillStyle=BODY;g.beginPath();g.ellipse(sd*29,-252,14,22,0,0,7);g.fill()}
+ // torso
+ seg(g,[0,-30],[0,128],98,BODY);seg(g,[-40,120],[40,120],40,BODY);
+ // head (pillow side), slight nod = head shortens toward chest
+ g.fillStyle=BODY;g.beginPath();g.ellipse(0,190-nod*10,40,40-nod*6,0,0,7);g.fill();
+ seg(g,[0,140],[0,170],34,BODY);
+ // heart
+ const hg=heart;const rad=26+hg*46;const gr=g.createRadialGradient(-14,64,0,-14,64,rad);gr.addColorStop(0,'rgba(255,211,122,'+(0.75+hg*0.25)+')');gr.addColorStop(1,'rgba(255,211,122,0)');g.fillStyle=gr;g.beginPath();g.arc(-14,64,rad,0,7);g.fill();g.fillStyle='#FFD37A';heartShape(-14,64,7+hg*3);
+ // arms: right over left on the chest
+ for(const sd of [-1,1]){E(sd*58,128,sd*70,40,30);E(sd*70,40,-sd*6,84,26)}
+ for(const sd of [-1,1]){L(sd*58,128,sd*70,40,30);L(sd*70,40,-sd*6,84,26)}
+ g.restore()}
+function kaaba(x,y,a,s=1){if(a<=0)return;g.save();g.globalAlpha=a;g.translate(x,y);g.scale(s,s);
+ g.fillStyle='rgba(0,0,0,0.10)';g.beginPath();g.ellipse(4,44,58,10,0,0,7);g.fill();
+ g.fillStyle='#3A322C';g.beginPath();g.moveTo(-44,-26);g.lineTo(-20,-44);g.lineTo(52,-44);g.lineTo(28,-26);g.closePath();g.fill();
+ g.fillStyle='#1F1A17';g.fillRect(-44,-26,72,70);g.fillStyle='#2C2521';g.beginPath();g.moveTo(28,-26);g.lineTo(52,-44);g.lineTo(52,26);g.lineTo(28,44);g.closePath();g.fill();
+ g.fillStyle='#C9A24A';g.fillRect(-44,-12,72,9);g.beginPath();g.moveTo(28,-12);g.lineTo(52,-30);g.lineTo(52,-21);g.lineTo(28,-3);g.closePath();g.fill();
+ g.fillRect(-2,8,14,30);g.restore();
+ txt('القبلة',x-(60*s+62),y,'900 34px Taj',SUB,a)}
+function dashArrow(x0,y0,x1,y1,a){if(a<=0)return;g.save();g.globalAlpha=a;g.strokeStyle=IN;g.lineWidth=5;g.setLineDash([14,12]);g.lineCap='round';g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.setLineDash([]);
+ const an=Math.atan2(y1-y0,x1-x0);g.fillStyle=IN;g.beginPath();g.moveTo(x1+8*Math.cos(an),y1+8*Math.sin(an));g.lineTo(x1-20*Math.cos(an-0.5),y1-20*Math.sin(an-0.5));g.lineTo(x1-20*Math.cos(an+0.5),y1-20*Math.sin(an+0.5));g.fill();g.restore()}
+
+// ---------- SYMBOL: four circles of light on a golden thread ----------
+const CIRC_I=[[835,1250],[620,1250],[405,1250],[190,1250]], CIRC_C=[[840,903],[640,903],[440,903],[240,903]];
+const CIRC_APPEAR=[ST[18],ST[22],ST[27],ST[31]];
+function circLayout(t){const u=ease((t-(STEPSTART[1]-0.9))/0.9);return CIRC_I.map((p,k)=>[lerp(p[0],CIRC_C[k][0],u),lerp(p[1],CIRC_C[k][1],u),lerp(88,45,u)])}
+function circIcon(k,cx,cy,r,on){const s=r/88;
+ if(k===0)figAt(POS.CHEST,cx,cy+4*s,0.25*s,{mirror:1,base:258,a:1});
+ else if(k===1)figAt(POS.TARB,cx-4*s,cy+10*s,0.36*s,{mirror:1,base:150,a:1});
+ else if(k===2){g.save();g.fillStyle='rgba(255,255,255,0.8)';rr(cx+44*s,cy-22*s,22*s,44*s,9*s);g.fill();g.restore();figAt(POS.SIDE,cx-8*s,cy+12*s,0.24*s,{rot:Math.PI/2,base:250,a:1})}
+ else {g.save();g.fillStyle='rgba(255,255,255,0.8)';rr(cx-24*s,cy+46*s,48*s,20*s,9*s);g.fill();g.restore();frontFig(cx,cy+4*s,0.24*s,1)}}
+function litAt(k,t){return k<4?(t>=STEPSTART[k+1]-0.1):false}
+function drawCircles(t,a,allLit=false){if(a<=0)return;const C=circLayout(t);const s=stepAt(t);
+ g.save();g.globalAlpha=a;
+ // thread
+ const th=allLit?1:clamp((t-ST[32])/0.7,0,1);
+ if(th>0){g.strokeStyle=GOLD;g.lineWidth=5;g.lineCap='round';g.beginPath();for(let k=0;k<3;k++){const A=C[k],B=C[k+1];const n=24;for(let j=0;j<=n;j++){const u=j/n;if((k+u)/3>th)break;const x=lerp(A[0],B[0],u)+Math.sin(u*Math.PI)*8*(k%2?-1:1)*(1-Math.abs(A[1]-B[1])/400+0.3),y=lerp(A[1],B[1],u)+Math.sin(u*Math.PI)*10;(k===0&&j===0)?g.moveTo(x,y):g.lineTo(x,y)}}g.stroke()}
+ g.restore();
+ for(let k=0;k<4;k++){const ap=allLit?1:clamp((t-CIRC_APPEAR[k]+0.1)/0.35,0,1);if(ap<=0)continue;const [x,y,r0]=C[k];const pop=allLit?1:eob(ap);const lit=allLit||litAt(k,t);
+  const act=(!allLit&&s===k+1)?1:0;const r=r0*pop*(1+0.10*act);
+  const glow=lit?(act?1:(s>=5||allLit?0.55+0.25*Math.abs(Math.sin(t*2.2+k)):0.45)):0;
+  g.save();g.globalAlpha=a*clamp(ap*2,0,1);
+  if(glow>0){const gr=g.createRadialGradient(x,y,r*0.6,x,y,r*1.9);gr.addColorStop(0,`rgba(246,200,110,${0.55*glow})`);gr.addColorStop(1,'rgba(246,200,110,0)');g.fillStyle=gr;g.beginPath();g.arc(x,y,r*1.9,0,7);g.fill()}
+  g.fillStyle=lit?'#FFF8EA':'rgba(255,255,255,0.75)';g.beginPath();g.arc(x,y,r,0,7);g.fill();
+  g.strokeStyle=lit?GOLD:'rgba(46,139,87,0.45)';g.lineWidth=lit?6:4;g.beginPath();g.arc(x,y,r,0,7);g.stroke();
+  g.beginPath();g.arc(x,y,r-4,0,7);g.clip();circIcon(k,x,y,r,lit);g.restore();
+  // ordinal under the circle in the intro layout
+  const u=ease((t-(STEPSTART[1]-0.9))/0.9);if(!allLit&&u<1){txt(['قائمًا','قاعدًا','على جنب','؟'][k],x,y+r+44,'900 40px Taj',k===3&&t>=ST[32]?IN:INK,a*ap*(1-u))}
+  if(k===3&&!allLit&&u<1&&t<ST[32]){}
+ }}
+
+// ---------- props ----------
+function cane(F,a){if(a<=0)return;const w=F.M(F.S.AN[1]);g.save();g.globalAlpha=a;seg(g,[w[0]-4,w[1]-14],[w[0]-18,GY-2],12,'#8A5A2E');g.strokeStyle='#8A5A2E';g.lineWidth=12;g.lineCap='round';g.beginPath();g.arc(w[0]+10,w[1]-14,14,Math.PI,Math.PI*1.9);g.stroke();g.restore()}
+function cushion(x,a,lab){if(a<=0)return;g.save();g.globalAlpha=a;g.fillStyle='#A9784A';g.fillRect(x-52,GY-150,104,16);g.fillRect(x-46,GY-136,12,136);g.fillRect(x+34,GY-136,12,136);g.fillStyle='#E9D6C0';rr(x-62,GY-206,124,58,24);g.fill();g.strokeStyle='#C7AE90';g.lineWidth=3;rr(x-62,GY-206,124,58,24);g.stroke();g.restore();if(lab>0)badge('لا حاجة إليها',x,GY-250,a*lab,34,'#FFFFFF',IN)}
+function clock(x,y,a,t,ok){if(a<=0)return;g.save();g.globalAlpha=a;g.fillStyle='#FFFDF8';g.beginPath();g.arc(x,y,74,0,7);g.fill();g.strokeStyle=IN;g.lineWidth=6;g.stroke();
+ for(let k=0;k<12;k++){const an=k*Math.PI/6;g.fillStyle='rgba(74,40,20,0.45)';g.beginPath();g.arc(x+58*Math.cos(an),y+58*Math.sin(an),k%3?3:5,0,7);g.fill()}
+ const mn=t*1.4,hr=t*0.12;seg(g,[x,y],[x+44*Math.cos(mn-1.57),y+44*Math.sin(mn-1.57)],7,INK);seg(g,[x,y],[x+30*Math.cos(hr-1.57),y+30*Math.sin(hr-1.57)],9,INK);g.fillStyle=IN;g.beginPath();g.arc(x,y,8,0,7);g.fill();g.restore();
+ if(ok>0)badge('في وقتها',x,y+122,a*ok,38)}
+function jug(x,y,a,t,drip){if(a<=0)return;g.save();g.globalAlpha=a;g.fillStyle='#C98A4E';g.beginPath();g.ellipse(x,y+20,62,70,0,0,7);g.fill();g.fillRect(x-24,y-78,48,50);g.fillStyle='#B57940';g.fillRect(x-34,y-88,68,16);
+ g.strokeStyle='#C98A4E';g.lineWidth=13;g.lineCap='round';g.beginPath();g.moveTo(x+52,y-10);g.quadraticCurveTo(x+110,y-40,x+112,y-90);g.stroke();
+ g.beginPath();g.arc(x-70,y+10,28,-1.2,1.3);g.stroke();
+ for(let k=0;k<3;k++){const ph=(t*1.1+k/3)%1;if(drip<=0)break;g.fillStyle=`rgba(90,160,210,${(1-ph)*drip})`;g.beginPath();g.ellipse(x+116,y-80+ph*150,7,10,0,0,7);g.fill()}
+ g.restore();txt('بالماء',x,y+130,'900 36px Taj',SUB,a)}
+function soil(x,y,a){if(a<=0)return;g.save();g.globalAlpha=a;g.fillStyle='#DCC193';rr(x-92,y-40,184,110,24);g.fill();const r=rng(3);for(let k=0;k<40;k++){g.fillStyle='rgba(150,110,60,0.35)';g.beginPath();g.arc(x-80+r()*160,y-30+r()*90,2+r()*3,0,7);g.fill()}
+ for(const sd of [-1,1]){g.fillStyle='rgba(120,80,40,0.35)';g.beginPath();g.ellipse(x+sd*40,y+14,24,34,sd*0.2,0,7);g.fill()}
+ g.restore();txt('تيمم',x,y+120,'900 36px Taj',SUB,a)}
+function sunIcon(x,y,kind,a){g.save();g.globalAlpha=a;if(kind==='moon'){g.fillStyle=IN;g.beginPath();g.arc(x,y,24,0,7);g.fill();g.fillStyle='#FFFDF8';g.beginPath();g.arc(x+11,y-6,21,0,7);g.fill()}else{g.fillStyle='#F0A53A';g.beginPath();g.arc(x,y,20,0,7);g.fill();g.strokeStyle='#F0A53A';g.lineWidth=4;g.lineCap='round';for(let k=0;k<8;k++){const an=k*Math.PI/4;g.beginPath();g.moveTo(x+28*Math.cos(an),y+28*Math.sin(an));g.lineTo(x+36*Math.cos(an),y+36*Math.sin(an));g.stroke()}}g.restore()}
+function prayerTile(name,x,y,kind,a){if(a<=0)return;g.save();g.translate(x,y);g.scale(0.95,0.95);g.translate(-x,-y);g.globalAlpha=a;g.fillStyle='#FFFDF8';rr(x-62,y-70,124,140,22);g.fill();g.strokeStyle=IN;g.lineWidth=3;rr(x-62,y-70,124,140,22);g.stroke();g.globalAlpha=1;sunIcon(x,y-18,kind,a);txt(name,x,y+40,'900 32px Taj',INK,a);g.restore()}
+function joinPair(x0,x1,y,a){if(a<=0)return;g.save();g.globalAlpha=a;g.fillStyle=GOLD;rr(Math.min(x0,x1)+40,y-10,Math.abs(x1-x0)-80,20,10);g.fill();g.restore()}
+function record(x,y,a,t){if(a<=0)return;g.save();g.globalAlpha=a;g.shadowColor='rgba(60,40,20,0.15)';g.shadowBlur=20;g.shadowOffsetY=6;g.fillStyle='#FFF8EA';rr(x-110,y-140,220,280,18);g.fill();g.shadowColor='transparent';g.strokeStyle=GOLD;g.lineWidth=4;rr(x-110,y-140,220,280,18);g.stroke();
+ const t0=ST[240],t1=EN[247];for(let k=0;k<6;k++){const u=clamp((t-t0-k*(t1-t0)/6)/((t1-t0)/6),0,1);const yy=y-95+k*40;g.fillStyle='rgba(46,139,87,0.12)';rr(x-80,yy-6,160,12,6);g.fill();if(u>0){g.fillStyle=GOLD;rr(x+80-160*u,yy-6,160*u,12,6);g.fill()}}
+ g.restore();txt('مثل ما كان يعمل',x,y+180,'900 34px Taj',SUB,a*clamp((t-ST[242])/0.4,0,1))}
+function fingerIcon(x,y,a,no,t){if(a<=0)return;g.save();g.globalAlpha=a;g.fillStyle='#FFFDF8';g.beginPath();g.arc(x,y,78,0,7);g.fill();g.strokeStyle='rgba(46,139,87,0.5)';g.lineWidth=4;g.stroke();
+ g.globalAlpha=a*(1-0.5*no);g.fillStyle=BODY;rr(x-36,y-4,60,56,18);g.fill();const b=0.5-0.5*Math.cos(t*3.2);const an=(-90+75*b)*Math.PI/180;seg(g,[x+12,y+2],[x+12+52*Math.cos(an),y+2+52*Math.sin(an)],20,BODY);
+ g.globalAlpha=a*no;g.strokeStyle='#B8323F';g.lineWidth=8;g.lineCap='round';g.beginPath();g.moveTo(x-48,y-48);g.lineTo(x+48,y+48);g.stroke();g.restore();
+ txt('إشارة بدل',x,y+108,'900 28px Taj',SUB,a);txt('الركوع والسجود',x,y+142,'900 28px Taj',SUB,a);if(no>0)badge('ليست بصحيحة',x,y+200,a*no,32,'#FFFFFF',IN)}
+function bedH(cx,cy,a){if(a<=0)return;g.save();g.globalAlpha=a;g.fillStyle='rgba(120,80,50,0.10)';rr(cx-300,cy-112,600,236,26);g.fill();g.fillStyle='#F7F1E8';rr(cx-292,cy-106,584,212,24);g.fill();g.strokeStyle='#CDB89A';g.lineWidth=4;rr(cx-292,cy-106,584,212,24);g.stroke();g.fillStyle='#FFFFFF';rr(cx+196,cy-78,78,156,24);g.fill();g.strokeStyle='#E2D5C2';g.lineWidth=3;rr(cx+196,cy-78,78,156,24);g.stroke();g.restore()}
+function bedV(cx,top,bot,a){if(a<=0)return;g.save();g.globalAlpha=a;g.fillStyle='rgba(120,80,50,0.10)';rr(cx-122,top-6,244,bot-top+12,26);g.fill();g.fillStyle='#F7F1E8';rr(cx-116,top,232,bot-top,24);g.fill();g.strokeStyle='#CDB89A';g.lineWidth=4;rr(cx-116,top,232,bot-top,24);g.stroke();g.fillStyle='#FFFFFF';rr(cx-82,bot-92,164,74,24);g.fill();g.strokeStyle='#E2D5C2';g.lineWidth=3;rr(cx-82,bot-92,164,74,24);g.stroke();g.restore()}
+function roomCard(a){if(a<=0)return;g.save();g.globalAlpha=a;g.fillStyle='rgba(255,255,255,0.45)';rr(100,1010,740,500,34);g.fill();g.strokeStyle='rgba(46,139,87,0.25)';g.lineWidth=3;rr(100,1010,740,500,34);g.stroke();g.restore();badge('منظر من الأعلى',215,1050,a,28,'#FFFFFF',SUB)}
+
+// ---------- stage per step ----------
+function nodAt(t,i){const u=t-ST[i];return u>0&&u<2.2?Math.max(0,Math.sin(u*Math.PI/0.55))*(u<1.1?1:1):0}
+function poseRug(t){
+ const k=[[0,'CHEST'],[ST[40]-0.05,'BENT'],[ST[44]-0.15,'CANE'],[ST[47]-0.05,'CHEST'],[ST[64]-0.1,'IMA_ST'],[ST[66]-0.1,'IMA_SIT'],[STEPSTART[2]-0.1,'TARB'],[ST[87]-0.05,'TARB_RK'],[ST[89]-0.05,'SUJ'],[ST[94],'TARB'],[ST[95]-0.05,'TARB_SJ'],[ST[101]-0.1,'TARB']];
+ let i=0;while(i+1<k.length&&k[i+1][0]<=t)i++;const cur=POS[k[i][1]];if(i===0)return cur;const u=(t-k[i][0])/0.6;return u>=1?cur:mixPose(POS[k[i-1][1]],cur,ease(u))}
+function heartAt(t){let h=0.18;if(t>ST[142]&&t<ST[148]+0.5)h=Math.max(h,clamp((t-ST[145]+0.2)/0.5,0,1)*(0.75+0.2*Math.sin(t*5)));if(t>=ST[227]-0.1)h=Math.max(h,0.5+0.3*Math.abs(Math.sin((t-ST[227])*3)));return h}
+function drawStage(t){const s=stepAt(t);
+ const X=470;
+ // rug scenes: steps 1-2 and 5-8
+ const rugA=clamp((t-STEPSTART[1]+0.5)/0.6,0,1)*clamp((STEPSTART[3]-0.1-t)/0.5,0,1)+clamp((t-STEPSTART[5]+0.3)/0.6,0,1)*clamp((CARD0+0.3-t)/0.4,0,1);
+ if(rugA>0){prayRug(X,1,rugA);
+  const ps=s>=5?POS.SIT:poseRug(t);
+  const caneA=clamp((t-ST[44]+0.15)/0.3,0,1)*clamp((ST[47]-t)/0.4,0,1);
+  const cu=s===2||(s===3&&t<STEPSTART[3]+0.4)?clamp((t-ST[104]+0.1)/0.4,0,1):0;const cuOut=clamp((t-EN[107]-0.2)/0.6,0,1);
+  mir(X,()=>{const F=drawFig(ps,X,1,rugA,{heart:heartAt(t)});if(caneA>0)cane(F,rugA*caneA);return F});
+  if(cu>0)cushion(X+200,rugA*cu*(1-cuOut),clamp((t-ST[105])/0.3,0,1));
+  if(s===1&&t>ST[64]-0.2&&t<STEPSTART[2]-0.3){const lab=t<ST[66]-0.1?'إيماء بالركوع':'إيماء بالسجود';badge(lab,X-10,GY+80,rugA*clamp((t-ST[64]+0.1)/0.3,0,1),34,'#FFFFFF',IN)}
+  if(s===2&&t>ST[83]&&t<ST[87]-0.2)badge('متربعًا',X-10,GY+80,rugA*clamp((t-ST[83])/0.3,0,1)*clamp((ST[87]-0.2-t)/0.3,0,1),34,'#FFFFFF',IN);
+  if(s===2&&t>ST[95]-0.2&&t<ST[101]-0.2)badge('أخفض من الركوع',X-10,GY+80,rugA*clamp((t-ST[97])/0.3,0,1)*clamp((ST[101]-0.2-t)/0.3,0,1),34,'#FFFFFF',IN)}
+ // room seen from above: steps 3-4
+ const roomA=clamp((t-STEPSTART[3]+0.3)/0.6,0,1)*clamp((STEPSTART[5]-0.2-t)/0.5,0,1);
+ if(roomA>0){roomCard(roomA);const sw=ease((t-STEPSTART[4]+0.1)/0.8);
+  // side
+  const a3=roomA*(1-sw);if(a3>0){bedH(470,1300,a3);const p=Object.assign({},POS.SIDE,{ht:22*nodAt(t,122)});figAt(p,452,1300,0.92,{rot:Math.PI/2,base:250,a:a3,heart:heartAt(t)});kaaba(600,1100,a3*clamp((t-ST[116]+0.1)/0.4,0,1));dashArrow(430,1222,430,1140,a3*clamp((t-ST[116])/0.4,0,1));
+   badge('على الجنب الأيمن',470,1450,a3*clamp((t-ST[118])/0.3,0,1),34,'#FFFFFF',IN)}
+  // supine
+  const a4=roomA*sw;if(a4>0){bedV(470,1150,1495,a4);frontFig(470,1335,0.68,a4,heartAt(t),0);kaaba(470,1095,a4*clamp((t-ST[132]+0.1)/0.4,0,1),0.8);dashArrow(470,1090,470,1062,0);
+   badge('ورجلاه إلى القبلة',712,1210,a4*clamp((t-ST[132])/0.3,0,1)*clamp((ST[135]-0.2-t)/0.3,0,1),32,'#FFFFFF',IN);
+   if(t>ST[142]-0.2&&t<ST[148])badge('بقلبه',700,1210,a4*clamp((t-ST[145]+0.1)/0.3,0,1)*clamp((ST[148]-t)/0.3,0,1),36);
+   fingerIcon(225,1205,a4*clamp((t-ST[153])/0.4,0,1),clamp((t-ST[159])/0.4,0,1),t)}}
+ // tanbihat props
+ if(s===5){const a=clamp((t-ST[176]+0.1)/0.4,0,1)*clamp((STEPSTART[6]-0.2-t)/0.3,0,1);clock(800,1120,a,t,clamp((t-ST[177])/0.3,0,1))}
+ if(s===6){const end=clamp((ST[194]-0.2-t)/0.3,0,1);jug(800,1110,clamp((t-ST[180]+0.1)/0.4,0,1)*end,t,clamp((t-ST[181])/0.3,0,1));soil(205,1130,clamp((t-ST[185]+0.1)/0.4,0,1)*end)}
+ if(s===7){const a=clamp((STEPSTART[8]-0.2-t)/0.3,0,1);const ap=i=>a*clamp((t-ST[i]+0.1)/0.3,0,1);
+  joinPair(880,700,1065,ap(211));joinPair(380,200,1065,ap(214));
+  prayerTile('الظهر',880,1065,'sun',ap(210));prayerTile('العصر',700,1065,'sun',ap(211));prayerTile('المغرب',380,1065,'moon',ap(213));prayerTile('العشاء',200,1065,'moon',ap(214));
+  badge('جمع',790,1180,ap(211),34,GOLD);badge('جمع',290,1180,ap(214),34,GOLD);
+  if(t>ST[215]-0.2)badge('ولا قصر للمقيم',800,1300,a*clamp((t-ST[216])/0.3,0,1),36)}
+ if(s===8){record(190,1150,clamp((t-ST[235]+0.2)/0.5,0,1)*clamp((CARD0-t)/0.3,0,1),t)}
+}
+
+function mir(X,fn){g.save();g.translate(2*X,0);g.scale(-1,1);const r=fn();g.restore();return r}
+// ---------- COVER ----------
+function drawCover(t,a){if(a<=0)return;g.save();g.globalAlpha=a;
+ const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#F3F8F3');gr.addColorStop(1,'#E2EDE5');g.fillStyle=gr;g.fillRect(0,0,W,H);
+ const gw=g.createRadialGradient(540,1250,0,540,1250,600);gw.addColorStop(0,'rgba(255,214,150,0.38)');gw.addColorStop(1,'rgba(255,214,150,0)');g.fillStyle=gw;g.fillRect(0,0,W,H);
+ g.fillStyle='rgba(255,255,255,0.18)';g.fillRect(0,GY,W,H-GY);g.strokeStyle='rgba(50,90,70,0.22)';g.lineWidth=3;g.beginPath();g.moveTo(0,GY);g.lineTo(W,GY);g.stroke();
+ g.setLineDash([22,16]);g.strokeStyle='rgba(50,90,70,0.18)';g.lineWidth=2;g.beginPath();g.moveTo(0,GY+42);g.lineTo(W,GY+42);g.stroke();g.setLineDash([]);g.drawImage(GRAIN,0,0);
+ const br=1+0.012*Math.sin(t*3);g.save();g.translate(540,235);g.scale(br,br);txt('أرِحنا بها',0,0,'700 190px Amiri',IN,1);g.restore();
+ txt('رواه أبو داود',540,410,'700 32px Taj',SUB,1);
+ g.font='900 64px Taj';const sw=g.measureText('سلسلة في أحكام الصلاة').width;g.fillStyle='rgba(240,150,70,0.38)';rr(540-sw/2-14,523,sw+28,30,15);g.fill();
+ txt('سلسلة في أحكام الصلاة',540,508,'900 64px Taj',INK,1);
+ txt('الحلقة الثانية عشرة',540,622,'900 42px Taj',SUB,1);
+ g.font='900 70px Taj';const cw=g.measureText('صلاة المريض').width+120;g.shadowColor='rgba(30,60,45,0.3)';g.shadowBlur=24;g.shadowOffsetY=8;g.fillStyle=IN;rr(540-cw/2,672,cw,110,55);g.fill();g.shadowColor='transparent';
+ txt('صلاة المريض',540,728,'900 70px Taj','#FFFFFF',1);
+ g.font='900 32px Taj';const nw=g.measureText('نسخة تعليمية').width+50;g.strokeStyle=IN;g.lineWidth=3;g.fillStyle='#FFFFFF';rr(540-nw/2,818,nw,58,29);g.fill();g.stroke();txt('نسخة تعليمية',540,848,'900 32px Taj',IN,1);
+ g.save();g.translate(0,75);drawCircles(STEPSTART[1]+2,1,true);g.restore();
+ prayRug(470,1.15,1);
+ mir(470,()=>drawFig(POS.TARB,470,1.15,1,{heart:0.35+0.2*Math.sin(t*4)}));
+ g.restore()}
+
+// ---------- CLOSING CARD ----------
+function drawCard(t){const a=clamp((t-CARD0)/0.5,0,1);if(a<=0)return;g.save();g.globalAlpha=a;
+ const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#F4F9F5');gr.addColorStop(1,'#E3EEE7');g.fillStyle=gr;g.fillRect(0,0,W,H);g.drawImage(GRAIN,0,0);
+ const gw=g.createRadialGradient(540,800,0,540,800,560);gw.addColorStop(0,'rgba(205,232,215,0.6)');gw.addColorStop(1,'rgba(242,214,222,0)');g.fillStyle=gw;g.fillRect(0,0,W,H);
+ const q=clamp((t-ST[248]+0.08)/0.3,0,1);txt('قال رسول الله صلى الله عليه وسلم',540,560,'900 50px Taj',SUB,q);
+ const ca=clamp((t-ST[255]+0.3)/0.5,0,1);g.globalAlpha=a*ca;g.shadowColor='rgba(30,60,45,0.18)';g.shadowBlur=30;g.shadowOffsetY=8;g.fillStyle='#FFFDF8';rr(110,630,860,370,30);g.fill();g.shadowColor='transparent';g.strokeStyle=IN;g.lineWidth=3;rr(110,630,860,370,30);g.stroke();
+ g.globalAlpha=a;txt('«صلوا كما',540,720,'700 96px Amiri','#4A2C14',clamp((t-ST[255]+0.08)/0.3,0,1));
+ txt('رأيتموني أصلي»',540,885,'700 96px Amiri',IN,clamp((t-ST[257]+0.08)/0.3,0,1));txt('رواه البخاري',540,1045,'700 32px Taj',SUB,clamp((t-EN[258]-0.1)/0.4,0,1));
+ if(NEXT){const na=clamp((t-EN[258]-0.6)/0.5,0,1);txt('الحلقة القادمة',540,1250,'900 44px Taj',SUB,na);
+  g.globalAlpha=a*na;g.font='900 64px Taj';const cw=g.measureText(NEXT).width+100;g.fillStyle=IN;rr(540-cw/2,1300,cw,104,52);g.fill();g.globalAlpha=a;txt(NEXT,540,1353,'900 64px Taj','#FFFFFF',na)}
+ g.restore()}
+const NEXT='المسبوق';
+
+// ---------- RENDER ----------
+function render(T){
+ if(!GRAIN){makeGrain();precompute()}
+ const t=T;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.clearRect(0,0,W,H);
+ drawBG(t);
+ const s=stepAt(t);
+ // counter
+ if(s>0&&s<8&&!(s===5&&t<TAN0)){const fa=clamp((CARD0-t)/0.3,0,1);
+  if(s<=4){const ap=eob((t-STEPSTART[s]+0.2)/0.45);g.save();g.translate(540,300);g.scale(0.7+0.3*ap,0.7+0.3*ap);txt(ar(s),0,0,'900 140px Kufi',IN,clamp(ap,0,1)*fa);g.restore();txt('المرتبة '+ORDF[s]+' من ٤',540,405,'900 38px Taj',SUB,fa)}
+  else{const k=s-4;const st0=k===1?TAN0:STEPSTART[s];const ap=eob((t-st0+0.2)/0.45);g.save();g.translate(540,300);g.scale(0.7+0.3*ap,0.7+0.3*ap);txt(ar(k),0,0,'900 140px Kufi',IN,clamp(ap,0,1)*fa);g.restore();txt('التنبيه '+ORDM[k]+' من ٣',540,405,'900 38px Taj',SUB,fa)}}
+ for(const p of P){if(t<p.t0||t>p.t1+0.1)continue;const y0=p.step===0?(p.big?330:250):(p.step===8?(p.k==='d'?262:330):(p.head?330:470));drawPage(p,t,y0)}
+ let src=null,sa=0;for(const p of P){if(p.src&&t>=ST[p.srcAt]+0.25&&t<p.t1+0.05){src=p.src;sa=clamp((t-ST[p.srcAt]-0.25)/0.3,0,1)*clamp((p.t1+0.05-t)/0.3,0,1)}}
+ drawStage(t);
+ drawCircles(t,clamp((t-ST[17])/0.4,0,1)*clamp((CARD0+0.2-t)/0.4,0,1));
+ if(src)txt(src,540,1710,'700 32px Taj',SUB,sa);
+ const ca=t<OFF?1:clamp(1-(t-OFF)/0.35,0,1);drawCover(t,ca);
+ drawCard(t);
+}
+window.render=render;window.TOTAL=TOTAL;window.INFO={STEPSTART,CARD0,TOTAL,QUESTION,TAN0};
+const BG=[[0,'#F5ECE2','#EBDBC8'],[STEPSTART[1],'#F6F2EE','#EADFD6'],[STEPSTART[2],'#F7EFEA','#EEDDD3'],[STEPSTART[3],'#F3F1EE','#E4E2DD'],[STEPSTART[4],'#F3F4F0','#E3E7DF'],[STEPSTART[5],'#F7F1E7','#EBDFCB'],[STEPSTART[8],'#FBF0E4','#F1DCC6'],[CARD0,'#F4F9F5','#E3EEE7']];
+function hex(c){return [parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)]}
+function mixc(a,b,t){const A=hex(a),B=hex(b);return 'rgb('+A.map((v,i)=>Math.round(lerp(v,B[i],t))).join(',')+')'}
+let GRAIN=null;
+function makeGrain(){const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');const im=x.createImageData(W,H);const r=rng(7);for(let i=0;i<im.data.length;i+=4){const v=r()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=10}x.putImageData(im,0,0);GRAIN=c}
+function drawBG(t){let i=0;while(i+1<BG.length&&BG[i+1][0]<=t)i++;let top=BG[i][1],bot=BG[i][2];
+ if(i>0){const u=ease((t-BG[i][0])/0.9);top=mixc(BG[i-1][1],BG[i][1],u);bot=mixc(BG[i-1][2],BG[i][2],u)}else{top=mixc(top,top,0);bot=mixc(bot,bot,0)}
+ const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,top);gr.addColorStop(1,bot);g.fillStyle=gr;g.fillRect(0,0,W,H);
+ const gw=g.createRadialGradient(560,1180,0,560,1180,620);gw.addColorStop(0,'rgba(255,214,160,0.30)');gw.addColorStop(1,'rgba(255,214,160,0)');g.fillStyle=gw;g.fillRect(0,0,W,H);
+ // floor
+ g.fillStyle='rgba(255,255,255,0.16)';g.fillRect(0,GY,W,H-GY);
+ g.strokeStyle='rgba(120,80,50,0.25)';g.lineWidth=3;g.beginPath();g.moveTo(0,GY);g.lineTo(W,GY);g.stroke();
+ g.setLineDash([22,16]);g.strokeStyle='rgba(120,80,50,0.20)';g.lineWidth=2;g.beginPath();g.moveTo(0,GY+42);g.lineTo(W,GY+42);g.stroke();g.setLineDash([]);
+ g.drawImage(GRAIN,0,0)}
+</script></body></html>
