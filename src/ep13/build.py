@@ -1,0 +1,10 @@
+src=open('/home/claude/hameed9507/arihna/src/ep12/scene.html',encoding='utf8').read().split('\n')
+head='\n'.join(src[:126])          # engine: figure, text helpers, drawPage
+head=head.replace('<script src="data.js"></script>','<script src="data.js"></script><script src="pages.js"></script>')
+head=head.replace("const IN='#2E8B57',IN2='#7DBE98',INL='#CDE8D7'","let IN=new URLSearchParams(location.search).get('c')?'#'+new URLSearchParams(location.search).get('c'):'#27467A';const IN2='#7D95C4',INL='#D3DCEF'")
+head=head.replace("const disp=","const disp0=")
+head=head.replace("const lh=isD?(p.small?102:116):(p.big?114:98)","const lh=isD?(p.small?110:126):(p.big?126:110)")
+head=head.replace("const ws=idx.map(i=>g.measureText(disp(i)).width)","const ws=idx.map(i=>wm(i,font))")
+head=head.replace("g.fillText(disp(i),x,y+(1-a)*10)","if(DISP[i]==='ﷺ'){g.font=salF(F)}g.fillText(disp(i),x,y+(1-a)*10)")
+head=head.replace("function fitFont","const disp=i=>DISP[i];\nconst salF=F=>`700 ${parseFloat(F.split(' ')[1])*1.3}px Amiri`;\nfunction wm(i,font){g.save();g.font=DISP[i]==='ﷺ'?salF(font):font;const w=g.measureText(DISP[i]).width;g.restore();return w}\nfunction fitFont")
+open('scene.html','w').write(head+'\n'+open('ep13.js',encoding='utf8').read()+'\n</script></body></html>')
