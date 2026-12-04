@@ -50,10 +50,10 @@ h1{font:700 clamp(56px,12vw,112px)/1.3 Amiri,serif;margin:0 0 2px;color:var(--in
 .cta:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .arcade{margin:22px auto 0;max-width:1000px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .arcade::-webkit-scrollbar{display:none}
-.arow{display:flex;width:max-content;min-width:100%;justify-content:center;border-top:14px solid var(--stone2);border-bottom:12px solid var(--stone2);background:linear-gradient(var(--stone) 0 12px,transparent 12px)}
-.arc{flex:0 0 clamp(90px,24vw,118px);scroll-snap-align:start;position:relative;border:0;border-inline-start:10px solid var(--stone2);background:none;margin:0;padding:12px 5px 12px;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;-webkit-tap-highlight-color:transparent}
+.arow{display:flex;width:max-content;min-width:100%;justify-content:flex-start;border-top:14px solid var(--stone2);border-bottom:12px solid var(--stone2);background:linear-gradient(var(--stone) 0 12px,transparent 12px)}
+.arc{flex:none;width:clamp(90px,24vw,118px);scroll-snap-align:start;position:relative;border:0;border-inline-start:10px solid var(--stone2);background:none;margin:0;padding:12px 5px 12px;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;-webkit-tap-highlight-color:transparent}
 .arc:last-child{border-inline-end:10px solid var(--stone2)}
-.arc svg{width:100%;height:auto;display:block;overflow:visible}
+.arc svg{width:100%;height:auto;aspect-ratio:100/118;display:block;overflow:visible}
 .arc .face{fill:var(--arch);stroke:var(--ac);stroke-width:3;transition:fill .25s,stroke-width .25s}
 .arc .glow{opacity:.5}
 .arc b{font:700 14px/1.35 Tajawal;min-height:2.7em;text-align:center;color:var(--ink);display:block}
@@ -80,7 +80,7 @@ h1{font:700 clamp(56px,12vw,112px)/1.3 Amiri,serif;margin:0 0 2px;color:var(--in
 .howto summary:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:10px}
 .btn.outline{background:var(--card);color:var(--btn,var(--qa));border:2px solid var(--btn,var(--qa))}
 .shareall{margin-top:18px}
-@media(min-width:1100px){.arcade{max-width:none;width:min(1500px,calc(100vw - 40px));margin-inline:calc(50% - min(750px,50vw - 20px))}.arow{width:100%}.arc{flex:1 1 0;min-width:74px}.arc svg{max-width:112px}.arc b{font-size:13px}}
+@media(min-width:1100px){.arcade{max-width:none;width:min(1500px,calc(100vw - 40px));margin-inline:calc(50% - min(750px,50vw - 20px))}.arow{width:100%}.arc{flex:1 1 0;width:auto;min-width:74px}.arc svg{max-width:112px}.arc b{font-size:13px}}
 /* player */
 .player{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
 .screen{position:relative;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#000;box-shadow:0 18px 40px rgba(60,30,10,.25);border:6px solid var(--accent,#C9822B)}
@@ -531,7 +531,7 @@ let cur=ready[0], routed=null, ovPushed=false, ovFrom=null;
 function drawArcade(){
  const last=ready[ready.length-1];
  $('arcade').innerHTML='<div class="arow">'+EPS.map(e=>{
-  const svg=`<svg viewBox="0 0 100 118" aria-hidden="true">${e.ready?`<defs><radialGradient id="g${e.n}" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="${e.accent}" stop-opacity=".55"/><stop offset="1" stop-color="${e.accent}" stop-opacity="0"/></radialGradient></defs>`:''}<path class="face" d="M10 118V50Q50 -6 90 50V118Z"/>${e.ready?`<ellipse class="glow" cx="50" cy="68" rx="38" ry="44" fill="url(#g${e.n})"/>`:''}<line x1="50" y1="14" x2="50" y2="30" stroke="var(--soft)" stroke-width="2"/><rect x="39" y="30" width="22" height="28" rx="6" fill="${e.ready?'#FFE7A8':'var(--bg2)'}" stroke="${e.ready?e.accent:'var(--line)'}" stroke-width="3"/><text x="50" y="104" text-anchor="middle" font-family="Tajawal" font-weight="900" font-size="34" fill="${e.ready?e.accent:'var(--soft)'}">${NUM[e.n-1]}</text></svg>`;
+  const svg=`<svg viewBox="0 0 100 118" width="100" height="118" aria-hidden="true">${e.ready?`<defs><radialGradient id="g${e.n}" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="${e.accent}" stop-opacity=".55"/><stop offset="1" stop-color="${e.accent}" stop-opacity="0"/></radialGradient></defs>`:''}<path class="face" d="M10 118V50Q50 -6 90 50V118Z"/>${e.ready?`<ellipse class="glow" cx="50" cy="68" rx="38" ry="44" fill="url(#g${e.n})"/>`:''}<line x1="50" y1="14" x2="50" y2="30" stroke="var(--soft)" stroke-width="2"/><rect x="39" y="30" width="22" height="28" rx="6" fill="${e.ready?'#FFE7A8':'var(--bg2)'}" stroke="${e.ready?e.accent:'var(--line)'}" stroke-width="3"/><text x="50" y="104" text-anchor="middle" font-family="Tajawal" font-weight="900" font-size="34" fill="${e.ready?e.accent:'var(--soft)'}">${NUM[e.n-1]}</text></svg>`;
   return e.ready
    ?`<button class="arc" type="button" data-id="${e.id}" style="--ac:${e.accent}" aria-label="الحلقة ${ORDW[e.n-1]} ${e.title}">${e===last?'<span class="new" aria-hidden="true">جديد</span>':''}${svg}<b>${e.title}</b></button>`
    :`<div class="arc soon" style="--ac:var(--line)">${svg}<b>${e.title}<br><small class="soontag">قريبًا</small></b></div>`;
@@ -550,9 +550,8 @@ function markArcade(flash){
 function centerArc(smooth){
  // يُظهر الحلقة المختارة إن كانت خارج الرواق، دون أن يترك فراغًا قبل الأولى
  const c=$('arcade'),el=c.querySelector('.arc[aria-current=true]');if(!el)return;
- if(el===c.querySelector('.arc')){c.scrollTo({left:0,behavior:smooth?'smooth':'auto'});return;}
  const cr=c.getBoundingClientRect(),er=el.getBoundingClientRect();
- if(er.left>=cr.left-1&&er.right<=cr.right+1)return;
+ if(el!==c.querySelector('.arc')&&er.left>=cr.left-1&&er.right<=cr.right+1)return;
  const d=er.right-cr.right;
  c.scrollBy({left:d,behavior:smooth?'smooth':'auto'});
 }
