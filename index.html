@@ -611,7 +611,7 @@ function select(id,autoplay,flash){
  $('quizbtn').style.display=QUIZ[e.id]?'':'none';$('revbtn').style.display=$('endrev').style.display=e.notes?'':'none';$('endquiz').style.display=QUIZ[e.id]?'':'none';
  const i=ready.indexOf(e);$('prev').disabled=i===0;$('next').disabled=i===ready.length-1;
  setSrc(autoplay);markArcade(!!flash);drawList();
- if(location.hash!=='#'+e.id){const push=autoplay&&!$('qz').classList.contains('on')&&!$('rv').classList.contains('on');try{if(push)history.pushState(null,'','#'+e.id);else history.replaceState(null,'','#'+e.id);}catch(_){location.hash=e.id;}}
+ if(location.hash!=='#'+e.id&&(autoplay||location.hash)){const push=autoplay&&!$('qz').classList.contains('on')&&!$('rv').classList.contains('on');try{if(push)history.pushState(null,'','#'+e.id);else history.replaceState(null,'','#'+e.id);}catch(_){location.hash=e.id;}}
  routed=location.hash;
  if(autoplay)$('watch').scrollIntoView({behavior:'smooth',block:'start'});
 }
@@ -645,6 +645,7 @@ vid.addEventListener('ended',()=>{
 });
 $('endnext').addEventListener('click',()=>{const i=ready.indexOf(cur);if(ready[i+1])select(ready[i+1].id,true);});
 $('replay').addEventListener('click',()=>{$('endcard').classList.remove('on');vid.currentTime=0;const p=vid.play();if(p&&p.catch)p.catch(()=>{});});
+var INIT=null; // الحلقة التي فُتح عليها الموقع، يرجع إليها زر الرجوع
 function route(){
  if(location.hash===routed)return; routed=location.hash;
  const id=location.hash.slice(1);
@@ -654,6 +655,7 @@ function route(){
  if($('qz').classList.contains('on'))hideQuiz();
  if($('rv').classList.contains('on'))hideReview();
  if(id&&id!==cur.id&&ready.some(e=>e.id===id))select(id,false);
+ else if(!id&&INIT&&cur.id!==INIT)select(INIT,false);
 }
 window.addEventListener('hashchange',route);window.addEventListener('popstate',route);
 function ovEnter(tag){
@@ -704,7 +706,9 @@ $('cta').addEventListener('click',()=>select(ctaEp.id,true,true));
 drawArcade();paintProgress();
 {const fit=()=>{const c=$('arcade');$('swipe').hidden=c.scrollWidth<=c.clientWidth+2;};fit();addEventListener('resize',fit);}
 const H0=(location.hash||'').slice(1);
-select(H0.replace(/-(quiz|review)$/,''),false);
+// إن فُتح الموقع بلا رابط حلقة معيّنة: يفتح المشغّل على الحلقة التي يشير إليها زر «تابع»
+select(H0.replace(/-(quiz|review)$/,'')||ctaEp.id,false);
+INIT=cur.id;
 if(H0&&ready.some(e=>e.id===H0))setTimeout(()=>$('watch').scrollIntoView({block:'start'}),0);
 
 // ===== الاختبار =====
