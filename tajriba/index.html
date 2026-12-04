@@ -273,6 +273,8 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 16px 40px
 .esteps .btn.rev{background:var(--btn,var(--accent));border:2px solid var(--btn,var(--accent));color:#fff}
 .esteps .btn.quiz{background:var(--card);border:1.5px solid var(--btn,var(--accent));color:var(--btn,var(--accent))}
 .esteps .num{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;font:900 15px Tajawal;background:#fff;color:var(--btn,var(--accent))}
+.esteps .btn{position:relative}
+.esteps .bi{width:24px;height:24px;flex:none;position:absolute;inset-inline-end:18px;opacity:.9}
 .esteps .btn.quiz .num{background:var(--btn,var(--accent));color:#fff}
 .eshare{display:flex;justify-content:center;gap:22px;margin:12px 0 0}
 .eshare button{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:8px 6px;min-height:44px;font:700 15px Tajawal;color:var(--btn,var(--accent));cursor:pointer;border-radius:10px}
@@ -309,7 +311,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 16px 40px
     <button class="arrow" id="next" type="button" aria-label="الحلقة التالية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
    </div>
    <p class="src" id="src"></p>
-   <div class="esteps"><button class="btn rev" id="revbtn" type="button"><span class="num">٢</span><span id="revtxt">راجع الحلقة</span></button><button class="btn quiz" id="quizbtn" type="button"><span class="num">٣</span><span id="quiztxt">اختبر نفسك</span></button></div>
+   <div class="esteps"><button class="btn rev" id="revbtn" type="button"><span class="num">٢</span><span id="revtxt">راجع الحلقة</span><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/><path d="M8 3.5V2M12 3.5V2M16 3.5V2"/></svg></button><button class="btn quiz" id="quizbtn" type="button"><span class="num">٣</span><span id="quiztxt">اختبر نفسك</span><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H7A2.5 2.5 0 0 0 4.5 6v12A2.5 2.5 0 0 0 7 20.5h7.5"/><path d="M8 9h6M8 12.5h3"/><path d="M7.8 16.2l1.3 1.3 2.4-2.6"/><path d="M19.6 7.4l-6.3 6.3-.6 2.6 2.6-.6 6.3-6.3a1.4 1.4 0 0 0-2-2z"/></svg></button></div>
    <div class="eshare"><button id="shareep" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.7l6.8-4M8.6 13.3l6.8 4" stroke="currentColor" stroke-width="2"/></svg><span>شارك الحلقة</span></button><button id="copyep" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 8V5.5A2.5 2.5 0 0 0 13.5 3h-7A2.5 2.5 0 0 0 4 5.5v9A2.5 2.5 0 0 0 6.5 17H8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>نسخ الرابط</span></button></div>
   </div>
  </div>
