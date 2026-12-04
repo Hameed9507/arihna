@@ -165,9 +165,20 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 16px 40px
 .rvlist{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
 .rvlist li{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--qa);border-radius:14px;padding:10px 12px;font-weight:700;font-size:17px;animation:fadeup .4s both;animation-delay:calc(var(--i)*55ms)}
 .rvlist li span{flex:none;width:32px;height:32px;border-radius:50%;background:var(--qa);color:#fff;display:grid;place-items:center;font:900 16px Tajawal}
-.rvnotes{background:color-mix(in srgb,var(--qa) 10%,var(--card));border:1px solid color-mix(in srgb,var(--qa) 30%,var(--line));border-radius:18px;padding:12px 16px;margin-bottom:16px}
-.rvnotes b{display:block;font:700 22px Amiri,serif;color:var(--qa);margin-bottom:4px}
-.rvnotes ul{margin:0;padding-inline-start:20px}.rvnotes li{margin:6px 0;font-size:16px;line-height:1.7}
+.rvnotes{background:color-mix(in srgb,var(--qa) 7%,var(--card));border:1px solid color-mix(in srgb,var(--qa) 26%,var(--line));border-radius:20px;padding:12px 12px 6px;margin-bottom:16px}
+.rvnotes b{display:flex;align-items:center;gap:12px;font:700 26px Amiri,serif;color:var(--qa);margin:0 6px 8px}
+.rvnotes b::after{content:'';flex:1;height:2px;border-radius:2px;background:linear-gradient(to left,color-mix(in srgb,var(--qa) 45%,transparent),transparent)}
+.rvnotes ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rvnotes li{display:flex;gap:10px;align-items:center;margin:0;background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--qa);border-radius:14px;padding:10px 12px;font:700 17px/1.75 Tajawal,sans-serif;color:var(--ink);text-wrap:balance}
+.rvnotes li i{flex:none;width:32px;height:32px;border-radius:50%;background:color-mix(in srgb,var(--qa) 16%,#fff);display:grid;place-items:center}
+.rvnotes li i::after{content:'';width:10px;height:10px;border-radius:50%;background:var(--qa)}
+.rvnotes li.hd span{color:color-mix(in srgb,var(--qa) 60%,#2b1a10)}
+.rvnotes li.hd small{display:block;margin-top:2px;font:700 14px Tajawal;color:var(--soft)}
+.rvnotes{margin-top:24px;padding:0;overflow:hidden;background:color-mix(in srgb,var(--qa) 9%,#fff);border:1.5px solid var(--qa)}
+.rvnotes b{margin:0 0 10px;padding:10px 16px;background:var(--qa);color:#fff}
+.rvnotes b::before{content:'';flex:none;width:18px;height:24px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%);order:-1}
+.rvnotes b::after{background:linear-gradient(to left,rgba(255,255,255,.55),transparent)}
+.rvnotes ul{padding:0 12px 12px}
 .rvgo{text-align:center}.rvgo .btn{background:var(--qa)}
 .fb{display:flex;align-items:center;gap:12px;max-width:420px;margin:0 auto 18px;padding:14px 18px;border-radius:20px;background:var(--card);border:2px solid var(--line);color:var(--ink);text-decoration:none;text-align:start;transition:border-color .25s,transform .25s}
 .fb:hover,.fb:focus-visible{border-color:var(--accent);transform:translateY(-2px)}.fb:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
@@ -728,6 +739,8 @@ if(H0&&ready.some(e=>e.id===H0))setTimeout(()=>$('watch').scrollIntoView({block:
 // ===== الاختبار =====
 const LET=['أ','ب','ج','د'];
 const fmt=t=>t.replace(/ﷺ/g,'<span class="saw">ﷺ</span>');
+const glue=t=>t.replace(/(?<=^|[\s\u00A0])(لا|في|إلى|على|عن|من|حتى|أن|أو|ثم|قبل|بعد|حين|عند|التي|الذين|ولا|ولو)\s/g,'$1\u00A0');
+const noteLi=t=>{t=glue(t);const m=t.match(/^(«[^»]+»)\s*((?:رواه|متفق).*)$/);return m?`<li class="hd"><i></i><span>${fmt(m[1])}<small>${m[2]}</small></span></li>`:`<li><i></i><span>${fmt(t)}</span></li>`};
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const CHECK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 let QS=null, lastFocus=null;
@@ -835,7 +848,7 @@ function openReview(id){
  lastFocus=document.activeElement;
  $('rv').style.setProperty('--qa',e.accent);
  $('rvtitle').textContent=(QUIZ[e.id]?'مراجعة قبل اختبار ':'مراجعة ')+e.title;
- $('rvbody').innerHTML=`<ol class="rvlist">${e.items.map((t,i)=>`<li style="--i:${i}"><span>${NUM[i]}</span>${fmt(t)}</li>`).join('')}</ol><div class="rvnotes"><b>تذكّر</b><ul>${e.notes.map(t=>`<li>${fmt(t)}</li>`).join('')}</ul></div>${QUIZ[e.id]?`<p class="rvgo"><button class="btn" type="button" id="rvgo">ابدأ الاختبار</button></p>`:''}`;
+ $('rvbody').innerHTML=`<ol class="rvlist">${e.items.map((t,i)=>`<li style="--i:${i}"><span>${NUM[i]}</span>${fmt(glue(t))}</li>`).join('')}</ol><div class="rvnotes"><b>تذكّر</b><ul>${e.notes.map(noteLi).join('')}</ul></div>${QUIZ[e.id]?`<p class="rvgo"><button class="btn" type="button" id="rvgo">ابدأ الاختبار</button></p>`:''}`;
  $('rv').classList.add('on'); document.body.style.overflow='hidden'; $('rvbox').scrollTop=0;
  ovEnter(e.id+'-review');
  if($('rvgo'))$('rvgo').addEventListener('click',()=>{closeReview(true);openQuiz(e.id);});
