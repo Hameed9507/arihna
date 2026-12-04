@@ -60,7 +60,7 @@ function skyCard(x0,y0,w,h,sunU,a,o={}){if(a<=0)return;g.save();g.globalAlpha=a;
  if(o.labels){txt('الشروق',x0+70,hz+58,'900 34px Taj',SUB,1);txt('الغروب',x0+w-70,hz+58,'900 34px Taj',SUB,1)}
  g.restore();g.strokeStyle=IN;g.lineWidth=4;rr(x0,y0,w,h,34);g.stroke();g.restore()}
 // ---------- clock with a shaded span ----------
-function clock(x,y,r,m0,m1,m2,u,a,label){if(a<=0)return;g.save();g.globalAlpha=a;
+function clock(x,y,r,m0,m1,m2,u,a,label,topL,midL){if(a<=0)return;g.save();g.globalAlpha=a;
  g.shadowColor='rgba(60,40,20,0.14)';g.shadowBlur=18;g.shadowOffsetY=6;g.fillStyle='#FFFDF8';g.beginPath();g.arc(x,y,r,0,7);g.fill();g.shadowColor='transparent';
  const A=m=>-Math.PI/2+m/60*2*Math.PI;
  const e1=lerp(m0,m1,u),e2=lerp(m1,m2,clamp(u*2-1,0,1));
@@ -69,6 +69,8 @@ function clock(x,y,r,m0,m1,m2,u,a,label){if(a<=0)return;g.save();g.globalAlpha=a
  g.globalAlpha=a;for(let k=0;k<12;k++){const an=A(k*5);seg(g,[x+(r-14)*Math.cos(an),y+(r-14)*Math.sin(an)],[x+(r-30)*Math.cos(an),y+(r-30)*Math.sin(an)],k%3?4:7,'rgba(74,40,20,0.6)')}
  g.strokeStyle=IN;g.lineWidth=8;g.beginPath();g.arc(x,y,r,0,7);g.stroke();
  seg(g,[x,y],[x+(r*0.62)*Math.cos(A(e2>m1?e2:e1)),y+(r*0.62)*Math.sin(A(e2>m1?e2:e1))],9,INK);g.fillStyle=INK;g.beginPath();g.arc(x,y,12,0,7);g.fill();
+ if(topL){g.fillStyle='#FFFDF8';rr(x-52,y-r+14,104,40,20);g.fill();txt(topL,x,y-r+35,'900 28px Taj',IN,1)}
+ if(midL){g.font='900 30px Taj';const mw=g.measureText(midL).width+28;g.fillStyle='rgba(255,253,248,0.94)';rr(x-mw/2,y+r*0.2,mw,46,23);g.fill();txt(midL,x,y+r*0.2+24,'900 30px Taj',INK,1)}
  g.restore();if(label)badge(label,x,y+r+52,a,34,'#FFFFFF',INK)}
 // ---------- RTL timeline from Asr prayer to sunset ----------
 function asrBar(x0,x1,y,u,a){if(a<=0)return;g.save();g.globalAlpha=a;
@@ -108,14 +110,14 @@ function drawStage(t){const s=stepAt(t),end=clamp((CARD0+0.2-t)/0.4,0,1);
    fig('CHEST',600,0.6,a)}
   else if(t<c0){fig('JALSA',600,0.72,a);badge('بعد صلاة الفجر',600,GY+84,a,34,GOLD);const k=a*on(t,W_('1b',4));tile(620,960,340,150,'لا تتطوع','بصلاة لا سبب لها',1,k)}
   if(card>0){skyCard(90,930,900,500,lerp(-0.06,0.15,ease((t-c0)/2.6)),card,{spear:on(t,W_('1c',4)),zone:0,zoneA:0.5,labels:1});
-   const d=during(t,byId('1d').t0+0.15,e0);if(d>0){g.save();g.globalAlpha=1;clock(830,1090,115,0,15,20,clamp((t-W_('1d',4))/1.4,0,1),card*d,'بعد الشروق');g.restore()}}
+   const d=during(t,byId('1d').t0+0.15,e0);if(d>0){g.save();g.globalAlpha=1;clock(800,1075,135,0,15,20,clamp((t-W_('1d',4))/1.4,0,1),card*d,'بعد الشروق','الشروق','١٥ إلى ٢٠ دقيقة');g.restore()}}
   const du=a*on(t,e0);if(du>0){fig(t<W_('1f',2)?'JALSA':blend('JALSA','CHEST',(t-W_('1f',2))/0.6),600,0.72,du);badge('الضحى',600,GY+84,du*on(t,W_('1e',3)),36,GOLD);
    if(t>W_('1f',2))check(780,1000,40,du*on(t,W_('1f',3)))}}
  // ----- 2: before Dhuhr -----
  if((a=sA(2))>0){const q0=byId('2q').t0+0.15;const card=a*clamp((q0-t)/0.3,0,1);const tilt=clamp((t-W_('2c',1))/1.4,0,1);
   horizonWin(WIN_X,GY,litNow,0.5+0.06*tilt,a*(1-card),WIN_S,{pulse:1,t});
   if(card>0){skyCard(90,880,900,540,0.5+0.07*ease(tilt),card,{pole:1,shadowA:on(t,W_('2c',1)+0.8),zone:1,zoneA:1-0.6*tilt,top:'#E3EEF8',bot:'#FFF6E2'});
-   const c=during(t,byId('2b').t0+0.15,byId('2c').t0+0.1);clock(830,1040,110,50,60,60,clamp((t-W_('2b',5))/1.2,0,1),card*c,'قبل دخول الظهر');
+   const c=during(t,byId('2b').t0+0.15,byId('2c').t0+0.1);clock(800,1050,135,50,60,60,clamp((t-W_('2b',5))/1.2,0,1),card*c,'قبل دخول الظهر','الظهر','١٠ دقائق');
    const ok=card*on(t,W_('2c',5));if(ok>0){check(270,1000,46,ok);badge('دخل وقت الظهر',270,1090,ok,34,'#2F7D4F')}}
   const sit=a*on(t,q0);if(sit>0)fig('JALSA',620,0.7,sit)}
  // ----- 3: after Asr -----
@@ -138,7 +140,8 @@ function drawStage(t){const s=stepAt(t),end=clamp((CARD0+0.2-t)/0.4,0,1);
    if(t<sitT){const k=Math.min(seq.length-1,Math.floor(c/dur)),f=clamp((c-k*dur)/Math.min(0.9,dur*0.45),0,1);fig(k===0?'CHEST':blend(seq[k-1],seq[k],f),560,0.8,a)}
    else fig(blend('TASH','JALSA',(t-sitT)/0.6),560,0.8,a)}
   badge('بعد العصر',560,GY+84,a*clamp((pr-t)/0.3,0,1),34,GOLD);
-  const ti=a*on(t,W_('5b',3))*clamp((byId('5q').t0+0.2-t)/0.3,0,1);tile(780,780,260,160,'١','ركعتان',1,ti);arrowL(620,500,860,ti*on(t,W_('5b',6)));tile(340,780,260,160,'٢','ثم اجلس',0,ti*on(t,W_('5b',6)));
+  const c5=byId('5c').t0+0.15;const rp=a*clamp((c5-t)/0.3,0,1);if(rp>0){const lit=on(t,W_('5b',3),0.4);tile(720,780,250,170,lit>0.5?'':'؟','ركعتين',lit>0.5,rp);tile(400,780,250,170,'؟','تجلس',0,rp*(1-0.55*lit));if(lit>0){g.save();g.globalAlpha=rp*lit;g.fillStyle='#FFFFFF';g.beginPath();g.arc(720,833,30,0,7);g.fill();g.strokeStyle=IN;g.lineWidth=7;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(707,834);g.lineTo(716,844);g.lineTo(734,822);g.stroke();g.restore()}}
+  const ti=a*on(t,c5)*clamp((byId('5q').t0+0.2-t)/0.3,0,1);tile(780,780,260,160,'١','ركعتان',1,ti);arrowL(620,500,860,ti*on(t,W_('5b',6)));tile(340,780,260,160,'٢','ثم اجلس',0,ti*on(t,W_('5b',6)));
   const sb=a*during(t,byId('5c').t0+0.2,byId('5q').t0+0.2);badge('صلاة لها سبب',560,990,sb,42)}
  // ----- 6: the missed obligatory prayer -----
  if((a=sA(6))>0){const c0=byId('6c').t0+0.15;const bedA=a*clamp((c0+0.2-t)/0.4,0,1);
@@ -183,7 +186,7 @@ function render(T){
  drawBG(t);const s=stepAt(t);
  if(s>0){const fa=clamp((CARD0-t)/0.3,0,1),ap=eob((t-STEPSTART[s]+0.2)/0.45);
   if(s<=NR){g.save();g.translate(540,290);g.scale(0.7+0.3*ap,0.7+0.3*ap);txt(ar(s),0,0,'900 140px Kufi',IN,clamp(ap,0,1)*fa);g.restore();txt('الوقت '+ORD[s]+' من ٣',540,395,'900 38px Taj',SUB,fa)}
-  else badge(LBL[s],540,330,clamp(ap,0,1)*fa,46);
+  else{if(s===5){const k=clamp((t-STEPSTART[5]+0.2)/2.4,0,1);const pul=(0.5-0.5*Math.cos(k*4*Math.PI))*(1-k*0.4);if(k<1){const gr=g.createRadialGradient(540,330,0,540,330,260);gr.addColorStop(0,`rgba(206,147,216,${0.75*pul})`);gr.addColorStop(1,'rgba(206,147,216,0)');g.fillStyle=gr;g.fillRect(200,150,680,360)}}badge(LBL[s],540,330,clamp(ap,0,1)*fa,46)}
   const hp=P.find(p=>p.step===s&&p.head);if(hp){const ha=clamp((t-hp.t1+0.15)/0.3,0,1)*fa;if(ha>0){const tx=hp.L.flat().map(i=>DISP[i]).join(' ');g.save();g.globalAlpha=ha;g.font='900 46px Taj';const cw=g.measureText(tx).width+80;g.fillStyle=INL;rr(540-cw/2,452,cw,76,38);g.fill();g.restore();txt(tx,540,491,'900 46px Taj',IN,ha)}}}
  for(const p of P){if(t<p.t0||t>p.t1+0.1)continue;const y0=p.step===0?(p.id==='q'||p.id==='a1'?290:300):(p.head?500:(p.step<=NR?560:500));drawPage(Object.assign({},p,{big:p.head?1:p.big}),t,y0)}
  drawStage(t);

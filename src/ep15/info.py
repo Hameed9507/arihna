@@ -5,7 +5,7 @@ async def main():
         br=await p.chromium.launch(args=['--allow-file-access-from-files']);pg=await br.new_page()
         await pg.goto('file:///home/claude/ep15/build/scene.html');await pg.evaluate("render(30)")
         I=await pg.evaluate("INFO")
-        I['TAPS']=await pg.evaluate("[W_('q',2),W_('q',4),W_('1a',7),W_('1a',5),W_('1b',4),W_('4a',3),W_('4a',6),W_('5b',3),W_('5b',6),W_('6d',1)]")
+        I['TAPS']=await pg.evaluate("[W_('q',2),W_('q',4),W_('1a',7),W_('1a',5),W_('1b',4),W_('4a',3),W_('4a',6),W_('5b',3),W_('5b',6),byId('5c').t0+0.15,W_('6d',1)]")
         I['CHECK']=await pg.evaluate("[W_('1f',3),W_('2c',5)]")
         I['CLOCK']=await pg.evaluate("[[W_('1d',4),1.4],[W_('2b',5),1.2]]")
         I['RING']=await pg.evaluate("[W_('6a',2),W_('6b',0)+0.4]")
