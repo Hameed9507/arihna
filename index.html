@@ -271,6 +271,14 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 16px 40px
 .eshare button.done{color:#2F7D47}
 .eshare button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 @media(min-width:701px){.esteps{align-items:flex-start}.eshare{justify-content:flex-start}}
+.arc .chk{display:none}.arc.done .chk{display:inline}
+.ep{position:relative}
+.ep .epchk{display:none;position:absolute;top:6px;inset-inline-start:6px;width:26px;height:26px}
+.ep .epchk svg{width:100%;height:100%;display:block}
+.ep.done .epchk{display:block}
+.prog{text-align:center;margin:6px 0 0;font:800 15px Tajawal;color:#2E7D4F}
+.prog[hidden]{display:none}
+.prog svg{width:18px;height:18px;vertical-align:-4px;margin-inline-end:6px}
 </style>
 </head>
 <body>
@@ -283,6 +291,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 16px 40px
   <p class="start"><button class="cta" id="cta" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff" opacity=".22"/><path d="M15.8 12 9.6 15.9V8.1z" fill="#fff"/></svg><span id="ctatxt"></span><small id="ctadur"></small></button></p>
   <div class="arcade" id="arcade" aria-label="حلقات السلسلة"></div>
   <p class="note">أو اختر حلقة من الأبواب<span id="swipe">، واسحب لترى بقية الحلقات</span></p>
+  <p class="prog" id="prog" hidden></p>
  </div>
 </header>
 
@@ -333,35 +342,35 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 16px 40px
 {
 const ICON='<svg class="qicon" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="5" width="27" height="37" rx="5" fill="var(--card)" stroke="currentColor" stroke-width="3"/><path d="M13 14h15M13 21h10" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M13 31l4.5 4.5 8.5-9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(32 39 28)"><rect x="35" y="11" width="8" height="24" rx="2" fill="currentColor"/><path d="M35 35l4 7 4-7z" fill="currentColor"/><rect x="35" y="11" width="8" height="5" rx="2" fill="currentColor" opacity=".55"/></g></svg>';
 const EPS=[
- {id:'shurut',n:1,title:'شروط الصلاة',count:'تسعة شروط',accent:'#E0663A',btn:'#BA5530',ready:true,sec:48,fast:'ep1.mp4',edu:'ep1-edu.mp4',poster:'ep1.jpg',
+ {id:'shurut',n:1,title:'شروط الصلاة',ask:'صلّيت ثم تذكّرت أنك كنت على غير وضوء، فماذا تفعل؟',count:'تسعة شروط',accent:'#E0663A',btn:'#BA5530',ready:true,sec:48,fast:'ep1.mp4',edu:'ep1-edu.mp4',poster:'ep1.jpg',
   items:['الإسلام','العقل','التمييز','رفع الحدث','إزالة النجاسة','ستر العورة','دخول الوقت','استقبال القبلة','النية'],notes:['الشرط لا تصح الصلاة إلا به، فتأكد منه قبل التكبير وحافظ عليه حتى التسليم','من صلى ناسيًا أنه على غير وضوء تطهّر وأعاد صلاته','من لم يعلم بنجاسة في ثوبه أو بدنه إلا بعد الصلاة قال فيه الشيخ ابن باز: «فصلاته صحيحة»','يُرفع الحدث الأصغر بالوضوء، والأكبر بالغسل، ويقوم التيمم مقامهما عند فقد الماء أو العجز عن استعماله','تُزال النجاسة من البدن والثوب والمكان','النية محلها القلب'],src:'كما عدّها الشيخ ابن باز في «الدروس المهمة لعامة الأمة»، وحكم من نسي الحدث أو النجاسة من مجموع فتاواه (10/401).'},
- {id:'arkan',n:2,title:'أركان الصلاة',count:'أربعة عشر ركنًا',accent:'#0F7C78',ready:true,sec:100,fast:'ep2.mp4',edu:'ep2-edu.mp4',poster:'ep2.jpg',
+ {id:'arkan',n:2,title:'أركان الصلاة',ask:'في صلاتك أربعة عشر ركنًا، فهل تعرفها كلها؟',count:'أربعة عشر ركنًا',accent:'#0F7C78',ready:true,sec:100,fast:'ep2.mp4',edu:'ep2-edu.mp4',poster:'ep2.jpg',
   items:['القيام مع القدرة','تكبيرة الإحرام','قراءة الفاتحة','الركوع','الاعتدال بعد الركوع','السجود على الأعضاء السبعة','الرفع من السجود','الجلسة بين السجدتين','الطمأنينة في جميع الأفعال','الترتيب بين الأركان','التشهد الأخير','الجلوس له','الصلاة على النبي صلى الله عليه وسلم','التسليمتان'],notes:['القيام ركن في الفريضة على من قدر عليه، ومن عجز صلى على حسب استطاعته','تكبيرة الإحرام ركن، وبقية التكبيرات واجبات','السجود على سبعة أعضاء: الجبهة مع الأنف، واليدان، والركبتان، وأطراف القدمين','الطمأنينة ركن في جميع أفعال الصلاة','التشهد الأخير ركن، والتشهد الأول واجب'],src:'كما عدّها الشيخ ابن باز في «الدروس المهمة لعامة الأمة»، الدرس السابع.'},
- {id:'wajibat',n:3,title:'واجبات الصلاة',count:'ثمانية واجبات',accent:'#2C6E9E',ready:true,sec:66,fast:'ep3.mp4',edu:'ep3-edu.mp4',poster:'ep3.jpg',
+ {id:'wajibat',n:3,title:'واجبات الصلاة',ask:'نسيت التشهد الأول وقمت إلى الركعة الثالثة، فماذا تفعل؟',count:'ثمانية واجبات',accent:'#2C6E9E',ready:true,sec:66,fast:'ep3.mp4',edu:'ep3-edu.mp4',poster:'ep3.jpg',
   items:['التكبيرات غير تكبيرة الإحرام','قول سمع الله لمن حمده','قول ربنا ولك الحمد','قول سبحان ربي العظيم في الركوع','قول سبحان ربي الأعلى في السجود','قول رب اغفر لي بين السجدتين','التشهد الأول','الجلوس للتشهد الأول'],notes:['من ترك واجبًا ناسيًا جبره بسجود السهو، ومن تركه عمدًا بطلت صلاته','الركن لا يسقط بالنسيان، والواجب يجبره سجود السهو','«سمع الله لمن حمده» للإمام والمنفرد، و«ربنا ولك الحمد» للإمام والمأموم والمنفرد','الواجب في التسبيح مرة واحدة، وتكراره أفضل'],src:'كما عدّها الشيخ ابن باز في «الدروس المهمة لعامة الأمة».'},
- {id:'sunan',n:4,title:'سنن الصلاة',count:'ست عشرة سنة من سنن الصلاة',accent:'#5A8F29',btn:'#507F24',ready:true,sec:103,fast:'ep4.mp4',edu:'ep4-edu.mp4',poster:'ep4.jpg',
+ {id:'sunan',n:4,title:'سنن الصلاة',ask:'نسيت دعاء الاستفتاح، فهل تبطل صلاتك؟',count:'ست عشرة سنة من سنن الصلاة',accent:'#5A8F29',btn:'#507F24',ready:true,sec:103,fast:'ep4.mp4',edu:'ep4-edu.mp4',poster:'ep4.jpg',
   items:['دعاء الاستفتاح','وضع اليمنى على اليسرى في القيام','رفع اليدين في مواضعه الأربعة','الزيادة على تسبيحة في الركوع والسجود','الزيادة على «ربنا ولك الحمد» وتكرار «رب اغفر لي»','استواء الرأس مع الظهر في الركوع','مجافاة العضدين والبطن والفخذين في السجود','رفع الذراعين عن الأرض في السجود','الافتراش في التشهد الأول وبين السجدتين','التورك في التشهد الأخير من الثلاثية والرباعية','الإشارة بالسبابة في التشهد','الصلاة على النبي صلى الله عليه وسلم في التشهد الأول','الدعاء في التشهد الأخير','الجهر بالقراءة في الصلاة الجهرية','الإسرار بها في الصلاة السرية','قراءة ما تيسر بعد الفاتحة'],notes:['السنن لا تبطل الصلاة بتركها، لكنها تكملها ويؤجر فاعلها','التسبيحة الواحدة واجبة، وما زاد عليها سنة','رفع اليدين في أربعة مواضع: عند التكبير، والركوع، والرفع منه، والقيام إلى الثالثة','الافتراش في التشهد الأول وبين السجدتين، والتورك في التشهد الأخير من الثلاثية والرباعية'],src:'كما عدّها الشيخ ابن باز في «الدروس المهمة لعامة الأمة».'},
- {id:'sahw',n:5,title:'سجود السهو',count:'ثلاثة أسباب',accent:'#6B4FA3',ready:true,sec:80,fast:'ep5.mp4',edu:'ep5-edu.mp4',poster:'ep5.jpg',
+ {id:'sahw',n:5,title:'سجود السهو',ask:'شككت في صلاتك، أصلّيت ثلاثًا أم أربعًا؟ فماذا تفعل؟',count:'ثلاثة أسباب',accent:'#6B4FA3',ready:true,sec:80,fast:'ep5.mp4',edu:'ep5-edu.mp4',poster:'ep5.jpg',
   items:['الزيادة كأن يزيد ركوعًا أو سجودًا أو ركعة ساهيًا','النقص كأن ينسى واجبًا كالتشهد الأول','الشك كأن لا يدري أصلى ثلاثًا أم أربعًا','موضع السجود قبل السلام وبعده','من نسي سنة فلا يلزمه سجود'],notes:['سجود السهو سجدتان يجبر بهما المصلي ما وقع في صلاته من خلل سهوًا','أسبابه ثلاثة: الزيادة، والنقص، والشك','إذا شك في عدد الركعات: فإن ترجّح عنده أحد الأمرين عمل به وسجد للسهو بعد السلام، وإن لم يترجّح بنى على الأقل وسجد قبل السلام','من نسي التشهد الأول فقام: إن تذكّر قبل أن يستتم قائمًا رجع فجلس، وإن استتم قائمًا مضى ولم يرجع وسجد للسهو قبل السلام','قال الشيخ ابن باز: لو سجد قبل السلام أو بعده صح ولا حرج','ترك السنة سهوًا لا يلزمه به سجود'],src:'موضع السجود كما بيّنه الشيخ ابن عثيمين في «رسالة في سجود السهو»، وقول الشيخ ابن باز من فتاواه.'},
- {id:'mubtilat',n:6,title:'مبطلات الصلاة',count:'ثمانية مبطلات',accent:'#B8323F',ready:true,sec:56,fast:'ep6.mp4',edu:'ep6-edu.mp4',poster:'ep6.jpg',
+ {id:'mubtilat',n:6,title:'مبطلات الصلاة',ask:'تبسّمت وأنت تصلي، فهل بطلت صلاتك؟',count:'ثمانية مبطلات',accent:'#B8323F',ready:true,sec:56,fast:'ep6.mp4',edu:'ep6-edu.mp4',poster:'ep6.jpg',
   items:['الكلام عمدًا','الضحك','الأكل','الشرب','انكشاف العورة','الانحراف الكثير عن جهة القبلة','العبث الكثير المتوالي','انتقاض الطهارة'],notes:['الصلاة تسبيح وتكبير وقراءة قرآن، ولا يصلح فيها شيء من كلام الناس','الكلام عمدًا يبطلها، أما الناسي والجاهل فلا تبطل صلاته','الضحك يبطلها، أما التبسم فلا','المبطل من الانحراف عن القبلة الكثير، ومن العبث الكثير المتوالي'],src:'كما عدّها الشيخ ابن باز في «الدروس المهمة لعامة الأمة»، وحكم التبسم من فتاواه.'},
- {id:'akhta',n:7,title:'أخطاء تقع في الصلاة',count:'أحد عشر خطأً',accent:'#C27C0E',btn:'#A1670C',ready:true,sec:135,edu:'ep7-edu.mp4',poster:'ep7.jpg',
+ {id:'akhta',n:7,title:'أخطاء تقع في الصلاة',ask:'ما الذي وصفه النبي ﷺ بأنه اختلاس يختلسه الشيطان من صلاة العبد؟',count:'أحد عشر خطأً',accent:'#C27C0E',btn:'#A1670C',ready:true,sec:135,edu:'ep7-edu.mp4',poster:'ep7.jpg',
   items:['لا تصلِّ بحضرة طعام تشتهيه ولا وأنت تحبس البول أو الغائط','سوِّ صفك فتسوية الصفوف من إقامة الصلاة','النية محلها القلب والتلفظ بها بدعة كما قال الشيخ ابن باز','لا ترفع بصرك إلى السماء في صلاتك','لا تلتفت لغير حاجة فالالتفات اختلاس من الشيطان','لا تضع يدك على خاصرتك في الصلاة','اكظم التثاؤب ما استطعت','اطمئن في ركوعك وسجودك فالطمأنينة ركن','لا تسبق إمامك','ارفع ذراعيك عن الأرض في السجود','لا تكفّ ثوبك عند السجود'],notes:['الالتفات لغير حاجة اختلاس يختلسه الشيطان من صلاة العبد','النية محلها القلب ولا يُتلفظ بها','الطمأنينة في الركوع والسجود ركن لا تصح الصلاة بدونه','أُمر النبي ﷺ أن يسجد على سبعة أعضاء: الجبهة واليدين والركبتين وأطراف القدمين'],src:'الأحاديث من صحيحي البخاري ومسلم، وحكم التلفظ بالنية من مجموع فتاوى الشيخ ابن باز.'},
- {id:'imam',n:8,title:'الإمام والمأموم',count:'أربع أحوال وثلاثة أحكام',accent:'#A23A72',ready:true,sec:128,edu:'ep8-edu.mp4?v=2',poster:'ep8.jpg',
+ {id:'imam',n:8,title:'الإمام والمأموم',ask:'رفعت رأسك من الركوع قبل إمامك، فما حكم ذلك؟',count:'أربع أحوال وثلاثة أحكام',accent:'#A23A72',ready:true,sec:128,edu:'ep8-edu.mp4?v=2',poster:'ep8.jpg',
   items:['المسابقة: أن تسبق إمامك، وهي محرمة','الموافقة: أن تفعل معه في اللحظة نفسها، وهي مكروهة','التخلف: أن تتأخر عنه بلا عذر، وهو خلاف السنة','المتابعة: أن تنتقل بعده مباشرة، وهي السنة','إذا كنت رجلًا وحدك مع الإمام فقف عن يمينه محاذيًا له','ادخل مع الإمام على أي حال وجدته، ومن أدرك الركوع أدرك الركعة','على الإمام أن يخفف مع إتمام الصلاة'],notes:['المتابعة هي السنة: تنتقل بعد إمامك مباشرة إذا وصل إلى الركن وانقطع صوته','المسابقة محرمة، والموافقة في الأفعال مكروهة، ومن كبّر للإحرام قبل أن يتم الإمام تكبيره لم تنعقد صلاته','وإن خرجت في نزهة أو رحلة وصلّيت بأهلك جماعة فتذكّر: الرجل يقف عن يمين الإمام محاذيًا له، والمرأة من محارمه تقف خلفه','من كبّر للإحرام ثم ركع والإمام راكع أدرك الركعة، ثم يتم ما فاته بعد سلام إمامه'],src:'الأحاديث من صحيحي البخاري ومسلم، وأحوال المأموم من الشرح الممتع للشيخ ابن عثيمين، وبقية الأحكام من فتاوى الشيخ ابن باز.'},
- {id:'safar',n:9,title:'صلاة المسافر',count:'تسعة أحكام',accent:'#A0632D',btn:'#7E4A1E',ready:true,sec:118,edu:'ep9-edu.mp4?v=2',poster:'ep9.jpg?v=2',
+ {id:'safar',n:9,title:'صلاة المسافر',ask:'خرجت في نزهة قريبة من بلدك، فهل تقصر الصلاة؟',count:'تسعة أحكام',accent:'#A0632D',btn:'#7E4A1E',ready:true,sec:118,edu:'ep9-edu.mp4?v=2',poster:'ep9.jpg?v=2',
   items:['تُقصر الرباعية وحدها: الظهر والعصر والعشاء ركعتين، أما المغرب فثلاث والفجر ركعتان','لا يبدأ القصر حتى تخرج من عامر بلدك','مسافة القصر نحو ثمانين كيلًا كما قدّرها الشيخ ابن باز، والنزهة دونها تُصلّى فيها صلاة المقيم','من عزم على الإقامة أكثر من أربعة أيام أتمّ من أول يوم، ومن لا يدري متى تنقضي حاجته قصر ولو طالت المدة','من صلى خلف إمام مقيم أتمّ أربعًا','من كان وحده وسمع النداء صلى مع الجماعة ولم يتركها بحجة السفر','الجمع رخصة: الأفضل للسائر أن يجمع، وللنازل أن يصلي كل صلاة في وقتها، وإن جمع فلا حرج','السنة في السفر ترك الرواتب إلا سنة الفجر، مع المحافظة على الوتر','من صلى الجمعة مع الناس صلى العصر في وقتها ولم يجمعها إليها'],notes:['تُقصر الرباعية وحدها: الظهر والعصر والعشاء ركعتين. والمغرب ثلاث والفجر ركعتان في السفر والحضر','لا يبدأ القصر حتى تخرج من عامر بلدك','مسافة القصر نحو ثمانين كيلًا كما قدّرها الشيخ ابن باز. والنزهة دون هذه المسافة تُصلّى فيها صلاة المقيم','من عزم على الإقامة أكثر من أربعة أيام أتمّ صلاته من أول يوم. ومن لا يدري متى تنقضي حاجته يقصر ولو طالت المدة','المسافر خلف الإمام المقيم يتم أربعًا. ومن كان وحده وسمع النداء صلى مع الجماعة','الجمع رخصة: الأفضل للسائر أن يجمع، والأفضل للنازل أن يصلي كل صلاة في وقتها، وإن جمع فلا حرج','السنة في السفر ترك الرواتب إلا سنة الفجر، مع المحافظة على الوتر. ومن صلى الجمعة مع الناس صلى العصر في وقتها'],src:'الأحكام من فتاوى الشيخ ابن باز في مجموع فتاواه، وقيد «من أول يوم» من فتاوى الدروس في موقعه، والحديث من صحيح مسلم.'},
- {id:'sifa',n:10,title:'صفة الصلاة',count:'أربع عشرة خطوة',accent:'#7E7A1E',btn:'#66631A',ready:true,sec:197,edu:'ep10-edu.mp4?v=2',poster:'ep10.jpg?v=2',
+ {id:'sifa',n:10,title:'صفة الصلاة',ask:'هل تصلي كما كان النبي ﷺ يصلي؟',count:'أربع عشرة خطوة',accent:'#7E7A1E',btn:'#66631A',ready:true,sec:197,edu:'ep10-edu.mp4?v=2',poster:'ep10.jpg?v=2',
   items:['استقبال القبلة والنية بالقلب','تكبيرة الإحرام مع رفع اليدين','وضع اليمنى على اليسرى على الصدر','دعاء الاستفتاح','الاستعاذة والبسملة والفاتحة وما تيسر','الركوع','الرفع من الركوع','السجود على الأعضاء السبعة','الجلسة بين السجدتين','السجدة الثانية','الركعة الثانية كالأولى','التشهد الأول','التشهد الأخير','التسليمتان'],notes:['تستقبل القبلة وتنوي بقلبك، ولا تتلفظ بالنية','تكبّر رافعًا يديك حذو منكبيك أو أذنيك، وبصرك إلى موضع سجودك، ثم تضع اليمنى على اليسرى على صدرك','تستفتح، ثم تستعيذ وتبسمل، وتقرأ الفاتحة وما تيسر من القرآن','في الركوع: ظهرك مستوٍ ورأسك حياله، ويداك على ركبتيك، وتقول «سبحان ربي العظيم»','تسجد على سبعة أعضاء: الجبهة مع الأنف، واليدين، والركبتين، وأطراف القدمين، وتقول «سبحان ربي الأعلى»','بين السجدتين تفترش وتقول «رب اغفر لي». والواجب في هذه الأذكار مرة واحدة، والأفضل ثلاثًا كما قرره الشيخ ابن باز','التشهد الأول بعد الركعتين في الثلاثية والرباعية. وفي التشهد الأخير تتورك، وتصلي على النبي ﷺ، وتستعيذ من أربع، ثم تسلّم تسليمتين'],src:'مختصرة من رسالة الشيخ ابن باز «كيفية صلاة النبي صلى الله عليه وسلم»، والأذكار من السنة، وتكرارها ثلاثًا من فتاوى الشيخ ابن باز.'},
- {id:'adhkar',n:11,title:'الأذكار بعد السلام',count:'ستة أذكار',accent:'#4E6272',btn:'#3E4F5C',ready:true,sec:134,edu:'ep11-edu.mp4',poster:'ep11.jpg',
+ {id:'adhkar',n:11,title:'الأذكار بعد السلام',ask:'سلّمت من الفريضة، فما أول ما تقوله؟',count:'ستة أذكار',accent:'#4E6272',btn:'#3E4F5C',ready:true,sec:134,edu:'ep11-edu.mp4',poster:'ep11.jpg',
   items:['الاستغفار ثلاثًا، ثم «اللهم أنت السلام ومنك السلام تباركت يا ذا الجلال والإكرام»','«لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، اللهم لا مانع لما أعطيت ولا معطي لما منعت ولا ينفع ذا الجَد منك الجَد»','«لا حول ولا قوة إلا بالله، لا إله إلا الله ولا نعبد إلا إياه، له النعمة وله الفضل وله الثناء الحسن، لا إله إلا الله مخلصين له الدين ولو كره الكافرون»','سبحان الله ثلاثًا وثلاثين، والحمد لله ثلاثًا وثلاثين، والله أكبر ثلاثًا وثلاثين، وتمام المئة «لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير»','قراءة آية الكرسي','قراءة الإخلاص والمعوذتين: مرة بعد الظهر والعصر والعشاء، وثلاثًا بعد الفجر والمغرب'],notes:['هذه الأذكار بعد السلام من الفريضة، للإمام والمأموم والمنفرد','تبدأ بالاستغفار ثلاثًا، ثم «اللهم أنت السلام ومنك السلام تباركت يا ذا الجلال والإكرام»','علّم النبي ﷺ فقراء المهاجرين التسبيح والتحميد والتكبير بعد كل صلاة، يدركون به من سبقهم','من سبّح الله في دبر كل صلاة ثلاثًا وثلاثين، وحمده ثلاثًا وثلاثين، وكبّره ثلاثًا وثلاثين، وقال تمام المئة «لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير»، غُفرت خطاياه وإن كانت مثل زبد البحر','من قرأ آية الكرسي في دبر كل صلاة مكتوبة لم يمنعه من دخول الجنة إلا أن يموت','الإخلاص والمعوذتان: مرة بعد الظهر والعصر والعشاء، وثلاثًا بعد الفجر والمغرب، كما بيّن الشيخ ابن باز'],src:'الأذكار من السنة الصحيحة، وعدد قراءة الإخلاص والمعوذتين من فتاوى الشيخ ابن باز.'},
- {id:'marid',n:12,title:'صلاة المريض',count:'أربع مراتب',accent:'#2E8B57',btn:'#236B43',ready:true,sec:150,edu:'ep12-edu.mp4',poster:'ep12.jpg',
+ {id:'marid',n:12,title:'صلاة المريض',ask:'مريض لا يستطيع القيام، فكيف يصلي الفريضة؟',count:'أربع مراتب',accent:'#2E8B57',btn:'#236B43',ready:true,sec:150,edu:'ep12-edu.mp4',poster:'ep12.jpg',
   items:['يصلي الفريضة قائمًا إن استطاع، ولو منحنيًا أو معتمدًا على عصا أو جدار','من قدر على القيام وعجز عن الركوع أو السجود صلى قائمًا، وأومأ بالركوع قائمًا وبالسجود جالسًا','فإن عجز عن القيام أو شق عليه صلى قاعدًا، والأفضل أن يتربع في موضع القيام','يومئ القاعد بالركوع، ويسجد على الأرض إن استطاع، وإلا أومأ بالسجود وجعله أخفض من الركوع','فإن عجز عن القعود صلى على جنبه مستقبلًا القبلة، والأيمن أفضل','فإن عجز صلى مستلقيًا ورجلاه إلى القبلة','فإن عجز عن الإيماء برأسه كبّر وقرأ، ونوى الركوع والسجود بقلبه، وأتى بأذكارهما'],
   notes:['لا تسقط الصلاة عن المريض ما دام عقله معه، فلا يؤخرها حتى يشفى','يتطهر بالماء، فإن لم يستطع تيمم، وإن عجز عن إزالة النجاسة صلى على حاله','إن شق عليه أداء كل صلاة في وقتها جمع بين الظهر والعصر وبين المغرب والعشاء، ولا يقصر وهو مقيم في بلده','لا حاجة إلى وسادة يرفعها ليسجد عليها، والإشارة بالإصبع بدل الركوع والسجود ليست بصحيحة','من أقعده المرض عن عمل اعتاده كُتب له مثل ما كان يعمل صحيحًا مقيمًا'],src:'المراتب والأحكام من فتاوى الشيخ ابن باز ورسالته «أحكام صلاة المريض وطهارته»، وقول الشيخ ابن عثيمين من فتواه «كيف يصلي المريض»، والحديثان من صحيح البخاري.'},
- {id:'masbuq',n:13,title:'المسبوق',count:'سبعة أحكام',accent:'#27467A',btn:'#1E3760',ready:true,sec:129,edu:'ep13-edu.mp4',poster:'ep13.jpg',
+ {id:'masbuq',n:13,title:'المسبوق',ask:'وصلت المسجد والإمام راكع، فكيف تدخل معه؟',count:'سبعة أحكام',accent:'#27467A',btn:'#1E3760',ready:true,sec:129,edu:'ep13-edu.mp4',poster:'ep13.jpg',
   items:['امش إلى الصلاة بسكينة ووقار ولا تسرع','كبّر للإحرام قائمًا قبل أن تنحني، وإن كان الإمام راكعًا فكبّر ثانية وأنت تهوي، وإن خشيت فوات الركعة كفتك تكبيرة الإحرام وأنت قائم','ادخل مع الإمام على حاله','تُحسب الركعة إذا وصلت إلى حد الركوع والإمام راكع، فإن رفع قبل ذلك أو شككت فاقضها','قم بعد التسليمة الثانية','ما أدركته أول صلاتك، وما تقضيه آخرها','تُدرك الجمعة بإدراك ركوع الركعة الثانية، وإلا فصلها ظهرًا أربعًا للمقيم'],
   notes:['لا تركع قبل أن تصل إلى الصف','قال النبي ﷺ لأبي بكرة: «زادك الله حرصا ولا تعد»','«من أدرك ركعة من الصلاة فقد أدرك الصلاة»'],src:'الأحكام مستفادة من فتاوى الشيخ ابن باز، والأحاديث من صحيح البخاري.'},
- {id:'qada',n:14,title:'قضاء الصلاة الفائتة',count:'خمسة أحكام',accent:'#CF6478',btn:'#A8485E',ready:true,sec:115,edu:'ep14-edu.mp4',poster:'ep14.jpg',
+ {id:'qada',n:14,title:'قضاء الصلاة الفائتة',ask:'فاتتك صلاة الفجر رغم المنبه، واستيقظت بعد طلوع الشمس، فماذا تفعل؟',count:'خمسة أحكام',accent:'#CF6478',btn:'#A8485E',ready:true,sec:115,edu:'ep14-edu.mp4',poster:'ep14.jpg',
   items:['صلِّ الفائتة حين تستيقظ أو حين تتذكرها، ولا تؤخرها','اقضها كما تصليها في وقتها، فإن فاتتك الفجر فابدأ بسنتها ثم الفريضة، ويُسنّ لك الجهر بالقراءة فيها','ابدأ بالفائتة ثم الحاضرة، إلا إذا خشيت خروج وقت الحاضرة','لك أن تدخل مع الجماعة بنية الفائتة، وإذا صليت المغرب خلف إمام يصلي العشاء ودخلت معه من الركعة الأولى فاجلس إذا قام إلى الرابعة وانتظره حتى تسلم معه','ما صليته بعد الفائتة وأنت ناسٍ صحيح، فلا تعيد إلا الفائتة'],
   notes:['«من نسي صلاة أو نام عنها فكفارتها أن يصليها إذا ذكرها» رواه مسلم','يوم الخندق شغل المشركون النبي ﷺ عن صلاة العصر حتى غربت الشمس، فصلاها ثم صلّى المغرب','استعد للفجر: نم مبكرًا، واضبط المنبه، واطلب ممن في البيت أن يوقظك'],src:'الأحكام مستفادة من فتاوى الشيخ ابن باز، والحديث من صحيح مسلم، وقصة الخندق من صحيح البخاري.'},
  {id:'nahy',n:15,title:'أوقات النهي',ready:false},
@@ -531,6 +540,12 @@ const QUIZ={
 const NUM=['١','٢','٣','٤','٥','٦','٧','٨','٩','١٠','١١','١٢','١٣','١٤','١٥','١٦'];
 const ORDW=['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة','التاسعة','العاشرة','الحادية عشرة','الثانية عشرة','الثالثة عشرة','الرابعة عشرة','الخامسة عشرة','السادسة عشرة','السابعة عشرة','الثامنة عشرة','التاسعة عشرة','العشرون'];
 const ready=EPS.filter(e=>e.ready);
+// ===== ما شاهده الزائر: يُحفظ في جهازه فقط =====
+const LS={get(k,d){try{const v=localStorage.getItem('arihna:'+k);return v==null?d:JSON.parse(v);}catch(_){return d;}},set(k,v){try{localStorage.setItem('arihna:'+k,JSON.stringify(v));}catch(_){}}};
+const done=new Set(LS.get('done',[]).filter(id=>ready.some(e=>e.id===id)));
+// ===== عدّ المشاهدات في لوحة GoatCounter (لا يظهر للزوار ولا يجمع بيانات شخصية) =====
+const GC=(path,title)=>{if(location.protocol==='file:'||/\/tajriba\//.test(location.pathname))return;try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path,title,event:true});}catch(_){}};
+const counted=new Set();
 // ASSET: مسار ملفات المقاطع والصور (فارغ في الموقع، و../ في النسخة التجريبية)
 const ASSET='';
 const AD=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
@@ -549,9 +564,9 @@ let cur=ready[0], routed=null, ovPushed=false, ovFrom=null;
 function drawArcade(){
  const last=ready[ready.length-1];
  $('arcade').innerHTML='<div class="arow">'+EPS.map(e=>{
-  const svg=`<svg viewBox="0 0 100 118" width="100" height="118" aria-hidden="true">${e.ready?`<defs><radialGradient id="g${e.n}" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="${e.accent}" stop-opacity=".55"/><stop offset="1" stop-color="${e.accent}" stop-opacity="0"/></radialGradient></defs>`:''}<path class="face" d="M10 118V50Q50 -6 90 50V118Z"/>${e.ready?`<ellipse class="glow" cx="50" cy="68" rx="38" ry="44" fill="url(#g${e.n})"/>`:''}<line x1="50" y1="14" x2="50" y2="30" stroke="var(--soft)" stroke-width="2"/><rect x="39" y="30" width="22" height="28" rx="6" fill="${e.ready?'#FFE7A8':'var(--bg2)'}" stroke="${e.ready?e.accent:'var(--line)'}" stroke-width="3"/><text x="50" y="104" text-anchor="middle" font-family="Tajawal" font-weight="900" font-size="34" fill="${e.ready?e.accent:'var(--soft)'}">${NUM[e.n-1]}</text></svg>`;
+  const svg=`<svg viewBox="0 0 100 118" width="100" height="118" aria-hidden="true">${e.ready?`<defs><radialGradient id="g${e.n}" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="${e.accent}" stop-opacity=".55"/><stop offset="1" stop-color="${e.accent}" stop-opacity="0"/></radialGradient></defs>`:''}<path class="face" d="M10 118V50Q50 -6 90 50V118Z"/>${e.ready?`<ellipse class="glow" cx="50" cy="68" rx="38" ry="44" fill="url(#g${e.n})"/>`:''}<line x1="50" y1="14" x2="50" y2="30" stroke="var(--soft)" stroke-width="2"/><rect x="39" y="30" width="22" height="28" rx="6" fill="${e.ready?'#FFE7A8':'var(--bg2)'}" stroke="${e.ready?e.accent:'var(--line)'}" stroke-width="3"/><text x="50" y="104" text-anchor="middle" font-family="Tajawal" font-weight="900" font-size="34" fill="${e.ready?e.accent:'var(--soft)'}">${NUM[e.n-1]}</text><g class="chk"><circle cx="80" cy="100" r="12" fill="#2E9E5B" stroke="#fff" stroke-width="2.5"/><path d="M74.5 100.5l3.6 3.6 6.6-7.2" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`;
   return e.ready
-   ?`<button class="arc" type="button" data-id="${e.id}" style="--ac:${e.accent}" aria-label="الحلقة ${ORDW[e.n-1]} ${e.title}">${e===last?'<span class="new" aria-hidden="true">جديد</span>':''}${svg}<b>${e.title}</b></button>`
+   ?`<button class="arc${done.has(e.id)?' done':''}" type="button" data-id="${e.id}" style="--ac:${e.accent}" aria-label="الحلقة ${ORDW[e.n-1]} ${e.title}">${e===last?'<span class="new" aria-hidden="true">جديد</span>':''}${svg}<b>${e.title}</b></button>`
    :`<div class="arc soon" style="--ac:var(--line)">${svg}<b>${e.title}<br><small class="soontag">قريبًا</small></b></div>`;
  }).join('')+'</div>';
  $('arcade').querySelectorAll('button.arc').forEach(b=>b.addEventListener('click',()=>{select(b.dataset.id,true,true);}));
@@ -575,7 +590,7 @@ function centerArc(smooth){
 }
 function drawList(){
  $('eps').innerHTML=EPS.map(e=>e.ready
-  ?`<button class="ep" type="button" data-id="${e.id}" ${cur.id===e.id?'aria-current="true"':''} style="--accent2:${e.accent}" aria-label="الحلقة ${ORDW[e.n-1]} ${e.title}"><img src="${ASSET+e.poster}" alt=""><b>${e.title}</b>${e.sec?`<small class="dur">${fmtDur(e.sec)}</small>`:''}</button>`
+  ?`<button class="ep${done.has(e.id)?' done':''}" type="button" data-id="${e.id}" ${cur.id===e.id?'aria-current="true"':''} style="--accent2:${e.accent}" aria-label="الحلقة ${ORDW[e.n-1]} ${e.title}"><span class="epchk" title="شاهدتها"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#2E9E5B" stroke="#fff" stroke-width="2"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><img src="${ASSET+e.poster}" alt=""><b>${e.title}</b>${e.sec?`<small class="dur">${fmtDur(e.sec)}</small>`:''}</button>`
   :`<div class="ep soon"><span class="dot">${NUM[e.n-1]}</span><b>${e.title}</b><small class="soontag">قريبًا</small></div>`).join('');
  $('eps').querySelectorAll('button.ep').forEach(b=>b.addEventListener('click',()=>select(b.dataset.id,true)));
 }
@@ -603,7 +618,7 @@ function select(id,autoplay,flash){
 const BASE=/^https?:$/.test(location.protocol)?location.origin+location.pathname:'https://hameed9507.github.io/arihna/';
 const HEAD='«أرِحنا بها» سلسلة في أحكام الصلاة';
 const epUrl=e=>BASE+'#'+e.id;
-const epMsg=e=>HEAD+'\nالحلقة '+ORDW[e.n-1]+': '+e.title+'\nشاهد الحلقة وراجعها واختبر نفسك\n'+epUrl(e);
+const epMsg=e=>e.ask?e.ask+'\nشاهد حلقة «'+e.title+'» من سلسلة «أرِحنا بها»\n'+epUrl(e):HEAD+'\nالحلقة '+ORDW[e.n-1]+': '+e.title+'\nشاهد الحلقة وراجعها واختبر نفسك\n'+epUrl(e);
 const allMsg=()=>HEAD+'\nشاهد الحلقات وراجعها واختبر نفسك\n'+BASE;
 const canShare=!!navigator.share;
 function doShare(text){
@@ -653,10 +668,40 @@ function ovLeave(){
  routed=location.hash;
 }
 document.addEventListener('touchstart',()=>{},{passive:true});
-// زر البداية في أول الصفحة
-{const f=ready[0];$('ctatxt').textContent='شاهد الحلقة '+ORDW[f.n-1];$('ctadur').textContent=f.sec?fmtDur(f.sec):'';$('cta').style.background=f.btn||f.accent;
- $('cta').addEventListener('click',()=>select(f.id,true,true));}
-drawArcade();
+// زر البداية في أول الصفحة: الحلقة الأولى، أو «تابع» لمن رجع
+let ctaEp=ready[0];
+function paintCta(){
+ const f=ready[0], last=ready.find(e=>e.id===LS.get('last',null));
+ let e=f, txt='شاهد الحلقة '+ORDW[f.n-1], dur=f.sec?fmtDur(f.sec):'';
+ if(last&&done.size<ready.length){
+  if(!done.has(last.id)){e=last;}
+  else{e=ready.slice(ready.indexOf(last)+1).find(x=>!done.has(x.id))||ready.find(x=>!done.has(x.id))||f;}
+  txt='تابع: '+e.title; dur='';
+ }
+ ctaEp=e; $('ctatxt').textContent=txt; $('ctadur').textContent=dur; $('ctadur').hidden=!dur; $('cta').style.background=e.btn||e.accent;
+}
+function numW(n){return n===1?'حلقة واحدة':n===2?'حلقتين':n<=10?AD(n)+' حلقات':AD(n)+' حلقة';}
+function paintProgress(){
+ const n=done.size, N=ready.length, p=$('prog');
+ if(!n){p.hidden=true;return;}
+ p.hidden=false;
+ p.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#2E9E5B" stroke="#fff" stroke-width="2"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'+(n>=N?'ما شاء الله، شاهدت حلقات السلسلة كلها':'شاهدت '+numW(n)+' من '+AD(N));
+ $('arcade').querySelectorAll('button.arc').forEach(b=>b.classList.toggle('done',done.has(b.dataset.id)));
+ document.querySelectorAll('#eps .ep[data-id]').forEach(b=>b.classList.toggle('done',done.has(b.dataset.id)));
+}
+function markDone(e){
+ if(!done.has(e.id)){done.add(e.id);LS.set('done',[...done]);paintProgress();}
+ if(!counted.has('t'+e.id)){counted.add('t'+e.id);GC('itmam/'+e.id,'إتمام: '+e.title);}
+}
+vid.addEventListener('play',()=>{
+ LS.set('last',cur.id);
+ if(!counted.has('p'+cur.id)){counted.add('p'+cur.id);GC('mushahada/'+cur.id,'مشاهدة: '+cur.title);}
+});
+vid.addEventListener('timeupdate',()=>{if(vid.duration&&vid.currentTime/vid.duration>=0.9)markDone(cur);});
+vid.addEventListener('ended',()=>markDone(cur));
+paintCta();
+$('cta').addEventListener('click',()=>select(ctaEp.id,true,true));
+drawArcade();paintProgress();
 {const fit=()=>{const c=$('arcade');$('swipe').hidden=c.scrollWidth<=c.clientWidth+2;};fit();addEventListener('resize',fit);}
 const H0=(location.hash||'').slice(1);
 select(H0.replace(/-(quiz|review)$/,''),false);
@@ -685,6 +730,7 @@ function dots(){
 }
 function openQuiz(id){
  const e=ready.find(x=>x.id===id); if(!e||!QUIZ[e.id])return;
+ if(!counted.has('q'+e.id)){counted.add('q'+e.id);GC('ikhtibar/'+e.id,'اختبار: '+e.title);}
  if(cur.id!==e.id)select(e.id,false);
  try{vid.pause();}catch(_){}
  lastFocus=document.activeElement;
