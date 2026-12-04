@@ -265,12 +265,12 @@ const WIN_X=150,WIN_S=0.86;
 function drawStage(t){const s=stepAt(t),end=clamp((CARD0+0.2-t)/0.4,0,1);
  // ----- opening -----
  if(s===0){const a1=byId('a1').t0+0.2;const sc=clamp((a1-t)/0.4,0,1);
-  if(sc>0){const sunA=on(t,0,0.3)*sc;skyHint(t,sunA);door(860,sc,on(t,W_('o1',3),0.6));
+  if(sc>0){const sunA=on(t,0,0.3)*sc;skyHint(t,sunA);door(860,sc,on(t,W_('o1',0),0.6));
    const walk=t<W_('o1',5)+0.6;
    if(walk){const X=lerp(150,560,ease((t-0.4)/(W_('o1',5)+0.6-0.4)));fig(walkPose(t),X,0.82,sc,{rug:false})}
    else{fig('DOWN',560,0.82,sc,{rug:false});
     const q=on(t,byId('q').t0+0.2);tile(720,760,250,170,'؟','ركعتين',0,sc*q*on(t,W_('q',2)));tile(400,760,250,170,'؟','تجلس',0,sc*q*on(t,W_('q',4)))}
-   badge('بعد العصر',560,GY+84,sc*on(t,W_('o1',1)),34,GOLD)}
+   badge('بعد العصر',560,GY+84,sc*on(t,W_('o1',4)),34,GOLD)}
   const w=on(t,a1,0.5);if(w>0){const lit=clamp((t-W_('a2',1))/1.2*3,0,3);horizonWin(540,GY-40,lit,0.5,w,1.25);
    const k=on(t,W_('a3',2));badge('النافلة التي لا سبب لها',540,GY+80,w*k,40)}
   return}
