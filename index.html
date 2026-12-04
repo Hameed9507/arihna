@@ -36,17 +36,59 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Tajawal,'Noto 
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:1180px;margin:0 auto}
 header{text-align:center;padding-bottom:8px}
-h1{font:700 clamp(64px,13vw,120px)/1.35 Amiri,serif;margin:0 0 6px;color:var(--ink);position:relative;z-index:1}
-.sub{display:inline-block;font-weight:900;font-size:clamp(20px,3.4vw,28px);margin:6px 0 14px;background:linear-gradient(transparent 55%,rgba(240,140,60,.38) 55% 92%,transparent 92%);padding:0 6px}
+h1{font:700 clamp(56px,12vw,112px)/1.3 Amiri,serif;margin:0 0 2px;color:var(--ink);position:relative;z-index:1}
+.sub{display:inline-block;font-weight:900;font-size:clamp(20px,3.4vw,28px);margin:4px 0 10px;background:linear-gradient(transparent 55%,rgba(240,140,60,.38) 55% 92%,transparent 92%);padding:0 6px}
 .hadith{font:700 clamp(22px,3.6vw,30px)/1.6 Amiri,serif;margin:4px 0 0}
 .ref{color:var(--soft);font-size:14px}
 /* arcade */
-.arcade{margin:22px auto 0;max-width:1000px}
-.arcade svg{width:100%;height:auto;display:block}
-.archbtn{cursor:pointer}.archbtn:focus{outline:none}.archbtn:focus-visible .face{stroke:var(--ink);stroke-width:4}
-.archbtn .face{transition:transform .25s}
-.archbtn:hover .face{filter:brightness(1.06)}
+.start{display:flex;justify-content:center;margin:18px 0 0}
+.cta{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:12px 24px;min-height:56px;font:900 19px Tajawal;color:#fff;background:var(--btn,var(--accent,#C9822B));box-shadow:0 8px 20px rgba(60,30,10,.22);cursor:pointer;transition:transform .15s}
+.cta:active{transform:scale(.97)}
+.cta svg{width:26px;height:26px;flex:none}
+.cta small{font:700 16px Tajawal;opacity:.95;border-inline-start:2px solid rgba(255,255,255,.5);padding-inline-start:10px}
+.cta:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.arcade{margin:22px auto 0;max-width:1000px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.arcade::-webkit-scrollbar{display:none}
+.arow{display:flex;width:max-content;min-width:100%;justify-content:flex-start;border-top:14px solid var(--stone2);border-bottom:12px solid var(--stone2);background:linear-gradient(var(--stone) 0 12px,transparent 12px)}
+.arc{flex:none;width:clamp(90px,24vw,118px);scroll-snap-align:start;position:relative;border:0;border-inline-start:10px solid var(--stone2);background:none;margin:0;padding:12px 5px 12px;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;-webkit-tap-highlight-color:transparent}
+.arc:last-child{border-inline-end:10px solid var(--stone2)}
+.arc svg{width:100%;height:auto;aspect-ratio:100/118;display:block;overflow:visible}
+.arc .face{fill:var(--arch);stroke:var(--ac);stroke-width:3;transition:fill .25s,stroke-width .25s}
+.arc .glow{opacity:.5}
+.arc b{font:700 14px/1.35 Tajawal;min-height:2.7em;text-align:center;color:var(--ink);display:block}
+.arc[aria-current=true] .face{stroke-width:6;fill:color-mix(in srgb,var(--ac) 12%,var(--arch))}
+.arc[aria-current=true] .glow{opacity:.9}
+.arc[aria-current=true] b{color:var(--ac);font-weight:900}
+.arc[aria-current=true]::after{content:'';position:absolute;bottom:3px;left:50%;width:36px;height:5px;border-radius:3px;background:var(--ac);transform:translateX(-50%)}
+.arc.flash .glow{animation:archglow 1.2s ease-out 1}
+@keyframes archglow{0%{opacity:.3}35%{opacity:1}100%{opacity:.9}}
+.arc:focus{outline:none}.arc:focus-visible .face{stroke:var(--ink)}
+.arc:active .face{fill:color-mix(in srgb,var(--ac) 22%,var(--arch))}
+.arc.soon{cursor:default}.arc.soon .face{stroke:var(--line);stroke-dasharray:6 5}
+.arc.soon b{color:var(--soft)}
+.arc .soontag{display:inline-block;margin-top:2px}
+.arc .new{position:absolute;top:4px;left:50%;transform:translateX(-50%);z-index:1;background:var(--ac);color:#fff;font:900 13px Tajawal;border:2px solid #fff;border-radius:999px;padding:0 10px;line-height:1.6}
 .note{text-align:center;color:var(--soft);font-size:14px;margin:10px 0 0}
+.ep .dur{font:700 13px Tajawal;color:var(--soft);margin-top:-4px}
+.howto summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:48px}
+.howto summary::-webkit-details-marker{display:none}
+.howto summary h3{margin:0}
+.howto summary svg{width:22px;height:22px;flex:none;color:var(--soft);transition:transform .25s}
+.howto[open] summary svg{transform:rotate(180deg)}
+.howto[open] .tips{margin-top:14px}
+.howto summary:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:10px}
+.btn.outline{background:var(--card);color:var(--btn,var(--qa));border:2px solid var(--btn,var(--qa))}
+.listhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 16px}
+.listhead h3{margin:0;font-size:clamp(24px,7vw,32px);white-space:nowrap}
+.listhead .sbtn{flex:none;white-space:nowrap}
+.listhead .sbtn{min-height:36px;padding:4px 13px;font-size:14px;gap:6px;border-width:1.5px;position:relative}
+.listhead .sbtn svg{width:16px;height:16px}
+.listhead .sbtn::after{content:'';position:absolute;inset:-5px -2px}
+.src,.info h2,.note,.qres p,.qres h4,.hadith,.epno{text-wrap:balance}
+.iconbtn{width:48px;height:48px;min-height:48px;padding:0;justify-content:center;border-radius:50%}
+.iconbtn svg{width:22px;height:22px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(min-width:1100px){.arcade{max-width:none;width:min(1500px,calc(100vw - 40px));margin-inline:calc(50% - min(750px,50vw - 20px))}.arow{width:100%}.arc{flex:1 1 0;width:auto;min-width:74px}.arc svg{max-width:112px}.arc b{font-size:13px}}
 /* player */
 .player{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
 .screen{position:relative;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#000;box-shadow:0 18px 40px rgba(60,30,10,.25);border:6px solid var(--accent,#C9822B)}
@@ -100,16 +142,13 @@ h3{font:700 32px/1.2 Amiri,serif;margin:0 0 16px}
 .t-share{--tb:light-dark(#FDE6DA,#38231B);--tl:light-dark(#F6CDB8,#56362A);--tc:light-dark(#C2532C,#F4A783)}
 .t-quiz{--tb:light-dark(#FCF1CF,#33291A);--tl:light-dark(#F0DC9C,#524324);--tc:light-dark(#9A6F05,#F0C962)}
 .t-order{--tb:var(--card);--tl:var(--line);--tc:var(--ink)}
-.t-order{flex-wrap:wrap}.tip>div:not(.chips){flex:1 1 0}.chips{flex-basis:100%;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin:4px 0 0}
-.chips span.c{background:var(--cc);color:#fff;font-weight:900;font-size:15px;border-radius:999px;padding:5px 14px;white-space:nowrap}
-.chips i{font-style:normal;color:var(--soft);font-weight:900}
+.tip>div{flex:1 1 0}
 footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 16px 40px}
 .visits{display:table;margin:0 auto 12px;font-size:15px;font-weight:700;color:var(--soft);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 16px}
 .visits[hidden]{display:none}
 .visits svg{width:18px;height:18px;vertical-align:-4px;margin-inline-end:6px}
 .visits b{font-weight:900;color:var(--ink)}
 .credit{font:700 30px/1.6 Amiri,serif;margin:0 auto 6px;display:table;padding:0 6px;background:linear-gradient(90deg,light-dark(#C4512A,#F2A27A),light-dark(#C98A12,#F3CF72));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:.6px light-dark(rgba(196,90,30,.55),rgba(243,190,110,.5))}
-@media(max-width:600px){.arcade .lbl{display:none}}
 @media(max-width:700px){.player{grid-template-columns:minmax(0,1fr)}.screen{max-width:360px;margin:0 auto;width:100%}.info{text-align:center}.items,.nav,.modes{justify-content:center}.more{text-align:center}}
 /* quiz */
 .qicon{width:26px;height:26px;flex:none}
@@ -197,8 +236,6 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 16px 40px
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.4);opacity:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.mk svg path{stroke-dashoffset:0}}
-@keyframes glowp{0%,100%{opacity:.55}50%{opacity:1}}
-.lit{animation:glowp 2.6s ease-in-out infinite}
 .share{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:6px 0 4px}
 .sbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:40px;font:900 16px Tajawal;cursor:pointer;border:2px solid var(--btn,var(--accent,#C9822B));background:var(--btn,var(--accent,#C9822B));color:#fff;transition:transform .12s,background .2s}
 .sbtn.ghost{background:var(--card);color:var(--btn,var(--accent,#C9822B))}
@@ -207,14 +244,8 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 16px 40px
 .sbtn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .sbtn.done{background:#2F7D47;border-color:#2F7D47;color:#fff}
 /* لمسات التفاعل */
-.archbtn .face{transition:transform .2s,fill .2s;transform-box:fill-box;transform-origin:50% 100%}
-.archbtn:active .face{fill:color-mix(in srgb,var(--ac) 24%,var(--arch));transform:scale(.97)}
 .ep img{transition:transform .15s,box-shadow .2s}
 .ep:active img{transform:scale(.95)}
-.pick{display:none;text-align:center;margin:6px 0 0}
-.pickbtn{background:none;border:0;min-height:44px;padding:6px 14px;font:900 16px Tajawal;color:var(--btn,var(--accent));cursor:pointer;text-decoration:underline;text-underline-offset:6px}
-.pickbtn:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:10px}
-@media(max-width:600px){.pick{display:block}}
 .soontag{font:900 12px Tajawal;color:#fff;background:var(--soft);border-radius:20px;padding:2px 10px}
 .qmiss{text-align:start}
 .qmiss h4{text-align:center;margin:0 0 14px}
@@ -223,6 +254,23 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 16px 40px
 .mi .ma{color:var(--btn,var(--qa));font-weight:900;margin:6px 0 4px}
 .mi p{margin:4px 0 0;line-height:1.7}
 .qmiss .nav{justify-content:center}
+.arrow{border-width:1.5px;width:44px;height:44px}
+.arrow:disabled{visibility:hidden}
+.src{font-size:14px}
+.esteps{display:flex;flex-direction:column;align-items:center;gap:10px;margin:18px 0 4px}
+.esteps .btn{width:min(100%,340px);display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.esteps .btn.rev{background:var(--btn,var(--accent));border:2px solid var(--btn,var(--accent));color:#fff}
+.esteps .btn.quiz{background:var(--card);border:1.5px solid var(--btn,var(--accent));color:var(--btn,var(--accent))}
+.esteps .num{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;font:900 15px Tajawal;background:#fff;color:var(--btn,var(--accent))}
+.esteps .btn{position:relative}
+.esteps .bi{width:24px;height:24px;flex:none;position:absolute;inset-inline-end:18px;opacity:.9}
+.esteps .btn.quiz .num{background:var(--btn,var(--accent));color:#fff}
+.eshare{display:flex;justify-content:center;gap:22px;margin:12px 0 0}
+.eshare button{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:8px 6px;min-height:44px;font:700 15px Tajawal;color:var(--btn,var(--accent));cursor:pointer;border-radius:10px}
+.eshare button svg{width:17px;height:17px;flex:none}
+.eshare button.done{color:#2F7D47}
+.eshare button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(min-width:701px){.esteps{align-items:flex-start}.eshare{justify-content:flex-start}}
 </style>
 </head>
 <body>
@@ -232,10 +280,9 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 16px 40px
   <div class="sub">سلسلة في أحكام الصلاة</div>
   <p class="hadith">«يا بلال أقم الصلاة أرحنا بها»</p>
   <div class="ref">رواه أبو داود</div>
+  <p class="start"><button class="cta" id="cta" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff" opacity=".22"/><path d="M15.8 12 9.6 15.9V8.1z" fill="#fff"/></svg><span id="ctatxt"></span><small id="ctadur"></small></button></p>
   <div class="arcade" id="arcade" aria-label="حلقات السلسلة"></div>
-  <p class="note">اضغط على قوس مضيء لتشاهد الحلقة</p>
-  <p class="pick"><button class="pickbtn" id="pickbtn" type="button">اختر الحلقة بالاسم</button></p>
-  <div class="share"><button class="sbtn ghost" id="shareall" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.7l6.8-4M8.6 13.3l6.8 4" stroke="currentColor" stroke-width="2"/></svg><span>شارك السلسلة</span></button></div>
+  <p class="note">أو اختر حلقة من الأبواب<span id="swipe">، واسحب لترى بقية الحلقات</span></p>
  </div>
 </header>
 
@@ -243,7 +290,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 16px 40px
 <section class="band" id="watch">
  <div class="wrap player">
   <div class="shot"><div class="stepchip"><span>١</span>شاهد الحلقة</div><div class="screen" id="screen">
-   <video id="vid" controls playsinline preload="metadata" poster="ep1.jpg"></video>
+   <video id="vid" controls playsinline preload="metadata"></video>
    <div class="endcard" id="endcard"><b id="endtxt"></b><button class="btn" id="endnext" type="button"></button><button class="btn rev" id="endrev" type="button"><svg class="ricon" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="6" width="38" height="36" rx="7" fill="var(--card)" stroke="currentColor" stroke-width="3"/><circle cx="14" cy="17" r="3.2" fill="currentColor"/><circle cx="14" cy="26" r="3.2" fill="currentColor"/><circle cx="14" cy="35" r="3.2" fill="currentColor" opacity=".55"/><path d="M21 17h15M21 26h12M21 35h9" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".55"/></svg>مراجعة ما قبل الاختبار</button><button class="btn quiz" id="endquiz" type="button"><svg class="qicon" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="5" width="27" height="37" rx="5" fill="var(--card)" stroke="currentColor" stroke-width="3"/><path d="M13 14h15M13 21h10" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M13 31l4.5 4.5 8.5-9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(32 39 28)"><rect x="35" y="11" width="8" height="24" rx="2" fill="currentColor"/><path d="M35 35l4 7 4-7z" fill="currentColor"/><rect x="35" y="11" width="8" height="5" rx="2" fill="currentColor" opacity=".55"/></g></svg>اختبر نفسك</button><button class="btn ghost" id="replay" type="button">إعادة الحلقة</button></div>
   </div></div>
   <div class="info">
@@ -253,27 +300,28 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 16px 40px
     <button class="arrow" id="next" type="button" aria-label="الحلقة التالية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
    </div>
    <p class="src" id="src"></p>
-   <div class="share"><button class="sbtn" id="shareep" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.7l6.8-4M8.6 13.3l6.8 4" stroke="currentColor" stroke-width="2"/></svg><span>شارك الحلقة</span></button><button class="sbtn ghost" id="copyep" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 8V5.5A2.5 2.5 0 0 0 13.5 3h-7A2.5 2.5 0 0 0 4 5.5v9A2.5 2.5 0 0 0 6.5 17H8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>نسخ الرابط</span></button></div>
-   <div class="steps"><div class="step"><div class="stepchip"><span>٢</span>راجع</div><button class="btn rev" id="revbtn" type="button"><svg class="ricon" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="6" width="38" height="36" rx="7" fill="var(--card)" stroke="currentColor" stroke-width="3"/><circle cx="14" cy="17" r="3.2" fill="currentColor"/><circle cx="14" cy="26" r="3.2" fill="currentColor"/><circle cx="14" cy="35" r="3.2" fill="currentColor" opacity=".55"/><path d="M21 17h15M21 26h12M21 35h9" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".55"/></svg>مراجعة ما قبل الاختبار</button></div><div class="step"><div class="stepchip"><span>٣</span>اختبر</div><button class="btn quiz" id="quizbtn" type="button"><svg class="qicon" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="5" width="27" height="37" rx="5" fill="var(--card)" stroke="currentColor" stroke-width="3"/><path d="M13 14h15M13 21h10" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M13 31l4.5 4.5 8.5-9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(32 39 28)"><rect x="35" y="11" width="8" height="24" rx="2" fill="currentColor"/><path d="M35 35l4 7 4-7z" fill="currentColor"/><rect x="35" y="11" width="8" height="5" rx="2" fill="currentColor" opacity=".55"/></g></svg>اختبر نفسك · ١٠ أسئلة</button></div></div>
+   <div class="esteps"><button class="btn rev" id="revbtn" type="button"><span class="num">٢</span><span id="revtxt">راجع الحلقة</span><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/><path d="M8 3.5V2M12 3.5V2M16 3.5V2"/></svg></button><button class="btn quiz" id="quizbtn" type="button"><span class="num">٣</span><span id="quiztxt">اختبر نفسك</span><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H7A2.5 2.5 0 0 0 4.5 6v12A2.5 2.5 0 0 0 7 20.5h7.5"/><path d="M8 9h6M8 12.5h3"/><path d="M7.8 16.2l1.3 1.3 2.4-2.6"/><path d="M19.6 7.4l-6.3 6.3-.6 2.6 2.6-.6 6.3-6.3a1.4 1.4 0 0 0-2-2z"/></svg></button></div>
+   <div class="eshare"><button id="shareep" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.7l6.8-4M8.6 13.3l6.8 4" stroke="currentColor" stroke-width="2"/></svg><span>شارك الحلقة</span></button><button id="copyep" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 8V5.5A2.5 2.5 0 0 0 13.5 3h-7A2.5 2.5 0 0 0 4 5.5v9A2.5 2.5 0 0 0 6.5 17H8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>نسخ الرابط</span></button></div>
   </div>
  </div>
 </section>
 
 <section class="band" id="list" style="background:var(--bg2)">
  <div class="wrap">
-  <h3>حلقات السلسلة</h3>
+  <div class="listhead"><h3>حلقات السلسلة</h3><button class="sbtn ghost" id="shareall" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.7l6.8-4M8.6 13.3l6.8 4" stroke="currentColor" stroke-width="2"/></svg><span>شارك السلسلة</span></button></div>
   <div class="eps" id="eps"></div>
  </div>
 </section>
 
 <section class="band">
  <div class="wrap">
-  <h3>كيف تستفيد منها</h3>
+  <details class="howto"><summary><h3>كيف تستفيد منها</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <div class="tips">
    <div class="tip t-school" style="color:var(--tc)"><svg class="ti" viewBox="0 0 80 80" aria-hidden="true"><rect x="34" y="3" width="12" height="12" rx="2" fill="currentColor"/><path d="M37 12a3 3 0 0 1 6 0z" fill="#FFD37A"/><path d="M14 31 40 15l26 16" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="19" y="29" width="42" height="26" rx="3" style="fill:light-dark(#FFFFFF,#3A3049)" stroke="currentColor" stroke-width="3.5"/><rect x="24" y="35" width="7" height="7" rx="1.5" fill="currentColor" opacity=".35"/><rect x="49" y="35" width="7" height="7" rx="1.5" fill="currentColor" opacity=".35"/><rect x="36" y="40" width="8" height="15" rx="2" fill="currentColor" opacity=".85"/><ellipse cx="40" cy="78" rx="34" ry="2" fill="currentColor" opacity=".18"/><circle cx="23" cy="55" r="8" fill="#4A2814"/><rect x="14.5" y="63.5" width="17" height="15" rx="8" fill="#4A2814"/><circle cx="57" cy="57" r="7.2" fill="#7A4626"/><rect x="49.5" y="65" width="15" height="13.5" rx="7.5" fill="#7A4626"/></svg><div><b>للطلاب والمدارس</b><p style="color:var(--ink)">كل حلقة هادئة فيها وقفة بعد كل عنصر، ثم مراجعة مختصرة لما فيها، ثم اختبار يثبّت ما تعلّمه الطالب.</p></div></div>
    <div class="tip t-quiz" style="color:var(--tc)"><svg class="ti" viewBox="-1 0 51 48" aria-hidden="true"><rect x="7" y="5" width="27" height="37" rx="5" style="fill:light-dark(#FFFFFF,#4A3C22)" stroke="currentColor" stroke-width="3"/><path d="M13 14h15M13 21h10" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M13 31l4.5 4.5 8.5-9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(32 39 28)"><rect x="35" y="11" width="8" height="24" rx="2" fill="currentColor"/><path d="M35 35l4 7 4-7z" fill="currentColor"/><rect x="35" y="11" width="8" height="5" rx="2" fill="currentColor" opacity=".55"/></g></svg><div><b>اختبر نفسك</b><p style="color:var(--ink)">بعد كل حلقة عشرة أسئلة قصيرة، تعرف بها ما حفظت وما يحتاج إلى مراجعة.</p></div></div>
-   <div class="tip t-order"><svg class="ti" viewBox="0 0 80 80" aria-hidden="true"><path d="M12 66h18V50h18V34h18V18" fill="none" stroke="var(--soft)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="21" cy="58" r="6" fill="#E0663A"/><circle cx="39" cy="42" r="6" fill="#0F7C78"/><circle cx="57" cy="26" r="6" fill="#2C6E9E"/></svg><div><b>بالترتيب</b><p>كل حلقة تبني على التي قبلها، فابدأ بالأولى.</p></div><div class="chips" id="chips"></div></div>
+   <div class="tip t-order"><svg class="ti" viewBox="0 0 80 80" aria-hidden="true"><path d="M12 66h18V50h18V34h18V18" fill="none" stroke="var(--soft)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="21" cy="58" r="6" fill="#E0663A"/><circle cx="39" cy="42" r="6" fill="#0F7C78"/><circle cx="57" cy="26" r="6" fill="#2C6E9E"/></svg><div><b>بالترتيب</b><p>كل حلقة تبني على التي قبلها، فابدأ بالأولى.</p></div></div>
   </div>
+  </details>
  </div>
 </section>
 </main>
@@ -285,35 +333,35 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 16px 40px
 {
 const ICON='<svg class="qicon" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="5" width="27" height="37" rx="5" fill="var(--card)" stroke="currentColor" stroke-width="3"/><path d="M13 14h15M13 21h10" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M13 31l4.5 4.5 8.5-9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(32 39 28)"><rect x="35" y="11" width="8" height="24" rx="2" fill="currentColor"/><path d="M35 35l4 7 4-7z" fill="currentColor"/><rect x="35" y="11" width="8" height="5" rx="2" fill="currentColor" opacity=".55"/></g></svg>';
 const EPS=[
- {id:'shurut',n:1,title:'شروط الصلاة',count:'تسعة شروط',accent:'#E0663A',btn:'#BA5530',ready:true,fast:'ep1.mp4',edu:'ep1-edu.mp4',poster:'ep1.jpg',
+ {id:'shurut',n:1,title:'شروط الصلاة',count:'تسعة شروط',accent:'#E0663A',btn:'#BA5530',ready:true,sec:48,fast:'ep1.mp4',edu:'ep1-edu.mp4',poster:'ep1.jpg',
   items:['الإسلام','العقل','التمييز','رفع الحدث','إزالة النجاسة','ستر العورة','دخول الوقت','استقبال القبلة','النية'],notes:['الشرط لا تصح الصلاة إلا به، فتأكد منه قبل التكبير وحافظ عليه حتى التسليم','من صلى ناسيًا أنه على غير وضوء تطهّر وأعاد صلاته','من لم يعلم بنجاسة في ثوبه أو بدنه إلا بعد الصلاة قال فيه الشيخ ابن باز: «فصلاته صحيحة»','يُرفع الحدث الأصغر بالوضوء، والأكبر بالغسل، ويقوم التيمم مقامهما عند فقد الماء أو العجز عن استعماله','تُزال النجاسة من البدن والثوب والمكان','النية محلها القلب'],src:'كما عدّها الشيخ ابن باز في «الدروس المهمة لعامة الأمة»، وحكم من نسي الحدث أو النجاسة من مجموع فتاواه (10/401).'},
- {id:'arkan',n:2,title:'أركان الصلاة',count:'أربعة عشر ركنًا',accent:'#0F7C78',ready:true,fast:'ep2.mp4',edu:'ep2-edu.mp4',poster:'ep2.jpg',
+ {id:'arkan',n:2,title:'أركان الصلاة',count:'أربعة عشر ركنًا',accent:'#0F7C78',ready:true,sec:100,fast:'ep2.mp4',edu:'ep2-edu.mp4',poster:'ep2.jpg',
   items:['القيام مع القدرة','تكبيرة الإحرام','قراءة الفاتحة','الركوع','الاعتدال بعد الركوع','السجود على الأعضاء السبعة','الرفع من السجود','الجلسة بين السجدتين','الطمأنينة في جميع الأفعال','الترتيب بين الأركان','التشهد الأخير','الجلوس له','الصلاة على النبي صلى الله عليه وسلم','التسليمتان'],notes:['القيام ركن في الفريضة على من قدر عليه، ومن عجز صلى على حسب استطاعته','تكبيرة الإحرام ركن، وبقية التكبيرات واجبات','السجود على سبعة أعضاء: الجبهة مع الأنف، واليدان، والركبتان، وأطراف القدمين','الطمأنينة ركن في جميع أفعال الصلاة','التشهد الأخير ركن، والتشهد الأول واجب'],src:'كما عدّها الشيخ ابن باز في «الدروس المهمة لعامة الأمة»، الدرس السابع.'},
- {id:'wajibat',n:3,title:'واجبات الصلاة',count:'ثمانية واجبات',accent:'#2C6E9E',ready:true,fast:'ep3.mp4',edu:'ep3-edu.mp4',poster:'ep3.jpg',
+ {id:'wajibat',n:3,title:'واجبات الصلاة',count:'ثمانية واجبات',accent:'#2C6E9E',ready:true,sec:66,fast:'ep3.mp4',edu:'ep3-edu.mp4',poster:'ep3.jpg',
   items:['التكبيرات غير تكبيرة الإحرام','قول سمع الله لمن حمده','قول ربنا ولك الحمد','قول سبحان ربي العظيم في الركوع','قول سبحان ربي الأعلى في السجود','قول رب اغفر لي بين السجدتين','التشهد الأول','الجلوس للتشهد الأول'],notes:['من ترك واجبًا ناسيًا جبره بسجود السهو، ومن تركه عمدًا بطلت صلاته','الركن لا يسقط بالنسيان، والواجب يجبره سجود السهو','«سمع الله لمن حمده» للإمام والمنفرد، و«ربنا ولك الحمد» للإمام والمأموم والمنفرد','الواجب في التسبيح مرة واحدة، وتكراره أفضل'],src:'كما عدّها الشيخ ابن باز في «الدروس المهمة لعامة الأمة».'},
- {id:'sunan',n:4,title:'سنن الصلاة',count:'ست عشرة سنة من سنن الصلاة',accent:'#5A8F29',btn:'#507F24',ready:true,fast:'ep4.mp4',edu:'ep4-edu.mp4',poster:'ep4.jpg',
+ {id:'sunan',n:4,title:'سنن الصلاة',count:'ست عشرة سنة من سنن الصلاة',accent:'#5A8F29',btn:'#507F24',ready:true,sec:103,fast:'ep4.mp4',edu:'ep4-edu.mp4',poster:'ep4.jpg',
   items:['دعاء الاستفتاح','وضع اليمنى على اليسرى في القيام','رفع اليدين في مواضعه الأربعة','الزيادة على تسبيحة في الركوع والسجود','الزيادة على «ربنا ولك الحمد» وتكرار «رب اغفر لي»','استواء الرأس مع الظهر في الركوع','مجافاة العضدين والبطن والفخذين في السجود','رفع الذراعين عن الأرض في السجود','الافتراش في التشهد الأول وبين السجدتين','التورك في التشهد الأخير من الثلاثية والرباعية','الإشارة بالسبابة في التشهد','الصلاة على النبي صلى الله عليه وسلم في التشهد الأول','الدعاء في التشهد الأخير','الجهر بالقراءة في الصلاة الجهرية','الإسرار بها في الصلاة السرية','قراءة ما تيسر بعد الفاتحة'],notes:['السنن لا تبطل الصلاة بتركها، لكنها تكملها ويؤجر فاعلها','التسبيحة الواحدة واجبة، وما زاد عليها سنة','رفع اليدين في أربعة مواضع: عند التكبير، والركوع، والرفع منه، والقيام إلى الثالثة','الافتراش في التشهد الأول وبين السجدتين، والتورك في التشهد الأخير من الثلاثية والرباعية'],src:'كما عدّها الشيخ ابن باز في «الدروس المهمة لعامة الأمة».'},
- {id:'sahw',n:5,title:'سجود السهو',count:'ثلاثة أسباب',accent:'#6B4FA3',ready:true,fast:'ep5.mp4',edu:'ep5-edu.mp4',poster:'ep5.jpg',
+ {id:'sahw',n:5,title:'سجود السهو',count:'ثلاثة أسباب',accent:'#6B4FA3',ready:true,sec:80,fast:'ep5.mp4',edu:'ep5-edu.mp4',poster:'ep5.jpg',
   items:['الزيادة كأن يزيد ركوعًا أو سجودًا أو ركعة ساهيًا','النقص كأن ينسى واجبًا كالتشهد الأول','الشك كأن لا يدري أصلى ثلاثًا أم أربعًا','موضع السجود قبل السلام وبعده','من نسي سنة فلا يلزمه سجود'],notes:['سجود السهو سجدتان يجبر بهما المصلي ما وقع في صلاته من خلل سهوًا','أسبابه ثلاثة: الزيادة، والنقص، والشك','إذا شك في عدد الركعات: فإن ترجّح عنده أحد الأمرين عمل به وسجد للسهو بعد السلام، وإن لم يترجّح بنى على الأقل وسجد قبل السلام','من نسي التشهد الأول فقام: إن تذكّر قبل أن يستتم قائمًا رجع فجلس، وإن استتم قائمًا مضى ولم يرجع وسجد للسهو قبل السلام','قال الشيخ ابن باز: لو سجد قبل السلام أو بعده صح ولا حرج','ترك السنة سهوًا لا يلزمه به سجود'],src:'موضع السجود كما بيّنه الشيخ ابن عثيمين في «رسالة في سجود السهو»، وقول الشيخ ابن باز من فتاواه.'},
- {id:'mubtilat',n:6,title:'مبطلات الصلاة',count:'ثمانية مبطلات',accent:'#B8323F',ready:true,fast:'ep6.mp4',edu:'ep6-edu.mp4',poster:'ep6.jpg',
+ {id:'mubtilat',n:6,title:'مبطلات الصلاة',count:'ثمانية مبطلات',accent:'#B8323F',ready:true,sec:56,fast:'ep6.mp4',edu:'ep6-edu.mp4',poster:'ep6.jpg',
   items:['الكلام عمدًا','الضحك','الأكل','الشرب','انكشاف العورة','الانحراف الكثير عن جهة القبلة','العبث الكثير المتوالي','انتقاض الطهارة'],notes:['الصلاة تسبيح وتكبير وقراءة قرآن، ولا يصلح فيها شيء من كلام الناس','الكلام عمدًا يبطلها، أما الناسي والجاهل فلا تبطل صلاته','الضحك يبطلها، أما التبسم فلا','المبطل من الانحراف عن القبلة الكثير، ومن العبث الكثير المتوالي'],src:'كما عدّها الشيخ ابن باز في «الدروس المهمة لعامة الأمة»، وحكم التبسم من فتاواه.'},
- {id:'akhta',n:7,title:'أخطاء تقع في الصلاة',count:'أحد عشر خطأً',accent:'#C27C0E',btn:'#A1670C',ready:true,edu:'ep7-edu.mp4',poster:'ep7.jpg',
+ {id:'akhta',n:7,title:'أخطاء تقع في الصلاة',count:'أحد عشر خطأً',accent:'#C27C0E',btn:'#A1670C',ready:true,sec:135,edu:'ep7-edu.mp4',poster:'ep7.jpg',
   items:['لا تصلِّ بحضرة طعام تشتهيه ولا وأنت تحبس البول أو الغائط','سوِّ صفك فتسوية الصفوف من إقامة الصلاة','النية محلها القلب والتلفظ بها بدعة كما قال الشيخ ابن باز','لا ترفع بصرك إلى السماء في صلاتك','لا تلتفت لغير حاجة فالالتفات اختلاس من الشيطان','لا تضع يدك على خاصرتك في الصلاة','اكظم التثاؤب ما استطعت','اطمئن في ركوعك وسجودك فالطمأنينة ركن','لا تسبق إمامك','ارفع ذراعيك عن الأرض في السجود','لا تكفّ ثوبك عند السجود'],notes:['الالتفات لغير حاجة اختلاس يختلسه الشيطان من صلاة العبد','النية محلها القلب ولا يُتلفظ بها','الطمأنينة في الركوع والسجود ركن لا تصح الصلاة بدونه','أُمر النبي ﷺ أن يسجد على سبعة أعضاء: الجبهة واليدين والركبتين وأطراف القدمين'],src:'الأحاديث من صحيحي البخاري ومسلم، وحكم التلفظ بالنية من مجموع فتاوى الشيخ ابن باز.'},
- {id:'imam',n:8,title:'الإمام والمأموم',count:'أربع أحوال وثلاثة أحكام',accent:'#A23A72',ready:true,edu:'ep8-edu.mp4?v=2',poster:'ep8.jpg',
+ {id:'imam',n:8,title:'الإمام والمأموم',count:'أربع أحوال وثلاثة أحكام',accent:'#A23A72',ready:true,sec:128,edu:'ep8-edu.mp4?v=2',poster:'ep8.jpg',
   items:['المسابقة: أن تسبق إمامك، وهي محرمة','الموافقة: أن تفعل معه في اللحظة نفسها، وهي مكروهة','التخلف: أن تتأخر عنه بلا عذر، وهو خلاف السنة','المتابعة: أن تنتقل بعده مباشرة، وهي السنة','إذا كنت رجلًا وحدك مع الإمام فقف عن يمينه محاذيًا له','ادخل مع الإمام على أي حال وجدته، ومن أدرك الركوع أدرك الركعة','على الإمام أن يخفف مع إتمام الصلاة'],notes:['المتابعة هي السنة: تنتقل بعد إمامك مباشرة إذا وصل إلى الركن وانقطع صوته','المسابقة محرمة، والموافقة في الأفعال مكروهة، ومن كبّر للإحرام قبل أن يتم الإمام تكبيره لم تنعقد صلاته','وإن خرجت في نزهة أو رحلة وصلّيت بأهلك جماعة فتذكّر: الرجل يقف عن يمين الإمام محاذيًا له، والمرأة من محارمه تقف خلفه','من كبّر للإحرام ثم ركع والإمام راكع أدرك الركعة، ثم يتم ما فاته بعد سلام إمامه'],src:'الأحاديث من صحيحي البخاري ومسلم، وأحوال المأموم من الشرح الممتع للشيخ ابن عثيمين، وبقية الأحكام من فتاوى الشيخ ابن باز.'},
- {id:'safar',n:9,title:'صلاة المسافر',count:'تسعة أحكام',accent:'#A0632D',btn:'#7E4A1E',ready:true,edu:'ep9-edu.mp4?v=2',poster:'ep9.jpg?v=2',
+ {id:'safar',n:9,title:'صلاة المسافر',count:'تسعة أحكام',accent:'#A0632D',btn:'#7E4A1E',ready:true,sec:118,edu:'ep9-edu.mp4?v=2',poster:'ep9.jpg?v=2',
   items:['تُقصر الرباعية وحدها: الظهر والعصر والعشاء ركعتين، أما المغرب فثلاث والفجر ركعتان','لا يبدأ القصر حتى تخرج من عامر بلدك','مسافة القصر نحو ثمانين كيلًا كما قدّرها الشيخ ابن باز، والنزهة دونها تُصلّى فيها صلاة المقيم','من عزم على الإقامة أكثر من أربعة أيام أتمّ من أول يوم، ومن لا يدري متى تنقضي حاجته قصر ولو طالت المدة','من صلى خلف إمام مقيم أتمّ أربعًا','من كان وحده وسمع النداء صلى مع الجماعة ولم يتركها بحجة السفر','الجمع رخصة: الأفضل للسائر أن يجمع، وللنازل أن يصلي كل صلاة في وقتها، وإن جمع فلا حرج','السنة في السفر ترك الرواتب إلا سنة الفجر، مع المحافظة على الوتر','من صلى الجمعة مع الناس صلى العصر في وقتها ولم يجمعها إليها'],notes:['تُقصر الرباعية وحدها: الظهر والعصر والعشاء ركعتين. والمغرب ثلاث والفجر ركعتان في السفر والحضر','لا يبدأ القصر حتى تخرج من عامر بلدك','مسافة القصر نحو ثمانين كيلًا كما قدّرها الشيخ ابن باز. والنزهة دون هذه المسافة تُصلّى فيها صلاة المقيم','من عزم على الإقامة أكثر من أربعة أيام أتمّ صلاته من أول يوم. ومن لا يدري متى تنقضي حاجته يقصر ولو طالت المدة','المسافر خلف الإمام المقيم يتم أربعًا. ومن كان وحده وسمع النداء صلى مع الجماعة','الجمع رخصة: الأفضل للسائر أن يجمع، والأفضل للنازل أن يصلي كل صلاة في وقتها، وإن جمع فلا حرج','السنة في السفر ترك الرواتب إلا سنة الفجر، مع المحافظة على الوتر. ومن صلى الجمعة مع الناس صلى العصر في وقتها'],src:'الأحكام من فتاوى الشيخ ابن باز في مجموع فتاواه، وقيد «من أول يوم» من فتاوى الدروس في موقعه، والحديث من صحيح مسلم.'},
- {id:'sifa',n:10,title:'صفة الصلاة',count:'أربع عشرة خطوة',accent:'#7E7A1E',btn:'#66631A',ready:true,edu:'ep10-edu.mp4?v=2',poster:'ep10.jpg?v=2',
+ {id:'sifa',n:10,title:'صفة الصلاة',count:'أربع عشرة خطوة',accent:'#7E7A1E',btn:'#66631A',ready:true,sec:197,edu:'ep10-edu.mp4?v=2',poster:'ep10.jpg?v=2',
   items:['استقبال القبلة والنية بالقلب','تكبيرة الإحرام مع رفع اليدين','وضع اليمنى على اليسرى على الصدر','دعاء الاستفتاح','الاستعاذة والبسملة والفاتحة وما تيسر','الركوع','الرفع من الركوع','السجود على الأعضاء السبعة','الجلسة بين السجدتين','السجدة الثانية','الركعة الثانية كالأولى','التشهد الأول','التشهد الأخير','التسليمتان'],notes:['تستقبل القبلة وتنوي بقلبك، ولا تتلفظ بالنية','تكبّر رافعًا يديك حذو منكبيك أو أذنيك، وبصرك إلى موضع سجودك، ثم تضع اليمنى على اليسرى على صدرك','تستفتح، ثم تستعيذ وتبسمل، وتقرأ الفاتحة وما تيسر من القرآن','في الركوع: ظهرك مستوٍ ورأسك حياله، ويداك على ركبتيك، وتقول «سبحان ربي العظيم»','تسجد على سبعة أعضاء: الجبهة مع الأنف، واليدين، والركبتين، وأطراف القدمين، وتقول «سبحان ربي الأعلى»','بين السجدتين تفترش وتقول «رب اغفر لي». والواجب في هذه الأذكار مرة واحدة، والأفضل ثلاثًا كما قرره الشيخ ابن باز','التشهد الأول بعد الركعتين في الثلاثية والرباعية. وفي التشهد الأخير تتورك، وتصلي على النبي ﷺ، وتستعيذ من أربع، ثم تسلّم تسليمتين'],src:'مختصرة من رسالة الشيخ ابن باز «كيفية صلاة النبي صلى الله عليه وسلم»، والأذكار من السنة، وتكرارها ثلاثًا من فتاوى الشيخ ابن باز.'},
- {id:'adhkar',n:11,title:'الأذكار بعد السلام',count:'ستة أذكار',accent:'#4E6272',btn:'#3E4F5C',ready:true,edu:'ep11-edu.mp4',poster:'ep11.jpg',
+ {id:'adhkar',n:11,title:'الأذكار بعد السلام',count:'ستة أذكار',accent:'#4E6272',btn:'#3E4F5C',ready:true,sec:134,edu:'ep11-edu.mp4',poster:'ep11.jpg',
   items:['الاستغفار ثلاثًا، ثم «اللهم أنت السلام ومنك السلام تباركت يا ذا الجلال والإكرام»','«لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، اللهم لا مانع لما أعطيت ولا معطي لما منعت ولا ينفع ذا الجَد منك الجَد»','«لا حول ولا قوة إلا بالله، لا إله إلا الله ولا نعبد إلا إياه، له النعمة وله الفضل وله الثناء الحسن، لا إله إلا الله مخلصين له الدين ولو كره الكافرون»','سبحان الله ثلاثًا وثلاثين، والحمد لله ثلاثًا وثلاثين، والله أكبر ثلاثًا وثلاثين، وتمام المئة «لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير»','قراءة آية الكرسي','قراءة الإخلاص والمعوذتين: مرة بعد الظهر والعصر والعشاء، وثلاثًا بعد الفجر والمغرب'],notes:['هذه الأذكار بعد السلام من الفريضة، للإمام والمأموم والمنفرد','تبدأ بالاستغفار ثلاثًا، ثم «اللهم أنت السلام ومنك السلام تباركت يا ذا الجلال والإكرام»','علّم النبي ﷺ فقراء المهاجرين التسبيح والتحميد والتكبير بعد كل صلاة، يدركون به من سبقهم','من سبّح الله في دبر كل صلاة ثلاثًا وثلاثين، وحمده ثلاثًا وثلاثين، وكبّره ثلاثًا وثلاثين، وقال تمام المئة «لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير»، غُفرت خطاياه وإن كانت مثل زبد البحر','من قرأ آية الكرسي في دبر كل صلاة مكتوبة لم يمنعه من دخول الجنة إلا أن يموت','الإخلاص والمعوذتان: مرة بعد الظهر والعصر والعشاء، وثلاثًا بعد الفجر والمغرب، كما بيّن الشيخ ابن باز'],src:'الأذكار من السنة الصحيحة، وعدد قراءة الإخلاص والمعوذتين من فتاوى الشيخ ابن باز.'},
- {id:'marid',n:12,title:'صلاة المريض',count:'أربع مراتب',accent:'#2E8B57',btn:'#236B43',ready:true,edu:'ep12-edu.mp4',poster:'ep12.jpg',
+ {id:'marid',n:12,title:'صلاة المريض',count:'أربع مراتب',accent:'#2E8B57',btn:'#236B43',ready:true,sec:150,edu:'ep12-edu.mp4',poster:'ep12.jpg',
   items:['يصلي الفريضة قائمًا إن استطاع، ولو منحنيًا أو معتمدًا على عصا أو جدار','من قدر على القيام وعجز عن الركوع أو السجود صلى قائمًا، وأومأ بالركوع قائمًا وبالسجود جالسًا','فإن عجز عن القيام أو شق عليه صلى قاعدًا، والأفضل أن يتربع في موضع القيام','يومئ القاعد بالركوع، ويسجد على الأرض إن استطاع، وإلا أومأ بالسجود وجعله أخفض من الركوع','فإن عجز عن القعود صلى على جنبه مستقبلًا القبلة، والأيمن أفضل','فإن عجز صلى مستلقيًا ورجلاه إلى القبلة','فإن عجز عن الإيماء برأسه كبّر وقرأ، ونوى الركوع والسجود بقلبه، وأتى بأذكارهما'],
   notes:['لا تسقط الصلاة عن المريض ما دام عقله معه، فلا يؤخرها حتى يشفى','يتطهر بالماء، فإن لم يستطع تيمم، وإن عجز عن إزالة النجاسة صلى على حاله','إن شق عليه أداء كل صلاة في وقتها جمع بين الظهر والعصر وبين المغرب والعشاء، ولا يقصر وهو مقيم في بلده','لا حاجة إلى وسادة يرفعها ليسجد عليها، والإشارة بالإصبع بدل الركوع والسجود ليست بصحيحة','من أقعده المرض عن عمل اعتاده كُتب له مثل ما كان يعمل صحيحًا مقيمًا'],src:'المراتب والأحكام من فتاوى الشيخ ابن باز ورسالته «أحكام صلاة المريض وطهارته»، وقول الشيخ ابن عثيمين من فتواه «كيف يصلي المريض»، والحديثان من صحيح البخاري.'},
- {id:'masbuq',n:13,title:'المسبوق',count:'سبعة أحكام',accent:'#27467A',btn:'#1E3760',ready:true,edu:'ep13-edu.mp4',poster:'ep13.jpg',
+ {id:'masbuq',n:13,title:'المسبوق',count:'سبعة أحكام',accent:'#27467A',btn:'#1E3760',ready:true,sec:129,edu:'ep13-edu.mp4',poster:'ep13.jpg',
   items:['امش إلى الصلاة بسكينة ووقار ولا تسرع','كبّر للإحرام قائمًا قبل أن تنحني، وإن كان الإمام راكعًا فكبّر ثانية وأنت تهوي، وإن خشيت فوات الركعة كفتك تكبيرة الإحرام وأنت قائم','ادخل مع الإمام على حاله','تُحسب الركعة إذا وصلت إلى حد الركوع والإمام راكع، فإن رفع قبل ذلك أو شككت فاقضها','قم بعد التسليمة الثانية','ما أدركته أول صلاتك، وما تقضيه آخرها','تُدرك الجمعة بإدراك ركوع الركعة الثانية، وإلا فصلها ظهرًا أربعًا للمقيم'],
   notes:['لا تركع قبل أن تصل إلى الصف','قال النبي ﷺ لأبي بكرة: «زادك الله حرصا ولا تعد»','«من أدرك ركعة من الصلاة فقد أدرك الصلاة»'],src:'الأحكام مستفادة من فتاوى الشيخ ابن باز، والأحاديث من صحيح البخاري.'},
- {id:'qada',n:14,title:'قضاء الصلاة الفائتة',count:'خمسة أحكام',accent:'#CF6478',btn:'#A8485E',ready:true,edu:'ep14-edu.mp4',poster:'ep14.jpg',
+ {id:'qada',n:14,title:'قضاء الصلاة الفائتة',count:'خمسة أحكام',accent:'#CF6478',btn:'#A8485E',ready:true,sec:115,edu:'ep14-edu.mp4',poster:'ep14.jpg',
   items:['صلِّ الفائتة حين تستيقظ أو حين تتذكرها، ولا تؤخرها','اقضها كما تصليها في وقتها، فإن فاتتك الفجر فابدأ بسنتها ثم الفريضة، ويُسنّ لك الجهر بالقراءة فيها','ابدأ بالفائتة ثم الحاضرة، إلا إذا خشيت خروج وقت الحاضرة','لك أن تدخل مع الجماعة بنية الفائتة، وإذا صليت المغرب خلف إمام يصلي العشاء ودخلت معه من الركعة الأولى فاجلس إذا قام إلى الرابعة وانتظره حتى تسلم معه','ما صليته بعد الفائتة وأنت ناسٍ صحيح، فلا تعيد إلا الفائتة'],
   notes:['«من نسي صلاة أو نام عنها فكفارتها أن يصليها إذا ذكرها» رواه مسلم','يوم الخندق شغل المشركون النبي ﷺ عن صلاة العصر حتى غربت الشمس، فصلاها ثم صلّى المغرب','استعد للفجر: نم مبكرًا، واضبط المنبه، واطلب ممن في البيت أن يوقظك'],src:'الأحكام مستفادة من فتاوى الشيخ ابن باز، والحديث من صحيح مسلم، وقصة الخندق من صحيح البخاري.'},
  {id:'nahy',n:15,title:'أوقات النهي',ready:false},
@@ -483,63 +531,76 @@ const QUIZ={
 const NUM=['١','٢','٣','٤','٥','٦','٧','٨','٩','١٠','١١','١٢','١٣','١٤','١٥','١٦'];
 const ORDW=['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة','التاسعة','العاشرة','الحادية عشرة','الثانية عشرة','الثالثة عشرة','الرابعة عشرة','الخامسة عشرة','السادسة عشرة','السابعة عشرة','الثامنة عشرة','التاسعة عشرة','العشرون'];
 const ready=EPS.filter(e=>e.ready);
+// ASSET: مسار ملفات المقاطع والصور (فارغ في الموقع، و../ في النسخة التجريبية)
+const ASSET='';
+const AD=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+function fmtDur(t){
+ if(!t)return '';t=Math.floor(t);const m=Math.floor(t/60),s=t%60;
+ const S=s===0?'':s===1?'ثانية':s===2?'ثانيتان':s<=10?AD(s)+' ثوانٍ':AD(s)+' ثانية';
+ if(!m)return S;
+ const M=m===1?'دقيقة':m===2?'دقيقتان':m<=10?AD(m)+' دقائق':AD(m)+' دقيقة';
+ return S?M+' و'+S:M;
+}
 const $=id=>document.getElementById(id);
 const vid=$('vid');
 let cur=ready[0], routed=null, ovPushed=false, ovFrom=null;
 
-// arcade picture
+// الأبواب: صف يُسحب، لكل باب اسم حلقته
 function drawArcade(){
- const n=EPS.length, W=1000, H=330, aw=W/n;
- let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="رواق السلسلة"><defs>`;
- EPS.forEach(e=>{if(e.ready)s+=`<radialGradient id="g${e.n}" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="${e.accent}" stop-opacity=".55"/><stop offset="1" stop-color="${e.accent}" stop-opacity="0"/></radialGradient>`;});
- s+=`</defs><rect x="0" y="18" width="${W}" height="22" rx="4" fill="var(--stone2)"/><rect x="10" y="38" width="${W-20}" height="16" fill="var(--stone)"/>`;
- EPS.forEach((e,k)=>{
-  const x=W-(k+1)*aw, cx=x+aw/2, top=70, bot=286, isCur=cur&&e.id===cur.id;
-  const path=`M${x+16} ${bot} L${x+16} ${top+60} Q${cx} ${top-18} ${x+aw-16} ${top+60} L${x+aw-16} ${bot} Z`;
-  s+=`<g class="${e.ready?'archbtn':''}" ${e.ready?`style="--ac:${e.accent}" tabindex="0" role="button" data-id="${e.id}" aria-label="الحلقة ${ORDW[e.n-1]} ${e.title}"`:''}>`;
-  s+=`<path class="face" d="${path}" fill="var(--arch)" stroke="${e.ready?e.accent:'var(--line)'}" stroke-width="${isCur?7:3}"/>`;
-  if(e.ready)s+=`<ellipse class="lit" cx="${cx}" cy="${top+110}" rx="${aw*.42}" ry="80" fill="url(#g${e.n})"/>`;
-  s+=`<line x1="${cx}" y1="${top+18}" x2="${cx}" y2="${top+58}" stroke="var(--soft)" stroke-width="2"/>`;
-  s+=`<rect x="${cx-15}" y="${top+58}" width="30" height="40" rx="8" fill="${e.ready?'#FFE7A8':'var(--bg2)'}" stroke="${e.ready?e.accent:'var(--line)'}" stroke-width="4"/>`;
-  s+=`<text x="${cx}" y="${top+160}" text-anchor="middle" font-family="Tajawal" font-weight="900" font-size="52" fill="${e.ready?e.accent:'var(--soft)'}">${NUM[e.n-1]}</text>`;
-  s+=`<text class="lbl" x="${cx}" y="${top+200}" text-anchor="middle" font-family="Tajawal" font-weight="700" font-size="${e.title.length>12?13:16}" fill="var(--ink)">${e.ready?e.title:'قريبًا'}</text></g>`;
-  if(e===ready[ready.length-1])s+=`<g aria-hidden="true"><rect x="${cx-48}" y="${top-12}" width="96" height="40" rx="20" fill="${e.accent}" stroke="#fff" stroke-width="3"/><text x="${cx}" y="${top+17}" text-anchor="middle" font-family="Tajawal" font-weight="900" font-size="27" fill="#fff">جديد</text></g>`;
-  s+=`<rect x="${x-6}" y="54" width="12" height="${bot-54}" fill="var(--stone2)"/>`;
+ const last=ready[ready.length-1];
+ $('arcade').innerHTML='<div class="arow">'+EPS.map(e=>{
+  const svg=`<svg viewBox="0 0 100 118" width="100" height="118" aria-hidden="true">${e.ready?`<defs><radialGradient id="g${e.n}" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="${e.accent}" stop-opacity=".55"/><stop offset="1" stop-color="${e.accent}" stop-opacity="0"/></radialGradient></defs>`:''}<path class="face" d="M10 118V50Q50 -6 90 50V118Z"/>${e.ready?`<ellipse class="glow" cx="50" cy="68" rx="38" ry="44" fill="url(#g${e.n})"/>`:''}<line x1="50" y1="14" x2="50" y2="30" stroke="var(--soft)" stroke-width="2"/><rect x="39" y="30" width="22" height="28" rx="6" fill="${e.ready?'#FFE7A8':'var(--bg2)'}" stroke="${e.ready?e.accent:'var(--line)'}" stroke-width="3"/><text x="50" y="104" text-anchor="middle" font-family="Tajawal" font-weight="900" font-size="34" fill="${e.ready?e.accent:'var(--soft)'}">${NUM[e.n-1]}</text></svg>`;
+  return e.ready
+   ?`<button class="arc" type="button" data-id="${e.id}" style="--ac:${e.accent}" aria-label="الحلقة ${ORDW[e.n-1]} ${e.title}">${e===last?'<span class="new" aria-hidden="true">جديد</span>':''}${svg}<b>${e.title}</b></button>`
+   :`<div class="arc soon" style="--ac:var(--line)">${svg}<b>${e.title}<br><small class="soontag">قريبًا</small></b></div>`;
+ }).join('')+'</div>';
+ $('arcade').querySelectorAll('button.arc').forEach(b=>b.addEventListener('click',()=>{select(b.dataset.id,true,true);}));
+}
+function markArcade(flash){
+ $('arcade').querySelectorAll('button.arc').forEach(b=>{
+  const on=b.dataset.id===cur.id;
+  if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
+  b.classList.remove('flash');
+  if(on&&flash){void b.offsetWidth;b.classList.add('flash');}
  });
- s+=`<rect x="${W-6}" y="54" width="12" height="232" fill="var(--stone2)"/><rect x="0" y="286" width="${W}" height="18" rx="3" fill="var(--stone2)"/></svg>`;
- $('arcade').innerHTML=s;
- $('arcade').querySelectorAll('.archbtn').forEach(g=>{
-  const go=()=>{select(g.dataset.id,true);};
-  g.addEventListener('click',go);g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go();}});
- });
+ centerArc(flash);
+}
+function centerArc(smooth){
+ // يُظهر الحلقة المختارة إن كانت خارج الرواق، دون أن يترك فراغًا قبل الأولى
+ const c=$('arcade'),el=c.querySelector('.arc[aria-current=true]');if(!el)return;
+ const cr=c.getBoundingClientRect(),er=el.getBoundingClientRect();
+ if(el!==c.querySelector('.arc')&&er.left>=cr.left-1&&er.right<=cr.right+1)return;
+ const d=er.right-cr.right;
+ c.scrollBy({left:d,behavior:smooth?'smooth':'auto'});
 }
 function drawList(){
  $('eps').innerHTML=EPS.map(e=>e.ready
-  ?`<button class="ep" type="button" data-id="${e.id}" ${cur.id===e.id?'aria-current="true"':''} style="--accent2:${e.accent}" aria-label="الحلقة ${ORDW[e.n-1]} ${e.title}"><img src="${e.poster}" alt=""><b>${e.title}</b></button>`
+  ?`<button class="ep" type="button" data-id="${e.id}" ${cur.id===e.id?'aria-current="true"':''} style="--accent2:${e.accent}" aria-label="الحلقة ${ORDW[e.n-1]} ${e.title}"><img src="${ASSET+e.poster}" alt=""><b>${e.title}</b>${e.sec?`<small class="dur">${fmtDur(e.sec)}</small>`:''}</button>`
   :`<div class="ep soon"><span class="dot">${NUM[e.n-1]}</span><b>${e.title}</b><small class="soontag">قريبًا</small></div>`).join('');
  $('eps').querySelectorAll('button.ep').forEach(b=>b.addEventListener('click',()=>select(b.dataset.id,true)));
- $('chips').innerHTML=ready.map(e=>`<span class="c" style="--cc:${e.accent}">${e.title.replace(' الصلاة','')}</span>`).join('<i>←</i>');
 }
 function setSrc(autoplay){
- vid.src=cur.edu; vid.poster=cur.poster; $('endcard').classList.remove('on');
+ vid.src=ASSET+cur.edu; vid.poster=ASSET+cur.poster; $('endcard').classList.remove('on');
  if(autoplay){const p=vid.play();if(p&&p.catch)p.catch(()=>{});}
 }
-function select(id,autoplay){
+function select(id,autoplay,flash){
  const e=ready.find(x=>x.id===id)||ready[0]; cur=e;
  document.documentElement.style.setProperty('--accent',e.accent);
  document.documentElement.style.setProperty('--btn',e.btn||e.accent);
  $('screen').style.setProperty('--accent',e.accent);
  $('epno').textContent='الحلقة '+ORDW[e.n-1]+' · '+e.count;
+ $('revtxt').textContent='راجع '+e.title;
+ $('quiztxt').textContent=QUIZ[e.id]?'اختبر نفسك ('+AD(QUIZ[e.id].length)+(QUIZ[e.id].length>10?' سؤالًا)':' أسئلة)'):'اختبر نفسك';
  $('eptitle').textContent=e.title;
- $('src').textContent=e.src;$('src').style.display=e.src?'':'none';
+ $('src').textContent=e.src?AD(e.src):'';$('src').style.display=e.src?'':'none';
  $('quizbtn').style.display=QUIZ[e.id]?'':'none';$('revbtn').style.display=$('endrev').style.display=e.notes?'':'none';$('endquiz').style.display=QUIZ[e.id]?'':'none';
  const i=ready.indexOf(e);$('prev').disabled=i===0;$('next').disabled=i===ready.length-1;
- setSrc(autoplay);drawArcade();drawList();
+ setSrc(autoplay);markArcade(!!flash);drawList();
  if(location.hash!=='#'+e.id){const push=autoplay&&!$('qz').classList.contains('on')&&!$('rv').classList.contains('on');try{if(push)history.pushState(null,'','#'+e.id);else history.replaceState(null,'','#'+e.id);}catch(_){location.hash=e.id;}}
  routed=location.hash;
  if(autoplay)$('watch').scrollIntoView({behavior:'smooth',block:'start'});
 }
-const BASE='https://hameed9507.github.io/arihna/';
+const BASE=/^https?:$/.test(location.protocol)?location.origin+location.pathname:'https://hameed9507.github.io/arihna/';
 const HEAD='«أرِحنا بها» سلسلة في أحكام الصلاة';
 const epUrl=e=>BASE+'#'+e.id;
 const epMsg=e=>HEAD+'\nالحلقة '+ORDW[e.n-1]+': '+e.title+'\nشاهد الحلقة وراجعها واختبر نفسك\n'+epUrl(e);
@@ -555,7 +616,7 @@ function copyText(t,btn){
  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,()=>legacy());else legacy();
  function legacy(){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok();}catch(_){}a.remove();}
 }
-if(!canShare){$('shareep').querySelector('span').textContent='شارك عبر واتساب';$('shareall').querySelector('span').textContent='شارك السلسلة عبر واتساب';}
+if(!canShare){$('shareep').querySelector('span').textContent='شارك عبر واتساب';}
 $('shareep').addEventListener('click',()=>doShare(epMsg(cur)));
 $('copyep').addEventListener('click',e=>copyText(epUrl(cur),e.currentTarget));
 $('shareall').addEventListener('click',()=>doShare(allMsg()));
@@ -564,7 +625,7 @@ $('next').addEventListener('click',()=>{const i=ready.indexOf(cur);if(i<ready.le
 vid.addEventListener('ended',()=>{
  const i=ready.indexOf(cur), nx=ready[i+1];
  $('endtxt').textContent=nx?'أحسنت، انتهت حلقة '+cur.title:'انتهت الحلقات المنشورة حتى الآن';
- $('endnext').style.display=nx?'':'none'; if(nx)$('endnext').textContent='الحلقة التالية: '+nx.title;
+ $('endnext').style.display=nx?'':'none'; if(nx)$('endnext').textContent='شاهد الحلقة التالية · '+nx.title;
  $('endcard').classList.add('on');
 });
 $('endnext').addEventListener('click',()=>{const i=ready.indexOf(cur);if(ready[i+1])select(ready[i+1].id,true);});
@@ -592,13 +653,16 @@ function ovLeave(){
  routed=location.hash;
 }
 document.addEventListener('touchstart',()=>{},{passive:true});
-$('pickbtn').addEventListener('click',()=>$('list').scrollIntoView({behavior:'smooth',block:'start'}));
+// زر البداية في أول الصفحة
+{const f=ready[0];$('ctatxt').textContent='شاهد الحلقة '+ORDW[f.n-1];$('ctadur').textContent=f.sec?fmtDur(f.sec):'';$('cta').style.background=f.btn||f.accent;
+ $('cta').addEventListener('click',()=>select(f.id,true,true));}
+drawArcade();
+{const fit=()=>{const c=$('arcade');$('swipe').hidden=c.scrollWidth<=c.clientWidth+2;};fit();addEventListener('resize',fit);}
 const H0=(location.hash||'').slice(1);
 select(H0.replace(/-(quiz|review)$/,''),false);
 if(H0&&ready.some(e=>e.id===H0))setTimeout(()=>$('watch').scrollIntoView({block:'start'}),0);
 
 // ===== الاختبار =====
-const AD=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const LET=['أ','ب','ج','د'];
 const fmt=t=>t.replace(/ﷺ/g,'<span class="saw">ﷺ</span>');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
@@ -662,27 +726,34 @@ function answer(k,btn,bs){
 function result(){
  const n=QS.qs.length, s=QS.score, C=2*Math.PI*78;
  QS.i=n; dots();
- const msg=s===n?['ما شاء الله، أتقنت الحلقة','حفظت كل ما فيها، فثبّته بالعمل في صلاتك']
+ const msg=s===n?['ما شاء الله، أحسنت','أجبت عن الأسئلة كلها إجابة صحيحة، فثبّت ما تعلّمته بالعمل في صلاتك']
   :s>=7?['أحسنت','راجع الأسئلة التي فاتتك، ثم أعد الاختبار']
   :['بداية طيبة','شاهد الحلقة مرة أخرى، ثم أعد الاختبار'];
  const i=ready.indexOf(QS.e), nx=ready[i+1];
- $('qbody').innerHTML=`<div class="qres"><div class="ring"><svg viewBox="0 0 180 180"><circle class="bgc" cx="90" cy="90" r="78"/><circle class="fg" id="qring" cx="90" cy="90" r="78" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><div class="sc"><span id="qcount">${AD(0)}</span><small>من ${AD(n)}</small></div></div><h4>${msg[0]}</h4><p>${msg[1]}</p><div class="nav">${s<n?'<button class="btn" type="button" id="qmiss">راجع أخطاءك</button>':''}<button class="btn${s<n?' ghost':''}" type="button" id="qagain">أعد الاختبار</button><button class="btn ghost" type="button" id="qwatch">شاهد الحلقة</button>${nx&&QUIZ[nx.id]?`<button class="btn ghost" type="button" id="qnx">اختبار ${nx.title}</button>`:''}</div></div>`;
+ $('qbody').innerHTML=`<div class="qres"><div class="ring"><svg viewBox="0 0 180 180"><circle class="bgc" cx="90" cy="90" r="78"/><circle class="fg" id="qring" cx="90" cy="90" r="78" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><div class="sc"><span id="qcount">${AD(0)}</span><small>من ${AD(n)}</small></div></div><h4>${msg[0]}</h4><p>${msg[1]}</p><div class="nav">${s<n?'<button class="btn" type="button" id="qmiss">راجع أخطاءك</button>':''}${nx?`<button class="btn${s<n?' outline':''}" type="button" id="qgo">شاهد الحلقة التالية · ${nx.title}</button>`:''}<button class="btn${s<n||nx?' ghost':''}" type="button" id="qagain">أعد الاختبار</button><button class="btn ghost" type="button" id="qwatch">${nx?'أعد مشاهدة الحلقة':'شاهد الحلقة'}</button></div></div>`;
  requestAnimationFrame(()=>requestAnimationFrame(()=>{$('qring').style.strokeDashoffset=C*(1-s/n);}));
  const t0=performance.now(), dur=1300;
  (function tick(t){const p=Math.min(1,(t-t0)/dur);$('qcount').textContent=AD(Math.round(s*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(tick);else if(s===n)burst($('qring'),true);})(t0);
  $('qagain').addEventListener('click',()=>openQuiz(QS.e.id));
  $('qwatch').addEventListener('click',watchAgain);
  if($('qmiss'))$('qmiss').addEventListener('click',showMisses);
- if($('qnx'))$('qnx').addEventListener('click',()=>openQuiz(nx.id));
- setTimeout(()=>$('qagain').focus({preventScroll:true}),100);
+ if($('qgo'))$('qgo').addEventListener('click',()=>watchNext(nx));
+ setTimeout(()=>{const f=$('qmiss')||$('qgo')||$('qagain');f.focus({preventScroll:true});},100);
+}
+function watchNext(nx){
+ hideQuiz();$('endcard').classList.remove('on');ovPushed=false;
+ try{history.replaceState(null,'','#'+nx.id);}catch(_){}
+ routed=location.hash;select(nx.id,true,true);
 }
 function watchAgain(){closeQuiz();$('endcard').classList.remove('on');vid.currentTime=0;const p=vid.play();if(p&&p.catch)p.catch(()=>{});$('watch').scrollIntoView({behavior:'smooth',block:'start'});}
 function showMisses(){
  const miss=QS.qs.filter((q,k)=>!QS.res[k]);
- $('qbody').innerHTML=`<div class="qmiss"><h4>الأسئلة التي فاتتك</h4>${miss.map(q=>`<div class="mi"><b>${fmt(q.q)}</b><p class="ma">الصواب: ${fmt(q.o[0])}</p><p>${fmt(q.x)}</p></div>`).join('')}<div class="nav"><button class="btn" type="button" id="qagain2">أعد الاختبار</button><button class="btn ghost" type="button" id="qwatch2">شاهد الحلقة</button></div></div>`;
+ const nx=ready[ready.indexOf(QS.e)+1];
+ $('qbody').innerHTML=`<div class="qmiss"><h4>الأسئلة التي فاتتك</h4>${miss.map(q=>`<div class="mi"><b>${fmt(q.q)}</b><p class="ma">الصواب: ${fmt(q.o[0])}</p><p>${fmt(q.x)}</p></div>`).join('')}<div class="nav">${nx?`<button class="btn" type="button" id="qgo2">شاهد الحلقة التالية · ${nx.title}</button>`:''}<button class="btn${nx?' ghost':''}" type="button" id="qagain2">أعد الاختبار</button><button class="btn ghost" type="button" id="qwatch2">${nx?'أعد مشاهدة الحلقة':'شاهد الحلقة'}</button></div></div>`;
  $('qbox').scrollTop=0;
  $('qagain2').addEventListener('click',()=>openQuiz(QS.e.id));
  $('qwatch2').addEventListener('click',watchAgain);
+ if($('qgo2'))$('qgo2').addEventListener('click',()=>watchNext(nx));
  $('qbox').focus({preventScroll:true});
 }
 $('quizbtn').addEventListener('click',()=>openQuiz(cur.id));
