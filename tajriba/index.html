@@ -79,6 +79,12 @@ h1{font:700 clamp(56px,12vw,112px)/1.3 Amiri,serif;margin:0 0 2px;color:var(--in
 .howto[open] .tips{margin-top:14px}
 .howto summary:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:10px}
 .btn.outline{background:var(--card);color:var(--btn,var(--qa));border:2px solid var(--btn,var(--qa))}
+.listhead{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin:0 0 16px}
+.listhead h3{margin:0}
+.listhead .sbtn{min-height:36px;padding:4px 13px;font-size:14px;gap:6px;border-width:1.5px;position:relative}
+.listhead .sbtn svg{width:16px;height:16px}
+.listhead .sbtn::after{content:'';position:absolute;inset:-5px -2px}
+.src,.info h2,.note,.qres p,.qres h4,.hadith,.epno{text-wrap:balance}
 .sharetop{position:absolute;top:0;inset-inline-start:0;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:4px;cursor:pointer;color:var(--soft);font:700 12px Tajawal;-webkit-tap-highlight-color:transparent}
 .sharetop svg{width:40px;height:40px;padding:10px;border-radius:50%;background:var(--card);border:1.5px solid var(--line);color:var(--btn,var(--accent));transition:transform .15s}
 .sharetop:active svg{transform:scale(.92)}
@@ -268,7 +274,6 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 16px 40px
   <div class="sub">سلسلة في أحكام الصلاة</div>
   <p class="hadith">«يا بلال أقم الصلاة أرحنا بها»</p>
   <div class="ref">رواه أبو داود</div>
-  <button class="sharetop" id="shareall" type="button" aria-label="شارك السلسلة"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.7l6.8-4M8.6 13.3l6.8 4" stroke="currentColor" stroke-width="2"/></svg><span>شارك</span></button>
   <p class="start"><button class="cta" id="cta" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff" opacity=".22"/><path d="M15.8 12 9.6 15.9V8.1z" fill="#fff"/></svg><span id="ctatxt"></span><small id="ctadur"></small></button></p>
   <div class="arcade" id="arcade" aria-label="حلقات السلسلة"></div>
   <p class="note">أو اختر حلقة من الأبواب<span id="swipe">، واسحب لترى بقية الحلقات</span></p>
@@ -297,7 +302,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 16px 40px
 
 <section class="band" id="list" style="background:var(--bg2)">
  <div class="wrap">
-  <h3>حلقات السلسلة</h3>
+  <div class="listhead"><h3>حلقات السلسلة</h3><button class="sbtn ghost" id="shareall" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.7l6.8-4M8.6 13.3l6.8 4" stroke="currentColor" stroke-width="2"/></svg><span>شارك السلسلة</span></button></div>
   <div class="eps" id="eps"></div>
  </div>
 </section>
@@ -579,7 +584,7 @@ function select(id,autoplay,flash){
  $('screen').style.setProperty('--accent',e.accent);
  $('epno').textContent='الحلقة '+ORDW[e.n-1]+' · '+e.count;
  $('eptitle').textContent=e.title;
- $('src').textContent=e.src;$('src').style.display=e.src?'':'none';
+ $('src').textContent=e.src?AD(e.src):'';$('src').style.display=e.src?'':'none';
  $('quizbtn').style.display=QUIZ[e.id]?'':'none';$('revbtn').style.display=$('endrev').style.display=e.notes?'':'none';$('endquiz').style.display=QUIZ[e.id]?'':'none';
  const i=ready.indexOf(e);$('prev').disabled=i===0;$('next').disabled=i===ready.length-1;
  setSrc(autoplay);markArcade(!!flash);drawList();
@@ -713,7 +718,7 @@ function answer(k,btn,bs){
 function result(){
  const n=QS.qs.length, s=QS.score, C=2*Math.PI*78;
  QS.i=n; dots();
- const msg=s===n?['ما شاء الله، أتقنت الحلقة','حفظت كل ما فيها، فثبّته بالعمل في صلاتك']
+ const msg=s===n?['ما شاء الله، أحسنت','أجبت عن الأسئلة كلها إجابة صحيحة، فثبّت ما تعلّمته بالعمل في صلاتك']
   :s>=7?['أحسنت','راجع الأسئلة التي فاتتك، ثم أعد الاختبار']
   :['بداية طيبة','شاهد الحلقة مرة أخرى، ثم أعد الاختبار'];
  const i=ready.indexOf(QS.e), nx=ready[i+1];
