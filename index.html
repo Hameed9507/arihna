@@ -203,6 +203,10 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 16px 40px
 .qhead .qicon{width:36px;height:36px;color:var(--qa)}
 .qhead b{font:700 26px/1.2 Amiri,serif;flex:1}
 #rvtitle{font-size:30px;line-height:1.25;color:var(--qa);text-wrap:balance}
+#rvtitle .rvarrow{display:block;width:34px;height:22px;margin-top:6px;color:var(--qa);opacity:.9;animation:rvbob 1.1s ease-in-out .5s 3 both;transition:opacity .4s,transform .4s}
+#rvtitle .rvarrow svg{width:100%;height:100%;display:block}
+#rvtitle .rvarrow.gone{opacity:0;transform:translateY(6px)}
+@keyframes rvbob{0%,100%{transform:translateY(0)}45%{transform:translateY(9px)}70%{transform:translateY(2px)}}
 #rvtitle small{display:block;font:700 15px/1.6 Tajawal,sans-serif;color:var(--soft);letter-spacing:0}
 .qclose{border:0;background:var(--bg2);color:var(--ink);width:44px;height:44px;border-radius:50%;font:900 22px Tajawal;cursor:pointer}
 .qdots{display:flex;gap:6px;justify-content:center;margin:0 0 16px;flex-wrap:wrap}
@@ -895,9 +899,9 @@ function openReview(id){
  try{vid.pause();}catch(_){}
  lastFocus=document.activeElement;
  $('rv').style.setProperty('--qa',e.accent);
- $('rvtitle').style.fontSize=e.title.length>13?'24px':'30px';$('rvtitle').innerHTML=`<small>${QUIZ[e.id]?'مراجعة قبل الاختبار':'مراجعة الحلقة'}</small>${e.title}`;
+ $('rvtitle').style.fontSize=e.title.length>13?'24px':'30px';$('rvtitle').innerHTML=`<small>${QUIZ[e.id]?'مراجعة قبل الاختبار':'مراجعة الحلقة'}</small>${e.title}<i class="rvarrow" aria-hidden="true"><svg viewBox="0 0 40 24"><path d="M6 6l14 12L34 6" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i>`;
  $('rvbody').innerHTML=`<ol class="rvlist">${e.items.map((t,i)=>`<li style="--i:${i}"><span>${NUM[i]}</span><div>${fmt(glue(t))}</div></li>`).join('')}</ol><div class="rvnotes"><b>تذكّر</b><ul>${e.notes.map(noteLi).join('')}</ul></div>${QUIZ[e.id]?`<p class="rvgo"><button class="btn" type="button" id="rvgo">ابدأ الاختبار</button></p>`:''}`;
- $('rv').classList.add('on'); document.body.style.overflow='hidden'; $('rvbox').scrollTop=0;
+ $('rv').classList.add('on'); document.body.style.overflow='hidden'; $('rvbox').scrollTop=0;{const bx=$('rvbox');if(!bx.dataset.arw){bx.dataset.arw=1;bx.addEventListener('scroll',()=>{const ar=bx.querySelector('.rvarrow');if(ar)ar.classList.toggle('gone',bx.scrollTop>24)},{passive:true})}}
  ovEnter(e.id+'-review');
  if($('rvgo'))$('rvgo').addEventListener('click',()=>{closeReview(true);openQuiz(e.id);});
  setTimeout(()=>$('rvbox').focus({preventScroll:true}),60);
