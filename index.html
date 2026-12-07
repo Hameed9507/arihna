@@ -202,6 +202,8 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 16px 40px
 .qhead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .qhead .qicon{width:36px;height:36px;color:var(--qa)}
 .qhead b{font:700 26px/1.2 Amiri,serif;flex:1}
+#rvtitle{font-size:30px;line-height:1.25;color:var(--qa);text-wrap:balance}
+#rvtitle small{display:block;font:700 15px/1.6 Tajawal,sans-serif;color:var(--soft);letter-spacing:0}
 .qclose{border:0;background:var(--bg2);color:var(--ink);width:44px;height:44px;border-radius:50%;font:900 22px Tajawal;cursor:pointer}
 .qdots{display:flex;gap:6px;justify-content:center;margin:0 0 16px;flex-wrap:wrap}
 .qdots span{width:16px;height:16px;border-radius:50%;background:var(--line);transition:background .3s,transform .3s}
@@ -893,7 +895,7 @@ function openReview(id){
  try{vid.pause();}catch(_){}
  lastFocus=document.activeElement;
  $('rv').style.setProperty('--qa',e.accent);
- $('rvtitle').textContent=(QUIZ[e.id]?'مراجعة قبل اختبار ':'مراجعة ')+e.title;
+ $('rvtitle').style.fontSize=e.title.length>13?'24px':'30px';$('rvtitle').innerHTML=`<small>${QUIZ[e.id]?'مراجعة قبل الاختبار':'مراجعة الحلقة'}</small>${e.title}`;
  $('rvbody').innerHTML=`<ol class="rvlist">${e.items.map((t,i)=>`<li style="--i:${i}"><span>${NUM[i]}</span><div>${fmt(glue(t))}</div></li>`).join('')}</ol><div class="rvnotes"><b>تذكّر</b><ul>${e.notes.map(noteLi).join('')}</ul></div>${QUIZ[e.id]?`<p class="rvgo"><button class="btn" type="button" id="rvgo">ابدأ الاختبار</button></p>`:''}`;
  $('rv').classList.add('on'); document.body.style.overflow='hidden'; $('rvbox').scrollTop=0;
  ovEnter(e.id+'-review');
