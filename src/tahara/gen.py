@@ -54,9 +54,9 @@ def tahara_page(back, extra_head=''):
     t = sub(t, '<div class="sub">سلسلة في أحكام الصلاة</div>', '<div class="sub">مفتاح الصلاة</div><div class="sub2">أحكام الطهارة</div>')
     t = sub(t, '<p class="hadith">«يا بلال أقم الصلاة أرحنا بها»</p>', '<p class="hadith">«مفتاح الصلاة الطهور»</p>')
     # under the arches: what is ready now, and the plan of nine
-    PLAN = ['شروط الوضوء', 'فروض الوضوء', 'صفة الوضوء', 'نواقض الوضوء', 'المسح على الخفين والجوارب', 'الغسل', 'التيمم', 'الاستنجاء وإزالة النجاسة', 'أخطاء شائعة في الطهارة']
+    PLAN = ['شروط الوضوء', 'فروض الوضوء', 'صفة الوضوء', 'نواقض الوضوء', 'المسح على الخفين والجوارب', 'الغسل', 'الحيض والنفاس', 'التيمم', 'الاستنجاء وإزالة النجاسة', 'أخطاء شائعة في الطهارة']
     note = re.search(r'<p class="note">.*?</p>', t).group(0)
-    plan = ('<p class="avail">المتاح الآن حلقتان من تسع<span id="swipe" hidden></span></p><details class="plan"><summary>خطة الحلقات التسع</summary>'
+    plan = ('<p class="avail">المتاح الآن حلقتان من عشر<span id="swipe" hidden></span></p><details class="plan"><summary>خطة الحلقات العشر</summary>'
             '<h4>متاح الآن</h4><ol>' + ''.join(f'<li class="on">{x}</li>' for x in PLAN[:2]) + '</ol><h4>الحلقات القادمة</h4><ol start="3">' + ''.join(f'<li>{x}</li>' for x in PLAN[2:]) + '</ol></details>')
     t = t.replace(note, plan)
     t = css_into_main_style(t, STRIP_CSS +
