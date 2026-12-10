@@ -63,7 +63,7 @@ def sections_card(cur, n_salah, n_tahara, total_tahara, href_other):
             return f'<div class="sec cur" aria-current="page"><span class="si">{icon}</span><span class="st"><b>{name}</b><small>{cnt}</small></span><span class="tag">القسم الحالي</span></div>'
         return f'<a class="sec go" href="{href_other}" style="--gocol:{col}"><span class="si">{icon}</span><span class="st"><b>{name}</b><small>{cnt}</small></span><span class="arr">{ARROW_L}</span></a>'
     return ('<!--secs--><nav class="secs" aria-label="أقسام السلسلة"><h3>أقسام السلسلة</h3><div class="secrow">'
-            + item(salah, cur == 'salah', '#9A4A1C') + item(tahara, cur == 'tahara', '#0063E6') + '</div></nav><!--/secs-->\n')
+            + item(tahara, cur == 'tahara', '#0063E6') + item(salah, cur == 'salah', '#9A4A1C') + '</div></nav><!--/secs-->\n')
 EPS_ROW = '<div class="eps" id="eps"></div>\n'
 TOTAL_TAHARA = 10
 
