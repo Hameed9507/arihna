@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مفتاح الصلاة أحكام الطهارة | أرِحنا بها</title>
+<meta name="description" content="حلقات قصيرة في الطهارة مع مراجعة واختبار لكل حلقة">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="أرِحنا بها">
+<meta property="og:title" content="«مفتاح الصلاة» أحكام الطهارة | أرِحنا بها">
+<meta property="og:description" content="حلقات قصيرة في الطهارة مع مراجعة واختبار لكل حلقة">
+<meta property="og:url" content="https://hameed9507.github.io/arihna/tahara/">
+<meta property="og:image" content="https://hameed9507.github.io/arihna/tahara/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hameed9507.github.io/arihna/tahara/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@500;700;900&display=swap">
+<style>
+/*
+VOICE: هادئ وقور تعليمي، قريب من الناس
+IDEA: رواق مسجد، كل قوس فيه حلقة من السلسلة
+PICTURE: واجهة رواق بسبعة أقواس، المضيء منها حلقات جاهزة والباقي قريبًا
+COLOUR and TYPE: رملي دافئ وبني حبري، ولكل حلقة لونها؛ أميري للعناوين والحديث وتجوال للنص
+LAYOUT: عنوان ثم الرواق ثم المشغّل مع ما ستتعلمه ثم قائمة الحلقات ثم كيف تستفيد
+*/
+:root{color-scheme:light dark;
+ --bg:light-dark(#EEF7FD,#121B22);--bg2:light-dark(#DDEEFA,#18242E);--card:light-dark(#FFFFFF,#1B2832);
+ --ink:light-dark(#3B2416,#F3E6D3);--soft:light-dark(#5E6F7E,#B9C7D3);--line:light-dark(#CFE2F0,#2E3E4B);
+ --stone:light-dark(#BFDDF5,#2E4A60);--stone2:light-dark(#8CC4EE,#3D6382);--arch:light-dark(#F4FAFE,#16212A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Tajawal,'Noto Naskh Arabic',sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header{text-align:center;padding-bottom:8px}
+h1{font:700 clamp(56px,12vw,112px)/1.3 Amiri,serif;margin:0 0 2px;color:var(--ink);position:relative;z-index:1}
+.sub{display:inline-block;font-weight:900;font-size:clamp(20px,3.4vw,28px);margin:4px 0 10px;background:linear-gradient(transparent 55%,rgba(0,144,255,.26) 55% 92%,transparent 92%);padding:0 6px}
+.hadith{font:700 clamp(22px,3.6vw,30px)/1.6 Amiri,serif;margin:4px 0 0}
+.ref{color:var(--soft);font-size:14px}
+/* arcade */
+.start{display:flex;justify-content:center;margin:18px 0 0}
+.cta{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:12px 24px;min-height:56px;font:900 19px Tajawal;color:#fff;background:var(--btn,var(--accent,#C9822B));box-shadow:0 8px 20px rgba(60,30,10,.22);cursor:pointer;transition:transform .15s}
+.cta:active{transform:scale(.97)}
+.cta svg{width:26px;height:26px;flex:none}
+.cta small{font:700 16px Tajawal;opacity:.95;border-inline-start:2px solid rgba(255,255,255,.5);padding-inline-start:10px}
+.cta:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.arcade{margin:22px auto 0;max-width:1000px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.arcade::-webkit-scrollbar{display:none}
+.arow{display:flex;width:max-content;min-width:100%;justify-content:flex-start;border-top:14px solid var(--stone2);border-bottom:12px solid var(--stone2);background:linear-gradient(var(--stone) 0 12px,transparent 12px)}
+.arc{flex:none;width:clamp(90px,24vw,118px);scroll-snap-align:start;position:relative;border:0;border-inline-start:10px solid var(--stone2);background:none;margin:0;padding:12px 5px 12px;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;-webkit-tap-highlight-color:transparent}
+.arc:last-child{border-inline-end:10px solid var(--stone2)}
+.arc svg{width:100%;height:auto;aspect-ratio:100/118;display:block;overflow:visible}
+.arc .face{fill:var(--arch);stroke:var(--ac);stroke-width:3;transition:fill .25s,stroke-width .25s}
+.arc .glow{opacity:.5}
+.arc b{font:700 14px/1.35 Tajawal;min-height:2.7em;text-align:center;color:var(--ink);display:block}
+.arc[aria-current=true] .face{stroke-width:6;fill:color-mix(in srgb,var(--ac) 12%,var(--arch))}
+.arc[aria-current=true] .glow{opacity:.9}
+.arc[aria-current=true] b{color:var(--ac);font-weight:900}
+.arc[aria-current=true]::after{content:'';position:absolute;bottom:3px;left:50%;width:36px;height:5px;border-radius:3px;background:var(--ac);transform:translateX(-50%)}
+.arc.flash .glow{animation:archglow 1.2s ease-out 1}
+@keyframes archglow{0%{opacity:.3}35%{opacity:1}100%{opacity:.9}}
+.arc:focus{outline:none}.arc:focus-visible .face{stroke:var(--ink)}
+.arc:active .face{fill:color-mix(in srgb,var(--ac) 22%,var(--arch))}
+.arc.soon{cursor:default}.arc.soon .face{stroke:var(--line);stroke-dasharray:6 5}
+.arc.soon b{color:var(--soft)}
+.arc .soontag{display:inline-block;margin-top:2px}
+.arc .new{position:absolute;top:4px;left:50%;transform:translateX(-50%);z-index:1;background:var(--ac);color:#fff;font:900 13px Tajawal;border:2px solid #fff;border-radius:999px;padding:0 10px;line-height:1.6}
+.note{text-align:center;color:var(--soft);font-size:14px;margin:10px 0 0}
+.ep .dur{font:700 13px Tajawal;color:var(--soft);margin-top:-4px}
+.howto summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:48px}
+.howto summary::-webkit-details-marker{display:none}
+.howto summary h3{margin:0}
+.howto summary svg{width:22px;height:22px;flex:none;color:var(--soft);transition:transform .25s}
+.howto[open] summary svg{transform:rotate(180deg)}
+.howto[open] .tips{margin-top:14px}
+.howto summary:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:10px}
+.btn.outline{background:var(--card);color:var(--btn,var(--qa));border:2px solid var(--btn,var(--qa))}
+.listhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 16px}
+.listhead h3{margin:0;font-size:clamp(24px,7vw,32px);white-space:nowrap}
+.listhead .sbtn{flex:none;white-space:nowrap}
+.listhead .sbtn{min-height:36px;padding:4px 13px;font-size:14px;gap:6px;border-width:1.5px;position:relative}
+.listhead .sbtn svg{width:16px;height:16px}
+.listhead .sbtn::after{content:'';position:absolute;inset:-5px -2px}
+.src,.info h2,.note,.qres p,.qres h4,.hadith,.epno{text-wrap:balance}
+.iconbtn{width:48px;height:48px;min-height:48px;padding:0;justify-content:center;border-radius:50%}
+.iconbtn svg{width:22px;height:22px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(min-width:1100px){.arcade{max-width:none;width:min(1500px,calc(100vw - 40px));margin-inline:calc(50% - min(750px,50vw - 20px))}.arow{width:100%}.arc{flex:1 1 0;width:auto;min-width:74px}.arc svg{max-width:112px}.arc b{font-size:13px}}
+/* player */
+.player{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.screen{position:relative;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#000;box-shadow:0 18px 40px rgba(60,30,10,.25);border:6px solid var(--accent,#C9822B)}
+.screen video{width:100%;height:100%;display:block;object-fit:cover;background:#000}
+.endcard{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(30,18,10,.72);color:#fff;text-align:center;padding:20px}
+.endcard.on{display:flex}
+.endcard b{font-size:22px}
+.info h2{font:700 clamp(36px,5vw,52px)/1.15 Amiri,serif;margin:0}
+.epno{font-weight:900;color:var(--accent);font-size:16px}
+.titlerow{display:flex;align-items:center;gap:12px}
+.titlerow .tt{flex:1}
+.arrow{width:46px;height:46px;flex:none;border-radius:50%;border:2px solid var(--accent);background:var(--card);color:var(--accent);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .2s,background .2s}
+.arrow svg{width:22px;height:22px}
+.arrow:hover:not(:disabled){background:var(--accent);color:#fff}
+.arrow:disabled{opacity:.25;cursor:default}
+.src{font-size:13px;color:var(--soft);margin:4px 0 0;opacity:.85}
+.modes{display:flex;gap:12px;margin:18px 0 14px}
+.modes button{flex:1;max-width:120px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:10px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;font:700 14px Tajawal;cursor:pointer;min-height:44px;transition:all .25s}
+.modes button svg{width:34px;height:34px}
+.modes button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.more{margin:14px 0 0}
+.more summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;color:var(--soft);font-weight:700;font-size:15px;padding:8px 4px;min-height:44px}
+.more summary::-webkit-details-marker{display:none}
+.more summary svg{width:16px;height:16px;transition:transform .25s}
+.more[open] summary svg{transform:rotate(180deg)}
+.items{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.items li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 12px;font-weight:700;font-size:15px;display:flex;gap:8px;align-items:center}
+.items li span{color:var(--accent);font-weight:900}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:0;border-radius:14px;padding:12px 20px;min-height:48px;font:900 17px Tajawal;cursor:pointer;background:var(--accent);color:#fff}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,.modes button:focus-visible,.arrow:focus-visible,.more summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+/* list */
+h3{font:700 32px/1.2 Amiri,serif;margin:0 0 16px}
+.eps{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.ep{flex:none;width:104px;scroll-snap-align:start;background:none;border:0;padding:0;cursor:pointer;text-align:center;font:inherit;color:inherit;display:flex;flex-direction:column;align-items:center;gap:6px}
+.ep img,.ep .dot{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;border:3px solid var(--line);display:block}
+.ep b{font-size:14px;line-height:1.35}
+.ep.soon{cursor:default;opacity:.6}
+.ep .dot{background:var(--card);border-style:dashed;display:grid;place-items:center;font:900 30px Tajawal;color:var(--soft)}
+.ep[aria-current=true] img{border-color:var(--accent2,#C9822B);box-shadow:0 6px 16px rgba(60,30,10,.2)}
+.ep:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:14px}
+/* tips */
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.tip{border-radius:22px;padding:18px;display:flex;gap:14px;align-items:flex-start;background:var(--tb);border:1px solid var(--tl)}
+.tip svg.ti{width:68px;height:68px;flex:none}
+.tip b{display:block;font-size:19px;margin-bottom:2px;color:var(--tc)}
+.tip p{margin:0;font-size:16px}
+.t-school{--tb:light-dark(#EFE7F8,#2A2236);--tl:light-dark(#DCCCF0,#3E3352);--tc:light-dark(#6A47A0,#C6AEEB)}
+.t-share{--tb:light-dark(#FDE6DA,#38231B);--tl:light-dark(#F6CDB8,#56362A);--tc:light-dark(#C2532C,#F4A783)}
+.t-quiz{--tb:light-dark(#FCF1CF,#33291A);--tl:light-dark(#F0DC9C,#524324);--tc:light-dark(#9A6F05,#F0C962)}
+.t-order{--tb:var(--card);--tl:var(--line);--tc:var(--ink)}
+.tip>div{flex:1 1 0}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 16px 40px}
+.visits{display:table;margin:0 auto 12px;font-size:15px;font-weight:700;color:var(--soft);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 16px}
+.visits[hidden]{display:none}
+.visits svg{width:18px;height:18px;vertical-align:-4px;margin-inline-end:6px}
+.visits b{font-weight:900;color:var(--ink)}
+.credit{font:700 30px/1.6 Amiri,serif;margin:0 auto 6px;display:table;padding:0 6px;background:linear-gradient(90deg,light-dark(#C4512A,#F2A27A),light-dark(#C98A12,#F3CF72));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:.6px light-dark(rgba(196,90,30,.55),rgba(243,190,110,.5))}
+@media(max-width:700px){.player{grid-template-columns:minmax(0,1fr)}.screen{max-width:360px;margin:0 auto;width:100%}.info{text-align:center}.items,.nav,.modes{justify-content:center}.more{text-align:center}}
+/* quiz */
+.qicon{width:26px;height:26px;flex:none}
+.steps{display:flex;flex-direction:column;align-items:flex-start;margin:18px 0 4px}
+.step{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.step+.step{margin-top:6px}.step+.step::before{content:'';display:block;width:3px;height:18px;border-radius:2px;background:var(--accent);opacity:.35;margin-inline-start:13px}
+.stepchip{display:inline-flex;align-items:center;gap:8px;font:900 17px Tajawal;color:var(--accent)}
+.stepchip span{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font:900 15px Tajawal}
+.shot .stepchip{margin:0 0 10px}
+.btn.rev{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;border:2px solid var(--accent)}
+.btn.rev .ricon{width:30px;height:30px;color:var(--accent)}
+.endcard .btn.rev .ricon{color:var(--accent)}
+.qhead .ricon{width:36px;height:36px;color:var(--qa)}
+.rvlist{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.rvlist li>div{flex:1;text-wrap:balance}
+.rvlist li{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--qa);border-radius:14px;padding:10px 12px;font-weight:700;font-size:17px;animation:fadeup .4s both;animation-delay:calc(var(--i)*55ms)}
+.rvlist li>span{flex:none;width:32px;height:32px;border-radius:50%;background:var(--qa);color:#fff;display:grid;place-items:center;font:900 16px Tajawal}
+.rvnotes{background:color-mix(in srgb,var(--qa) 7%,var(--card));border:1px solid color-mix(in srgb,var(--qa) 26%,var(--line));border-radius:20px;padding:12px 12px 6px;margin-bottom:16px}
+.rvnotes b{display:flex;align-items:center;gap:12px;font:700 26px Amiri,serif;color:var(--qa);margin:0 6px 8px}
+.rvnotes b::after{content:'';flex:1;height:2px;border-radius:2px;background:linear-gradient(to left,color-mix(in srgb,var(--qa) 45%,transparent),transparent)}
+.rvnotes ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rvnotes li{display:flex;gap:10px;align-items:center;margin:0;background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--qa);border-radius:14px;padding:10px 12px;font:700 17px/1.75 Tajawal,sans-serif;color:var(--ink);text-wrap:balance}
+.rvnotes li i{flex:none;width:32px;height:32px;border-radius:50%;background:color-mix(in srgb,var(--qa) 16%,#fff);display:grid;place-items:center}
+.rvnotes li i::after{content:'';width:10px;height:10px;border-radius:50%;background:var(--qa)}
+.rvnotes li.hd span{color:color-mix(in srgb,var(--qa) 60%,#2b1a10)}
+.rvnotes li.hd .by{font-style:normal;color:var(--ink)}
+.rvnotes li.hd small{display:block;margin-top:2px;font:700 14px Tajawal;color:var(--soft)}
+.rvnotes{margin-top:24px;padding:0;overflow:hidden;background:color-mix(in srgb,var(--qa) 9%,#fff);border:1.5px solid var(--qa)}
+.rvnotes b{margin:0 0 10px;padding:10px 16px;background:var(--qa);color:#fff}
+.rvnotes b::before{content:'';flex:none;width:18px;height:24px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%);order:-1}
+.rvnotes b::after{background:linear-gradient(to left,rgba(255,255,255,.55),transparent)}
+.rvnotes ul{padding:0 12px 12px}
+.rvgo{text-align:center}.rvgo .btn{background:var(--qa)}
+.fb{display:flex;align-items:center;gap:12px;max-width:420px;margin:0 auto 18px;padding:14px 18px;border-radius:20px;background:var(--card);border:2px solid var(--line);color:var(--ink);text-decoration:none;text-align:start;transition:border-color .25s,transform .25s}
+.fb:hover,.fb:focus-visible{border-color:var(--accent);transform:translateY(-2px)}.fb:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.fb svg{width:44px;height:44px;flex:none;color:var(--accent)}.fb b{display:block;font-size:18px}.fb small{font-size:14px;color:var(--soft)}
+@media(max-width:700px){.steps,.step{align-items:center}.step+.step::before{margin-inline-start:auto;margin-inline-end:auto}.shot{text-align:center}.shot .stepchip{justify-content:center}}
+.btn.quiz{display:inline-flex;align-items:center;gap:8px;background:var(--card);color:var(--accent);border:2px solid var(--accent)}
+.btn.quiz:hover .qicon{animation:wig .5s}
+.epwrap{position:relative}
+.epwrap .ep{width:100%;height:100%;padding-inline-end:96px}
+.quizchip{position:absolute;inset-inline-end:10px;bottom:10px;display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid var(--qc);background:var(--bg);color:var(--qc);border-radius:14px;padding:8px 10px 6px;font:900 13px Tajawal;cursor:pointer;min-width:72px;min-height:44px}
+.quizchip .qicon{width:30px;height:30px}
+.quizchip:hover .qicon{animation:wig .5s}
+.quizchip:focus-visible,.opt:focus-visible,.qclose:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@keyframes wig{0%,100%{transform:rotate(0)}30%{transform:rotate(-12deg)}60%{transform:rotate(9deg)}}
+.saw{font-family:Amiri,serif;font-size:1.35em;line-height:1}
+.qz{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(30,18,10,.55);backdrop-filter:blur(5px)}
+.qz.on{display:flex;animation:fade .25s}
+.qbox{outline:none;position:relative;background:var(--bg);width:min(580px,100%);max-height:100%;overflow:auto;border-radius:26px;padding:18px clamp(16px,4vw,26px) 22px;border-top:8px solid var(--qa);box-shadow:0 24px 60px rgba(30,15,5,.35)}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.qhead .qicon{width:36px;height:36px;color:var(--qa)}
+.qhead b{font:700 26px/1.2 Amiri,serif;flex:1}
+#qtitle{font-size:30px;line-height:1.25;color:var(--qa);text-wrap:balance}
+#qtitle small{display:block;font:700 15px/1.6 Tajawal,sans-serif;color:var(--soft);letter-spacing:0}
+#rvtitle{font-size:30px;line-height:1.25;color:var(--qa);text-wrap:balance}
+#rvtitle .rvt{display:inline-flex;flex-direction:column;align-items:center;max-width:100%}
+#rvtitle .rvarrow{display:block;flex:none;width:34px;height:34px;margin-top:8px;border-radius:50%;background:var(--qa);color:#fff;padding:9px 7px 7px;box-sizing:border-box;box-shadow:0 0 0 5px color-mix(in srgb,var(--qa) 18%,transparent);animation:rvbob 1.1s ease-in-out .5s 3 both;transition:opacity .4s,transform .4s}
+#rvtitle .rvarrow svg{width:100%;height:100%;display:block}
+#rvtitle .rvarrow.gone{opacity:0;transform:translateY(6px)}
+@keyframes rvbob{0%,100%{transform:translateY(0)}45%{transform:translateY(9px)}70%{transform:translateY(2px)}}
+#rvtitle small{display:block;font:700 15px/1.6 Tajawal,sans-serif;color:var(--soft);letter-spacing:0}
+.qclose{border:0;background:var(--bg2);color:var(--ink);width:44px;height:44px;border-radius:50%;font:900 22px Tajawal;cursor:pointer}
+.qdots{display:flex;gap:6px;justify-content:center;margin:0 0 16px;flex-wrap:wrap}
+.qdots span{width:16px;height:16px;border-radius:50%;background:var(--line);transition:background .3s,transform .3s}
+.qdots span.now{background:var(--qa);transform:scale(1.3)}
+.qdots span.ok{background:#2E9E5B}.qdots span.no{background:#D2493B}
+.qcard{animation:qin .45s cubic-bezier(.2,.9,.3,1.2)}
+.qnum{color:var(--qa);font-weight:900;font-size:15px}
+.qcard h4{font:900 clamp(21px,5vw,25px)/1.6 Tajawal;margin:4px 0 14px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:start;padding:12px 14px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 clamp(17px,4.4vw,19px)/1.5 Tajawal;min-height:58px;cursor:pointer;animation:pop .45s cubic-bezier(.2,.9,.3,1.3) backwards;animation-delay:calc(var(--i)*90ms + 150ms);transition:background .25s,border-color .25s,opacity .25s,transform .15s}
+.opt:hover:not(:disabled){border-color:var(--qa);transform:translateY(-2px)}
+.opt:disabled{cursor:default}
+.opt .mk{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font:900 16px Tajawal;color:var(--soft);transition:all .25s}
+.opt.ok{background:light-dark(#E2F4E7,#183524);border-color:#2E9E5B}
+.opt.ok .mk{background:#2E9E5B;border-color:#2E9E5B;color:#fff;animation:bump .4s}
+.opt.no{background:light-dark(#FBE3DF,#3A1C18);border-color:#D2493B;animation:shake .45s}
+.opt.no .mk{background:#D2493B;border-color:#D2493B;color:#fff}
+.opt.dim{opacity:.45}
+.mk svg{width:22px;height:22px}
+.mk svg path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .4s .05s forwards}
+.qx{margin-top:14px;background:var(--bg2);border-inline-start:5px solid var(--qa);border-radius:14px;padding:12px 14px;font-size:17px;animation:fadeup .4s}
+.qx b{display:block;font-size:18px}
+.qx b.g{color:#2E9E5B}.qx b.r{color:#D2493B}
+.qfoot{display:flex;justify-content:center;margin-top:16px}
+.qfoot .btn{background:var(--qa);animation:fadeup .35s}
+.qres{text-align:center;animation:qin .5s}
+.ring{width:190px;height:190px;margin:4px auto 6px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:16}
+.ring .bgc{stroke:var(--line)}.ring .fg{stroke:var(--qa);stroke-linecap:round;transition:stroke-dashoffset 1.3s cubic-bezier(.3,.8,.3,1)}
+.ring .sc{position:absolute;inset:0;display:grid;place-content:center;font:900 52px/1 Tajawal;color:var(--qa)}
+.ring .sc small{font:700 17px Tajawal;color:var(--soft);margin-top:6px}
+.qres h4{font:700 30px/1.3 Amiri,serif;margin:6px 0 4px}
+.qres p{color:var(--soft);margin:0 0 16px}
+.qres .nav{justify-content:center}
+.qres .nav .btn:first-child{background:var(--qa)}
+.pt{position:fixed;width:11px;height:11px;border-radius:50%;pointer-events:none;z-index:70;animation:fly .85s cubic-bezier(.15,.7,.3,1) forwards}
+.pt.sq{border-radius:3px}
+@keyframes fade{from{opacity:0}}
+@keyframes qin{from{opacity:0;transform:translateX(-46px) scale(.97)}}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.92)}}
+@keyframes fadeup{from{opacity:0;transform:translateY(8px)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+@keyframes bump{50%{transform:scale(1.25)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.4);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.mk svg path{stroke-dashoffset:0}}
+.share{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:6px 0 4px}
+.sbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:40px;font:900 16px Tajawal;cursor:pointer;border:2px solid var(--btn,var(--accent,#C9822B));background:var(--btn,var(--accent,#C9822B));color:#fff;transition:transform .12s,background .2s}
+.sbtn.ghost{background:var(--card);color:var(--btn,var(--accent,#C9822B))}
+.sbtn:active{transform:scale(.95)}
+.sbtn svg{width:20px;height:20px;flex:none}
+.sbtn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.sbtn.done{background:#2F7D47;border-color:#2F7D47;color:#fff}
+/* لمسات التفاعل */
+.ep img{transition:transform .15s,box-shadow .2s}
+.ep:active img{transform:scale(.95)}
+.soontag{font:900 12px Tajawal;color:#fff;background:var(--soft);border-radius:20px;padding:2px 10px}
+.qmiss{text-align:start}
+.qmiss h4{text-align:center;margin:0 0 14px}
+.mi{border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 12px;background:var(--card)}
+.mi b{display:block;font-size:17px;line-height:1.6}
+.mi .ma{color:var(--btn,var(--qa));font-weight:900;margin:6px 0 4px}
+.mi p{margin:4px 0 0;line-height:1.7}
+.qmiss .nav{justify-content:center}
+.arrow{border-width:1.5px;width:44px;height:44px}
+.arrow:disabled{visibility:hidden}
+.src{font-size:14px}
+.esteps{display:flex;flex-direction:column;align-items:center;gap:10px;margin:18px 0 4px}
+.esteps .btn{width:min(100%,340px);display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.esteps .btn.rev{background:var(--btn,var(--accent));border:2px solid var(--btn,var(--accent));color:#fff}
+.esteps .btn.quiz{background:var(--card);border:1.5px solid var(--btn,var(--accent));color:var(--btn,var(--accent))}
+.esteps .num{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;font:900 15px Tajawal;background:#fff;color:var(--btn,var(--accent))}
+.esteps .btn{position:relative}
+.esteps .bi{width:24px;height:24px;flex:none;position:absolute;inset-inline-end:18px;opacity:.9}
+.esteps .btn.quiz .num{background:var(--btn,var(--accent));color:#fff}
+.eshare{display:flex;justify-content:center;gap:22px;margin:12px 0 0}
+.eshare button{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:8px 6px;min-height:44px;font:700 15px Tajawal;color:var(--btn,var(--accent));cursor:pointer;border-radius:10px}
+.eshare button svg{width:17px;height:17px;flex:none}
+.eshare button.done{color:#2F7D47}
+.eshare button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(min-width:701px){.esteps{align-items:flex-start}.eshare{justify-content:flex-start}}
+.arc .chk{display:none}.arc.done .chk{display:inline}
+.ep{position:relative}
+.ep .epchk{display:none;position:absolute;top:6px;inset-inline-start:6px;width:26px;height:26px}
+.ep .epchk svg{width:100%;height:100%;display:block}
+.ep.done .epchk{display:block}
+.prog{text-align:center;margin:6px 0 0;font:800 15px Tajawal;color:#2E7D4F}
+.prog[hidden]{display:none}
+.prog svg{width:18px;height:18px;vertical-align:-4px;margin-inline-end:6px}
+/*secs*/.secs{margin:22px auto 0;max-width:720px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px 16px}.secs h3{margin:0 0 12px;font-size:20px;font-weight:900;text-align:center}.secrow{display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:600px){.secrow{grid-template-columns:1fr 1fr}}.sec{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);text-decoration:none;color:var(--ink);-webkit-tap-highlight-color:transparent}.sec .si{display:flex;flex:none}.sec .si svg{width:34px;height:34px}.sec .st{flex:1;display:flex;flex-direction:column;line-height:1.35}.sec b{font-weight:900;font-size:18px}.sec small{font-weight:700;font-size:14px;color:var(--soft)}.sec.cur{background:var(--bg2)}.sec .tag{font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;background:var(--line);white-space:nowrap}.sec.go{border-color:var(--gocol);background:var(--card)}.sec.go b{color:var(--gocol)}.sec.go .arr{display:flex;color:var(--gocol)}.sec.go .arr svg{width:22px;height:22px}.sec.go:focus-visible{outline:3px solid var(--gocol);outline-offset:2px}@media(hover:hover){.sec.go:hover{box-shadow:0 4px 14px rgba(0,0,0,.08)}}/*/secs*/h1{font-size:clamp(48px,10vw,84px)!important}.sub{font-size:clamp(18px,3vw,22px)!important;margin:14px 0 0!important}.sub2{font-weight:900;font-size:clamp(32px,5.4vw,44px);line-height:1.25;color:#0063E6;margin:0 0 8px}.back{display:flex;justify-content:flex-start;max-width:1180px;margin:0 auto 4px}.back a{display:inline-flex;align-items:center;gap:6px;color:#0063E6;font-weight:700;font-size:16px;text-decoration:none;padding:6px 2px}.back svg{width:16px;height:16px}.arow{width:100%}.arc{flex:1 1 0;width:auto}@media(min-width:1100px){.arcade{width:min(640px,calc(100vw - 40px));margin-inline:auto}.arc b{font-size:15px}}.avail{color:var(--soft);font-weight:700;margin:6px 0 0}.plan{max-width:520px;margin:6px auto 0;text-align:right;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 16px}.plan summary{cursor:pointer;font-weight:900;color:#0063E6;text-align:center}.plan h4{margin:10px 0 2px;font-size:15px;color:var(--soft)}.plan ol{margin:4px 0 4px;padding-inline-start:26px;list-style:arabic-indic}.plan li.on{font-weight:900;color:#0063E6}.rvhead{margin:0 0 10px;font-weight:900;color:var(--soft);text-align:center}</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:0;padding-top:10px">
+ <div class="wrap">
+  <nav class="back"><a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>حلقات أحكام الصلاة</a></nav>
+  <h1>أرِحنا بها</h1>
+  <div class="sub">مفتاح الصلاة</div><div class="sub2">أحكام الطهارة</div>
+  <p class="hadith">«مفتاح الصلاة الطهور»</p>
+  <div class="ref">رواه أبو داود</div>
+  <p class="start"><button class="cta" id="cta" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff" opacity=".22"/><path d="M15.8 12 9.6 15.9V8.1z" fill="#fff"/></svg><span id="ctatxt"></span><small id="ctadur"></small></button></p>
+  <div class="arcade" id="arcade" aria-label="حلقات السلسلة"></div>
+  <p class="avail">المتاح الآن حلقتان من عشر<span id="swipe" hidden></span></p><details class="plan"><summary>خطة الحلقات العشر</summary><h4>متاح الآن</h4><ol><li class="on">شروط الوضوء</li><li class="on">فروض الوضوء</li></ol><h4>الحلقات القادمة</h4><ol start="3"><li>صفة الوضوء</li><li>نواقض الوضوء</li><li>المسح على الخفين والجوارب</li><li>الغسل</li><li>الحيض والنفاس</li><li>التيمم</li><li>الاستنجاء وإزالة النجاسة</li><li>أخطاء شائعة في الطهارة</li></ol></details>
+  <p class="prog" id="prog" hidden></p>
+ </div>
+</header>
+
+<main>
+<section class="band" id="watch">
+ <div class="wrap player">
+  <div class="shot"><div class="stepchip"><span>١</span>شاهد الحلقة</div><div class="screen" id="screen">
+   <video id="vid" controls playsinline preload="metadata"></video>
+   <div class="endcard" id="endcard"><b id="endtxt"></b><button class="btn" id="endnext" type="button"></button><button class="btn rev" id="endrev" type="button"><svg class="ricon" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="6" width="38" height="36" rx="7" fill="var(--card)" stroke="currentColor" stroke-width="3"/><circle cx="14" cy="17" r="3.2" fill="currentColor"/><circle cx="14" cy="26" r="3.2" fill="currentColor"/><circle cx="14" cy="35" r="3.2" fill="currentColor" opacity=".55"/><path d="M21 17h15M21 26h12M21 35h9" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".55"/></svg>مراجعة ما قبل الاختبار</button><button class="btn quiz" id="endquiz" type="button"><svg class="qicon" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="5" width="27" height="37" rx="5" fill="var(--card)" stroke="currentColor" stroke-width="3"/><path d="M13 14h15M13 21h10" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M13 31l4.5 4.5 8.5-9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(32 39 28)"><rect x="35" y="11" width="8" height="24" rx="2" fill="currentColor"/><path d="M35 35l4 7 4-7z" fill="currentColor"/><rect x="35" y="11" width="8" height="5" rx="2" fill="currentColor" opacity=".55"/></g></svg>اختبر نفسك</button><button class="btn ghost" id="replay" type="button">إعادة الحلقة</button></div>
+  </div></div>
+  <div class="info">
+   <div class="titlerow">
+    <button class="arrow" id="prev" type="button" aria-label="الحلقة السابقة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="tt"><div class="epno" id="epno"></div><h2 id="eptitle"></h2></div>
+    <button class="arrow" id="next" type="button" aria-label="الحلقة التالية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+   </div>
+   <p class="src" id="src"></p>
+   <div class="esteps"><button class="btn rev" id="revbtn" type="button"><span class="num">٢</span><span id="revtxt">راجع الحلقة</span><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/><path d="M8 3.5V2M12 3.5V2M16 3.5V2"/></svg></button><button class="btn quiz" id="quizbtn" type="button"><span class="num">٣</span><span id="quiztxt">اختبر نفسك</span><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H7A2.5 2.5 0 0 0 4.5 6v12A2.5 2.5 0 0 0 7 20.5h7.5"/><path d="M8 9h6M8 12.5h3"/><path d="M7.8 16.2l1.3 1.3 2.4-2.6"/><path d="M19.6 7.4l-6.3 6.3-.6 2.6 2.6-.6 6.3-6.3a1.4 1.4 0 0 0-2-2z"/></svg></button></div>
+   <div class="eshare"><button id="shareep" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.7l6.8-4M8.6 13.3l6.8 4" stroke="currentColor" stroke-width="2"/></svg><span>شارك الحلقة</span></button><button id="copyep" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 8V5.5A2.5 2.5 0 0 0 13.5 3h-7A2.5 2.5 0 0 0 4 5.5v9A2.5 2.5 0 0 0 6.5 17H8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>نسخ الرابط</span></button></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="list" style="background:var(--bg2)">
+ <div class="wrap">
+  <div class="listhead"><h3>حلقات السلسلة</h3><button class="sbtn ghost" id="shareall" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.7l6.8-4M8.6 13.3l6.8 4" stroke="currentColor" stroke-width="2"/></svg><span>شارك السلسلة</span></button></div>
+  <div class="eps" id="eps"></div>
+  <!--secs--><nav class="secs" aria-label="أقسام السلسلة"><h3>أقسام السلسلة</h3><div class="secrow"><a class="sec go" href="../" style="--gocol:#9A4A1C"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22V11a7 7 0 0 1 14 0v11z" fill="#E8B86D"/><path d="M8.5 22v-9a3.5 3.5 0 0 1 7 0v9z" fill="#FFF4DC"/><path d="M3 22h18" stroke="#9A4A1C" stroke-width="2" stroke-linecap="round"/></svg></span><span class="st"><b>أحكام الصلاة</b><small>٢٠ حلقة</small></span><span class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><div class="sec cur" aria-current="page"><span class="si"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C12 2 5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2 12 2z" fill="#0090FF"/></svg></span><span class="st"><b>أحكام الطهارة</b><small>حلقتان من عشر</small></span><span class="tag">القسم الحالي</span></div></div></nav><!--/secs-->
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <details class="howto"><summary><h3>كيف تستفيد منها</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+  <div class="tips">
+   <div class="tip t-school" style="color:var(--tc)"><svg class="ti" viewBox="0 0 80 80" aria-hidden="true"><rect x="34" y="3" width="12" height="12" rx="2" fill="currentColor"/><path d="M37 12a3 3 0 0 1 6 0z" fill="#FFD37A"/><path d="M14 31 40 15l26 16" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="19" y="29" width="42" height="26" rx="3" style="fill:light-dark(#FFFFFF,#3A3049)" stroke="currentColor" stroke-width="3.5"/><rect x="24" y="35" width="7" height="7" rx="1.5" fill="currentColor" opacity=".35"/><rect x="49" y="35" width="7" height="7" rx="1.5" fill="currentColor" opacity=".35"/><rect x="36" y="40" width="8" height="15" rx="2" fill="currentColor" opacity=".85"/><ellipse cx="40" cy="78" rx="34" ry="2" fill="currentColor" opacity=".18"/><circle cx="23" cy="55" r="8" fill="#4A2814"/><rect x="14.5" y="63.5" width="17" height="15" rx="8" fill="#4A2814"/><circle cx="57" cy="57" r="7.2" fill="#7A4626"/><rect x="49.5" y="65" width="15" height="13.5" rx="7.5" fill="#7A4626"/></svg><div><b>للطلاب والمدارس</b><p style="color:var(--ink)">كل حلقة هادئة فيها وقفة بعد كل عنصر، ثم مراجعة مختصرة لما فيها، ثم اختبار يثبّت ما تعلّمه الطالب.</p></div></div>
+   <div class="tip t-quiz" style="color:var(--tc)"><svg class="ti" viewBox="-1 0 51 48" aria-hidden="true"><rect x="7" y="5" width="27" height="37" rx="5" style="fill:light-dark(#FFFFFF,#4A3C22)" stroke="currentColor" stroke-width="3"/><path d="M13 14h15M13 21h10" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M13 31l4.5 4.5 8.5-9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(32 39 28)"><rect x="35" y="11" width="8" height="24" rx="2" fill="currentColor"/><path d="M35 35l4 7 4-7z" fill="currentColor"/><rect x="35" y="11" width="8" height="5" rx="2" fill="currentColor" opacity=".55"/></g></svg><div><b>اختبر نفسك</b><p style="color:var(--ink)">بعد كل حلقة عشرة أسئلة قصيرة، تعرف بها ما حفظت وما يحتاج إلى مراجعة.</p></div></div>
+   <div class="tip t-order"><svg class="ti" viewBox="0 0 80 80" aria-hidden="true"><path d="M12 66h18V50h18V34h18V18" fill="none" stroke="var(--soft)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="21" cy="58" r="6" fill="#E0663A"/><circle cx="39" cy="42" r="6" fill="#0F7C78"/><circle cx="57" cy="26" r="6" fill="#2C6E9E"/></svg><div><b>بالترتيب</b><p>كل حلقة تبني على التي قبلها، فابدأ بالأولى.</p></div></div>
+  </div>
+  </details>
+ </div>
+</section>
+</main>
+<div class="qz" id="rv" role="dialog" aria-modal="true" aria-labelledby="rvtitle"><div class="qbox" id="rvbox" tabindex="-1"><div class="qhead"><svg class="ricon" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="6" width="38" height="36" rx="7" fill="var(--card)" stroke="currentColor" stroke-width="3"/><circle cx="14" cy="17" r="3.2" fill="currentColor"/><circle cx="14" cy="26" r="3.2" fill="currentColor"/><circle cx="14" cy="35" r="3.2" fill="currentColor" opacity=".55"/><path d="M21 17h15M21 26h12M21 35h9" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".55"/></svg><b id="rvtitle"></b><button class="qclose" id="rvclose" type="button" aria-label="إغلاق المراجعة">×</button></div><div id="rvbody"></div></div></div>
+<div class="qz" id="qz" role="dialog" aria-modal="true" aria-labelledby="qtitle"><div class="qbox" id="qbox" tabindex="-1"><div class="qhead"><svg class="qicon" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="5" width="27" height="37" rx="5" fill="var(--card)" stroke="currentColor" stroke-width="3"/><path d="M13 14h15M13 21h10" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M13 31l4.5 4.5 8.5-9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(32 39 28)"><rect x="35" y="11" width="8" height="24" rx="2" fill="currentColor"/><path d="M35 35l4 7 4-7z" fill="currentColor"/><rect x="35" y="11" width="8" height="5" rx="2" fill="currentColor" opacity=".55"/></g></svg><b id="qtitle"></b><button class="qclose" id="qclose" type="button" aria-label="إغلاق الاختبار">×</button></div><div class="qdots" id="qdots"></div><div id="qbody" aria-live="polite"></div></div></div>
+<footer><a class="fb" href="https://forms.gle/aD7tdsUDp1bom9Nc7" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 9h32a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H22l-9 7v-7H8a4 4 0 0 1-4-4V13a4 4 0 0 1 4-4z" fill="currentColor" opacity=".15" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M14 19h20M14 26h13" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span><b>شاركنا ملاحظتك</b><small>فرُبَّ اقتراح أو فكرة أو كلمة نفع الله بها</small></span></a><p class="visits" id="visits" hidden></p><div class="credit">إعداد: حميد بن علي هزازي</div>تُضاف الحلقات الجديدة إلى هذه الصفحة تباعًا، والرابط لا يتغير.</footer>
+
+<script>
+{
+const ICON='<svg class="qicon" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="5" width="27" height="37" rx="5" fill="var(--card)" stroke="currentColor" stroke-width="3"/><path d="M13 14h15M13 21h10" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M13 31l4.5 4.5 8.5-9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(32 39 28)"><rect x="35" y="11" width="8" height="24" rx="2" fill="currentColor"/><path d="M35 35l4 7 4-7z" fill="currentColor"/><rect x="35" y="11" width="8" height="5" rx="2" fill="currentColor" opacity=".55"/></g></svg>';
+const EPS=[
+ {id:'shurut-wudu',n:1,title:'شروط الوضوء',ask:'قد تتوضأ وضوءًا يبدو كاملًا ولا يصح وضوؤك، فما شروط الوضوء؟',count:'عشرة شروط',accent:'#0063E6',btn:'#0058CC',ready:true,sec:120,edu:'../../tahara/ep1-edu.mp4',poster:'../../tahara/ep1.jpg',
+  head:'ذكر الشيخ ابن باز في «الدروس المهمة» عشرة شروط للوضوء',
+  items:['الإسلام','العقل','التمييز','النية: ومحلها القلب، والتلفظ بها بدعة، كما أفتى الشيخ ابن باز','استصحاب حكم النية: ألا تنوي قطع الوضوء حتى تتمه','انقطاع موجب الوضوء: فمن كان بوله ينقطع انتظر انقطاعه ثم توضأ، وصاحب الحدث الدائم له حكمه في الشرط العاشر','الاستنجاء أو الاستجمار قبله: إذا قضيت حاجتك من بول أو غائط، أما الريح فليس لها استنجاء، كما أفتى الشيخ ابن باز','أن يكون الماء طهورًا، ويحرم استعمال الماء المغصوب','إزالة ما يمنع وصول الماء إلى البشرة: وهو ما يكوّن طبقة تحجب الماء، كطلاء الأظافر، كما أفتى الشيخ ابن باز','دخول الوقت لمن به حدث دائم: كمن يشتكي من سلس البول أو الريح الدائمة، فيتوضأ بعد دخول وقت الصلاة، ويصلي بهذا الوضوء الفرض والنوافل في الوقت، كما أفتى الشيخ ابن باز'],
+  notes:['قال النبي ﷺ: «مفتاح الصلاة الطهور، وتحريمها التكبير، وتحليلها التسليم» رواه أبو داود','وقال ﷺ: «لا يقبل الله صلاة أحدكم إذا أحدث حتى يتوضأ» رواه البخاري','وقال ﷺ: «إنما الأعمال بالنيات» رواه البخاري','الاستجمار: مسح موضع الخارج بحجارة أو مناديل طاهرة، ثلاث مسحات فأكثر حتى ينقى المحل، أفتى بذلك الشيخ ابن باز'],
+  src:'الشروط من «الدروس المهمة لعامة الأمة» للشيخ ابن باز، والتفصيل من فتاواه. حديث «مفتاح الصلاة الطهور» قال فيه الألباني في صحيح أبي داود (61): حسن صحيح، وحديثا النية والحدث واللفظ للبخاري (1، 6954).'},
+ {id:'furud-wudu',n:2,title:'فروض الوضوء',ask:'غسلت قدميك وبقي عقبك جافًا، فهل صح وضوؤك؟',count:'ستة فروض',accent:'#0063E6',btn:'#0058CC',ready:true,sec:109,edu:'../../tahara/ep2-edu.mp4',poster:'../../tahara/ep2.jpg',
+  head:'ذكر الشيخ ابن باز في «الدروس المهمة» ستة فروض للوضوء',
+  items:['غسل الوجه، ومنه المضمضة والاستنشاق. قال الشيخ ابن باز: «فلا يصح غسل الوجه إلا بالمضمضة والاستنشاق ولو مرة واحدة»','غسل اليدين مع المرفقين','مسح الرأس كله، ومنه الأذنان، مرة واحدة، كما أفتى الشيخ ابن باز','غسل الرجلين مع الكعبين','الترتيب: الوجه، ثم اليدان، ثم الرأس، ثم الرجلان، كما في الآية','الموالاة: أن تتابع بين أعضاء الوضوء دون فاصل طويل'],
+  notes:['قال الله تعالى: ﴿يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓاْ إِذَا قُمۡتُمۡ إِلَى ٱلصَّلَوٰةِ فَٱغۡسِلُواْ وُجُوهَكُمۡ وَأَيۡدِيَكُمۡ إِلَى ٱلۡمَرَافِقِ وَٱمۡسَحُواْ بِرُءُوسِكُمۡ وَأَرۡجُلَكُمۡ إِلَى ٱلۡكَعۡبَيۡنِۚ﴾ [المائدة: ٦]','قال النبي ﷺ: «ويل للأعقاب من النار، أسبغوا الوضوء» رواه مسلم','الأعقاب جمع عَقِب، وهو مؤخر القدم','رأى النبي ﷺ رجلًا توضأ فترك موضع ظفر على قدمه فقال: «ارجع فأحسن وضوءك» رواه مسلم','تكفي غسلة واحدة تعم العضو المغسول، والأكمل ثلاث غسلات، أما الرأس فيُمسح مرة واحدة، أفتى بذلك الشيخ ابن باز','من نسي مسح رأسه فتذكّر قبل طول الفصل مسح رأسه وأذنيه ثم غسل رجليه، وإن طال الفصل أعاد الوضوء، أفتى بذلك الشيخ ابن باز'],
+  src:'الفروض من «الدروس المهمة لعامة الأمة» للشيخ ابن باز، والتفصيل من فتاواه (مجموع الفتاوى 10/101)، والحديثان من صحيح مسلم (241، 243).'},
+ {id:'sifat-wudu',n:3,title:'صفة الوضوء',ready:false},
+];
+
+// أسئلة الاختبار: الخيار الأول في كل سؤال هو الصحيح، وتُخلط الخيارات عند العرض
+const QUIZ={
+ 'shurut-wudu':[
+  {q:'أيّ هذه يمنع وصول الماء إلى الظفر؟',o:['طبقة طلاء الأظافر','العرق','أثر الماء من وضوء سابق'],x:'ما يكوّن طبقة تحجب الماء عن البشرة تجب إزالته قبل الوضوء، كطلاء الأظافر.'},
+  {q:'ما مفتاح الصلاة كما في الحديث؟',o:['الطهور','التكبير','التسليم'],x:'«مفتاح الصلاة الطهور، وتحريمها التكبير، وتحليلها التسليم» رواه أبو داود.'},
+  {q:'أكمل الحديث: «إنما الأعمال …»',o:['بالنيات','بالكثرة','بالمشقة'],x:'«إنما الأعمال بالنيات» رواه البخاري.'},
+  {q:'ما معنى استصحاب حكم النية؟',o:['ألا تنوي قطع الوضوء حتى تتمه','أن تتلفظ بالنية قبل كل عضو','أن تعدّ الغسلات في نفسك'],x:'استصحاب حكم النية ألا تنوي قطع الوضوء حتى تتمه.'},
+  {q:'من ينقطع بوله عادةً، ماذا يفعل إذا بقي منه قطرات بعد التبول؟',o:['ينتظر انقطاعها ثم يتوضأ','يبدأ الوضوء مع استمرار القطرات','يكتفي بالاستنجاء ويصلي من غير وضوء'],x:'من شروط الوضوء انقطاع موجبه، فلا تتوضأ حتى ينقطع البول ونحوه.'},
+  {q:'خرجت منك ريح وحدها وأردت الصلاة، فماذا يلزمك؟',o:['الوضوء دون استنجاء','الاستنجاء ثم الصلاة','الصلاة بوضوئك السابق'],x:'الريح تنقض الوضوء، وليس لها استنجاء، كما أفتى الشيخ ابن باز.'},
+  {q:'ما الاستجمار؟',o:['مسح موضع الخارج بحجارة أو مناديل طاهرة حتى ينقى المحل','غسل موضع الخارج بالماء','مسح أعضاء الوضوء بالماء قبل غسلها'],x:'الاستجمار مسح موضع الخارج بحجارة أو مناديل طاهرة حتى ينقى المحل.'},
+  {q:'ما حكم استعمال الماء المغصوب؟',o:['يحرم','يجوز بلا حرج','يُكره فقط'],x:'يحرم استعمال الماء المغصوب لأنه مال غيرك أُخذ بغير حق.'},
+  {q:'أيّ ماء يُشترط للوضوء؟',o:['الماء الطهور','أي سائل نظيف','الماء المغلي فقط'],x:'من شروط الوضوء أن يكون الماء طهورًا.'},
+  {q:'لماذا قد يبدو الوضوء كاملًا ولا يصح؟',o:['لأنه فقد شرطًا من شروطه','لأنه لم يغسل كل عضو ثلاثًا','لأن الماء كان باردًا'],x:'إذا فُقد شرط من شروط الوضوء لم يصح ولو بدا كاملًا، أما الغسل ثلاثًا فهو الأكمل، والواحدة التي تعم العضو تكفي.'}],
+ 'furud-wudu':[
+  {q:'أيّ عضو ذُكر أولًا في آية الوضوء؟',o:['الوجه','الرأس','القدمان'],x:'﴿فاغسلوا وجوهكم وأيديكم إلى المرافق وامسحوا برءوسكم وأرجلكم إلى الكعبين﴾ [المائدة: ٦].'},
+  {q:'في أي سورة آية الوضوء التي ذُكرت في الحلقة؟',o:['المائدة','البقرة','النساء'],x:'آية الوضوء هي الآية السادسة من سورة المائدة.'},
+  {q:'إلى أين تُغسل اليدان؟',o:['إلى المرفقين مع غسلهما','إلى الرسغين فقط','إلى منتصف الساعد'],x:'من فروض الوضوء غسل اليدين مع المرفقين.'},
+  {q:'أيّ عضو جاء الأمر بمسحه في آية الوضوء؟',o:['الرأس','الوجه','اليدان إلى المرفقين'],x:'﴿وامسحوا برءوسكم﴾ [المائدة: ٦].'},
+  {q:'إلى أين تُغسل الرجلان؟',o:['إلى الكعبين مع غسلهما','إلى الأصابع فقط','إلى نصف القدم'],x:'من فروض الوضوء غسل الرجلين مع الكعبين.'},
+  {q:'ما معنى «الأعقاب» في الحديث؟',o:['جمع عَقِب، وهو مؤخر القدم','أصابع القدمين','باطن القدم'],x:'الأعقاب جمع عَقِب، وهو مؤخر القدم.'},
+  {q:'على أي شيء توعّد النبي ﷺ في حديث «ويل للأعقاب من النار»؟',o:['ترك شيء من العقب لم يصله الماء','تأخير الوضوء عن أول الوقت','الوضوء بالماء البارد'],x:'«ويل للأعقاب من النار، أسبغوا الوضوء» رواه مسلم.'},
+  {q:'ما ترتيب أعضاء الوضوء كما في الآية؟',o:['الوجه ثم اليدان ثم الرأس ثم الرجلان','اليدان ثم الوجه ثم الرأس ثم الرجلان','الوجه ثم الرأس ثم اليدان ثم الرجلان'],x:'هذا ترتيبها في آية المائدة.'},
+  {q:'ما الموالاة؟',o:['أن تتابع بين أعضاء الوضوء دون فاصل طويل','أن تغسل كل عضو ثلاثًا','أن تبدأ باليمين قبل اليسار'],x:'الموالاة أن تتابع بين أعضاء الوضوء دون فاصل طويل.'},
+  {q:'ما أقل عدد من الغسلات إذا عمّ الماء العضو المغسول؟',o:['واحدة','اثنتان','ثلاث'],x:'تكفي غسلة واحدة تعم العضو المغسول، والأكمل ثلاث غسلات.'}],
+};
+const NUM=Array.from({length:99},(_,i)=>String(i+1).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]));
+const ORDW=['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة','التاسعة','العاشرة','الحادية عشرة','الثانية عشرة','الثالثة عشرة','الرابعة عشرة','الخامسة عشرة','السادسة عشرة','السابعة عشرة','الثامنة عشرة','التاسعة عشرة','العشرون'];
+const ready=EPS.filter(e=>e.ready);
+// ===== ما شاهده الزائر: يُحفظ في جهازه فقط =====
+const LS={get(k,d){try{const v=localStorage.getItem('tahara:'+k);return v==null?d:JSON.parse(v);}catch(_){return d;}},set(k,v){try{localStorage.setItem('tahara:'+k,JSON.stringify(v));}catch(_){}}};
+const done=new Set(LS.get('done',[]).filter(id=>ready.some(e=>e.id===id)));
+// ===== عدّ المشاهدات في لوحة GoatCounter (لا يظهر للزوار ولا يجمع بيانات شخصية) =====
+const GC=(path,title)=>{if(location.protocol==='file:'||/\/tajriba\//.test(location.pathname))return;try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path,title,event:true});}catch(_){}};
+const counted=new Set();
+// ASSET: مسار ملفات المقاطع والصور (فارغ في الموقع، و../ في النسخة التجريبية)
+const ASSET='';
+const AD=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+function fmtDur(t){
+ if(!t)return '';t=Math.floor(t);const m=Math.floor(t/60),s=t%60;
+ const S=s===0?'':s===1?'ثانية':s===2?'ثانيتان':s<=10?AD(s)+' ثوانٍ':AD(s)+' ثانية';
+ if(!m)return S;
+ const M=m===1?'دقيقة':m===2?'دقيقتان':m<=10?AD(m)+' دقائق':AD(m)+' دقيقة';
+ return S?M+' و'+S:M;
+}
+const $=id=>document.getElementById(id);
+const vid=$('vid');
+let cur=ready[0], routed=null, ovPushed=false, ovFrom=null;
+
+// الأبواب: صف يُسحب، لكل باب اسم حلقته
+function drawArcade(){
+ const last=ready[ready.length-1];
+ $('arcade').innerHTML='<div class="arow">'+EPS.map(e=>{
+  const svg=`<svg viewBox="0 0 100 118" width="100" height="118" aria-hidden="true">${e.ready?`<defs><radialGradient id="g${e.n}" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="${e.accent}" stop-opacity=".55"/><stop offset="1" stop-color="${e.accent}" stop-opacity="0"/></radialGradient></defs>`:''}<path class="face" d="M10 118V50Q50 -6 90 50V118Z"/>${e.ready?`<ellipse class="glow" cx="50" cy="68" rx="38" ry="44" fill="url(#g${e.n})"/>`:''}<line x1="50" y1="14" x2="50" y2="30" stroke="var(--soft)" stroke-width="2"/><rect x="39" y="30" width="22" height="28" rx="6" fill="${e.ready?'#FFE7A8':'var(--bg2)'}" stroke="${e.ready?e.accent:'var(--line)'}" stroke-width="3"/><text x="50" y="104" text-anchor="middle" font-family="Tajawal" font-weight="900" font-size="34" fill="${e.ready?e.accent:'var(--soft)'}">${NUM[e.n-1]}</text><g class="chk"><circle cx="80" cy="100" r="12" fill="#2E9E5B" stroke="#fff" stroke-width="2.5"/><path d="M74.5 100.5l3.6 3.6 6.6-7.2" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`;
+  return e.ready
+   ?`<button class="arc${done.has(e.id)?' done':''}" type="button" data-id="${e.id}" style="--ac:${e.accent}" aria-label="الحلقة ${ORDW[e.n-1]} ${e.title}">${e===last?'<span class="new" aria-hidden="true">جديد</span>':''}${svg}<b>${e.title}</b></button>`
+   :`<div class="arc soon" style="--ac:var(--line)">${svg}<b>${e.title}<br><small class="soontag">قريبًا</small></b></div>`;
+ }).join('')+'</div>';
+ $('arcade').querySelectorAll('button.arc').forEach(b=>b.addEventListener('click',()=>{select(b.dataset.id,true,true);}));
+}
+function markArcade(flash){
+ $('arcade').querySelectorAll('button.arc').forEach(b=>{
+  const on=b.dataset.id===cur.id;
+  if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
+  b.classList.remove('flash');
+  if(on&&flash){void b.offsetWidth;b.classList.add('flash');}
+ });
+ centerArc(flash);
+}
+function centerArc(smooth){
+ // يُظهر الحلقة المختارة إن كانت خارج الرواق، دون أن يترك فراغًا قبل الأولى
+ const c=$('arcade'),el=c.querySelector('.arc[aria-current=true]');if(!el)return;
+ const cr=c.getBoundingClientRect(),er=el.getBoundingClientRect();
+ if(el!==c.querySelector('.arc')&&er.left>=cr.left-1&&er.right<=cr.right+1)return;
+ const d=er.right-cr.right;
+ c.scrollBy({left:d,behavior:smooth?'smooth':'auto'});
+}
+function drawList(){
+ $('eps').innerHTML=EPS.map(e=>e.ready
+  ?`<button class="ep${done.has(e.id)?' done':''}" type="button" data-id="${e.id}" ${cur.id===e.id?'aria-current="true"':''} style="--accent2:${e.accent}" aria-label="الحلقة ${ORDW[e.n-1]} ${e.title}"><span class="epchk" title="شاهدتها"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#2E9E5B" stroke="#fff" stroke-width="2"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><img src="${ASSET+e.poster}" alt=""><b>${e.title}</b>${e.sec?`<small class="dur">${fmtDur(e.sec)}</small>`:''}</button>`
+  :`<div class="ep soon"><span class="dot">${NUM[e.n-1]}</span><b>${e.title}</b><small class="soontag">قريبًا</small></div>`).join('');
+ $('eps').querySelectorAll('button.ep').forEach(b=>b.addEventListener('click',()=>select(b.dataset.id,true)));
+}
+function setSrc(autoplay){
+ vid.src=ASSET+cur.edu; vid.poster=ASSET+cur.poster; $('endcard').classList.remove('on');
+ if(autoplay){const p=vid.play();if(p&&p.catch)p.catch(()=>{});}
+}
+function select(id,autoplay,flash){
+ const e=ready.find(x=>x.id===id)||ready[0]; cur=e;
+ document.documentElement.style.setProperty('--accent',e.accent);
+ document.documentElement.style.setProperty('--btn',e.btn||e.accent);
+ $('screen').style.setProperty('--accent',e.accent);
+ $('epno').textContent='الحلقة '+ORDW[e.n-1]+' · '+e.count;
+ $('revtxt').textContent='راجع '+e.title;
+ $('quiztxt').textContent=QUIZ[e.id]?'اختبر نفسك ('+AD(QUIZ[e.id].length)+(QUIZ[e.id].length>10?' سؤالًا)':' أسئلة)'):'اختبر نفسك';
+ $('eptitle').textContent=e.title;
+ $('src').textContent=e.src?AD(e.src):'';$('src').style.display=e.src?'':'none';
+ $('quizbtn').style.display=QUIZ[e.id]?'':'none';$('revbtn').style.display=$('endrev').style.display=e.notes?'':'none';$('endquiz').style.display=QUIZ[e.id]?'':'none';
+ const i=ready.indexOf(e);$('prev').disabled=i===0;$('next').disabled=i===ready.length-1;
+ setSrc(autoplay);markArcade(!!flash);drawList();
+ if(location.hash!=='#'+e.id&&(autoplay||location.hash)){const push=autoplay&&!$('qz').classList.contains('on')&&!$('rv').classList.contains('on');try{if(push)history.pushState(null,'','#'+e.id);else history.replaceState(null,'','#'+e.id);}catch(_){location.hash=e.id;}}
+ routed=location.hash;
+ if(autoplay)$('watch').scrollIntoView({behavior:'smooth',block:'start'});
+}
+const BASE=/^https?:$/.test(location.protocol)?location.origin+location.pathname:'https://hameed9507.github.io/arihna/tahara/';
+const HEAD='«أرِحنا بها» مفتاح الصلاة أحكام الطهارة';
+const epUrl=e=>BASE+'#'+e.id;
+const epMsg=e=>e.ask?e.ask+'\nشاهد حلقة «'+e.title+'» من سلسلة «أرِحنا بها»\n'+epUrl(e):HEAD+'\nالحلقة '+ORDW[e.n-1]+': '+e.title+'\nشاهد الحلقة وراجعها واختبر نفسك\n'+epUrl(e);
+const allMsg=()=>HEAD+'\nشاهد الحلقات وراجعها واختبر نفسك\n'+BASE;
+const canShare=!!navigator.share;
+function doShare(text){
+ if(canShare){navigator.share({text}).catch(()=>{});}
+ else window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');
+}
+function flash(btn,txt){const sp=btn.querySelector('span'),old=sp.textContent,ic=btn.querySelector('svg'),oi=ic?ic.innerHTML:'';btn.classList.add('done');sp.textContent=txt;if(ic)ic.innerHTML='<path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';setTimeout(()=>{btn.classList.remove('done');sp.textContent=old;if(ic)ic.innerHTML=oi;},2000);}
+function copyText(t,btn){
+ const ok=()=>flash(btn,'تم النسخ');
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,()=>legacy());else legacy();
+ function legacy(){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok();}catch(_){}a.remove();}
+}
+if(!canShare){$('shareep').querySelector('span').textContent='شارك عبر واتساب';}
+$('shareep').addEventListener('click',()=>doShare(epMsg(cur)));
+$('copyep').addEventListener('click',e=>copyText(epUrl(cur),e.currentTarget));
+$('shareall').addEventListener('click',()=>doShare(allMsg()));
+$('prev').addEventListener('click',()=>{const i=ready.indexOf(cur);if(i>0)select(ready[i-1].id,true);});
+$('next').addEventListener('click',()=>{const i=ready.indexOf(cur);if(i<ready.length-1)select(ready[i+1].id,true);});
+vid.addEventListener('ended',()=>{
+ const i=ready.indexOf(cur), nx=ready[i+1];
+ $('endtxt').textContent=nx?'أحسنت، انتهت حلقة '+cur.title:'انتهت الحلقات المنشورة حتى الآن';
+ $('endnext').style.display=nx?'':'none'; if(nx)$('endnext').textContent='شاهد الحلقة التالية · '+nx.title;
+ $('endcard').classList.add('on');
+});
+$('endnext').addEventListener('click',()=>{const i=ready.indexOf(cur);if(ready[i+1])select(ready[i+1].id,true);});
+$('replay').addEventListener('click',()=>{$('endcard').classList.remove('on');vid.currentTime=0;const p=vid.play();if(p&&p.catch)p.catch(()=>{});});
+var INIT=null; // الحلقة التي فُتح عليها الموقع، يرجع إليها زر الرجوع
+function route(){
+ if(location.hash===routed)return; routed=location.hash;
+ const id=location.hash.slice(1);
+ if(id.endsWith('-quiz')){openQuiz(id.slice(0,-5));return;}
+ if(id.endsWith('-review')){openReview(id.slice(0,-7));return;}
+ ovPushed=false;
+ if($('qz').classList.contains('on'))hideQuiz();
+ if($('rv').classList.contains('on'))hideReview();
+ if(id&&id!==cur.id&&ready.some(e=>e.id===id))select(id,false);
+ else if(!id&&INIT&&cur.id!==INIT)select(INIT,false);
+}
+window.addEventListener('hashchange',route);window.addEventListener('popstate',route);
+function ovEnter(tag){
+ if(location.hash==='#'+tag)return;
+ try{if(ovPushed)history.replaceState(null,'','#'+tag);else{history.pushState(null,'','#'+tag);ovPushed=true;ovFrom=cur.id;}}catch(_){}
+ routed=location.hash;
+}
+function ovLeave(){
+ if(ovPushed&&ovFrom===cur.id){ovPushed=false;history.back();return;}
+ ovPushed=false;
+ try{history.replaceState(null,'','#'+cur.id);}catch(_){}
+ routed=location.hash;
+}
+document.addEventListener('touchstart',()=>{},{passive:true});
+// زر البداية في أول الصفحة: الحلقة الأولى، أو «تابع» لمن رجع
+let ctaEp=ready[0];
+function paintCta(){
+ const f=ready[0], last=ready.find(e=>e.id===LS.get('last',null));
+ let e=f, txt='شاهد الحلقة '+ORDW[f.n-1], dur=f.sec?fmtDur(f.sec):'';
+ if(last&&done.size<ready.length){
+  if(!done.has(last.id)){e=last;}
+  else{e=ready.slice(ready.indexOf(last)+1).find(x=>!done.has(x.id))||ready.find(x=>!done.has(x.id))||f;}
+  txt='تابع: '+e.title; dur='';
+ }
+ ctaEp=e; $('ctatxt').textContent=txt; $('ctadur').textContent=dur; $('ctadur').hidden=!dur; $('cta').style.background=e.btn||e.accent;
+}
+function numW(n){return n===1?'حلقة واحدة':n===2?'حلقتين':n<=10?AD(n)+' حلقات':AD(n)+' حلقة';}
+function paintProgress(){
+ const n=done.size, N=ready.length, p=$('prog');
+ if(!n){p.hidden=true;return;}
+ p.hidden=false;
+ p.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#2E9E5B" stroke="#fff" stroke-width="2"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'+(n>=N?'ما شاء الله، شاهدت حلقات السلسلة كلها':'شاهدت '+numW(n)+' من '+AD(N));
+ $('arcade').querySelectorAll('button.arc').forEach(b=>b.classList.toggle('done',done.has(b.dataset.id)));
+ document.querySelectorAll('#eps .ep[data-id]').forEach(b=>b.classList.toggle('done',done.has(b.dataset.id)));
+}
+function markDone(e){
+ if(!done.has(e.id)){done.add(e.id);LS.set('done',[...done]);paintProgress();}
+ if(!counted.has('t'+e.id)){counted.add('t'+e.id);GC('tahara/itmam/'+e.id,'إتمام: '+e.title);}
+}
+vid.addEventListener('play',()=>{
+ LS.set('last',cur.id);
+ if(!counted.has('p'+cur.id)){counted.add('p'+cur.id);GC('tahara/mushahada/'+cur.id,'مشاهدة: '+cur.title);}
+});
+vid.addEventListener('timeupdate',()=>{if(vid.duration&&vid.currentTime/vid.duration>=0.9)markDone(cur);});
+vid.addEventListener('ended',()=>markDone(cur));
+paintCta();
+$('cta').addEventListener('click',()=>select(ctaEp.id,true,true));
+drawArcade();paintProgress();
+{const fit=()=>{const c=$('arcade');$('swipe').hidden=c.scrollWidth<=c.clientWidth+2;};fit();addEventListener('resize',fit);}
+const H0=(location.hash||'').slice(1);
+// إن فُتح الموقع بلا رابط حلقة معيّنة: يفتح المشغّل على الحلقة التي يشير إليها زر «تابع»
+select(H0.replace(/-(quiz|review)$/,'')||ctaEp.id,false);
+INIT=cur.id;
+if(H0&&ready.some(e=>e.id===H0))setTimeout(()=>$('watch').scrollIntoView({block:'start'}),0);
+
+// ===== الاختبار =====
+const LET=['أ','ب','ج','د'];
+const fmt=t=>t.replace(/ﷺ/g,'<span class="saw">ﷺ</span>');
+const KEEP=['فتاوى اللجنة الدائمة','رضي الله عنهما','رضي الله عنها','رضي الله عنه','رسول الله','الشيخ ابن باز','ابن عمر','عبد الله','الثالث عشر','اللجنة الدائمة','أول ذي الحجة','ذي الحجة'];
+const keep=t=>KEEP.reduce((s,p)=>s.split(p).join(p.replace(/ /g,'\u00A0')),t).replace(/\s+(بن|ﷺ)(?=[\s\u00A0»،.:]|$)/g,'\u00A0$1').replace(/(\sبن)\s/g,'$1\u00A0');
+const glue=t=>keep(t).replace(/(?<=^|[\s\u00A0])(لا|في|إلى|على|عن|من|حتى|أن|أو|ثم|قبل|بعد|حين|عند|التي|الذين|ولا|ولو|وفي|وإلى|ومن|وعلى|وأن|وحتى|إن|وإن|فإن|إذا|وإذا|مع|أي|كما|أما|وأما|يوم|قال|غير)\s/g,'$1\u00A0');
+const noteLi=t=>{t=glue(t);const m=t.match(/^([^«]*)(«[^»]+»)\s*((?:رواه|متفق).*)$/);return m?`<li class="hd"><i></i><span>${m[1]?`<em class="by">${fmt(m[1])}</em>`:''}${fmt(m[2])}<small>${m[3]}</small></span></li>`:`<li><i></i><span>${fmt(t)}</span></li>`};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const CHECK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+let QS=null, lastFocus=null;
+function burst(el,many){
+ const r=el.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
+ const cols=[QS?QS.e.accent:'#2E9E5B','#2E9E5B','#F2B33D','#E0663A','#5BB5E0'];
+ const n=many?46:18;
+ for(let i=0;i<n;i++){
+  const d=document.createElement('span'); d.className='pt'+(i%3===0?' sq':'');
+  const a=Math.random()*Math.PI*2, v=(many?140:70)+Math.random()*(many?160:70);
+  d.style.left=cx+'px';d.style.top=cy+'px';d.style.background=cols[i%cols.length];
+  d.style.setProperty('--dx',Math.cos(a)*v+'px');d.style.setProperty('--dy',(Math.sin(a)*v-(many?40:20))+'px');d.style.setProperty('--r',(Math.random()*360)+'deg');
+  document.body.appendChild(d); setTimeout(()=>d.remove(),900);
+ }
+}
+function dots(){
+ $('qdots').innerHTML=QS.qs.map((_,k)=>`<span class="${k<QS.res.length?(QS.res[k]?'ok':'no'):(k===QS.i?'now':'')}"></span>`).join('');
+}
+function openQuiz(id){
+ const e=ready.find(x=>x.id===id); if(!e||!QUIZ[e.id])return;
+ if(!counted.has('q'+e.id)){counted.add('q'+e.id);GC('tahara/ikhtibar/'+e.id,'اختبار: '+e.title);}
+ if(cur.id!==e.id)select(e.id,false);
+ try{vid.pause();}catch(_){}
+ lastFocus=document.activeElement;
+ QS={e,i:0,score:0,res:[],qs:QUIZ[e.id].map(q=>({...q,ord:shuf(q.o.map((_,k)=>k))}))};
+ $('qz').style.setProperty('--qa',e.accent);
+ $('qtitle').style.fontSize=e.title.length>13?'24px':'30px';$('qtitle').innerHTML=`<small>اختبر نفسك</small>${e.title}`;
+ $('qz').classList.add('on'); document.body.style.overflow='hidden';
+ ovEnter(e.id+'-quiz');
+ renderQ();
+}
+function hideQuiz(){
+ $('qz').classList.remove('on'); document.body.style.overflow='';
+ if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+function closeQuiz(){hideQuiz();ovLeave();}
+function renderQ(){
+ const q=QS.qs[QS.i]; dots();
+ $('qbody').innerHTML=`<div class="qcard"><div class="qnum">السؤال ${AD(QS.i+1)} من ${AD(QS.qs.length)}</div><h4>${fmt(q.q)}</h4><div class="opts">${q.ord.map((k,j)=>`<button class="opt" type="button" style="--i:${j}" data-k="${k}"><span class="mk">${LET[j]}</span><span>${fmt(q.o[k])}</span></button>`).join('')}</div><div id="qx"></div><div class="qfoot" id="qfoot"></div></div>`;
+ $('qbox').scrollTop=0;
+ const bs=[...$('qbody').querySelectorAll('.opt')];
+ bs.forEach(b=>b.addEventListener('click',()=>answer(+b.dataset.k,b,bs)));
+ $('qbox').focus({preventScroll:true});
+}
+function answer(k,btn,bs){
+ const q=QS.qs[QS.i], ok=k===0;
+ bs.forEach(b=>b.disabled=true);
+ const right=bs.find(b=>+b.dataset.k===0);
+ if(ok){btn.classList.add('ok');btn.querySelector('.mk').innerHTML=CHECK;QS.score++;burst(btn,false);}
+ else{btn.classList.add('no');btn.querySelector('.mk').textContent='×';
+  setTimeout(()=>{right.classList.add('ok');right.querySelector('.mk').innerHTML=CHECK;},380);}
+ bs.forEach(b=>{if(b!==btn&&b!==right)b.classList.add('dim');});
+ QS.res.push(ok); dots();
+ $('qx').innerHTML=`<div class="qx">${ok?'<b class="g">إجابة صحيحة</b>':'<b class="r">والصواب «'+fmt(q.o[0])+'»</b>'}${fmt(q.x)}</div>`;
+ const last=QS.i===QS.qs.length-1;
+ $('qfoot').innerHTML=`<button class="btn" type="button" id="qnext">${last?'اعرض النتيجة':'السؤال التالي'}</button>`;
+ $('qnext').addEventListener('click',()=>{if(last)result();else{QS.i++;renderQ();}});
+ setTimeout(()=>{const n=$('qnext');if(n){n.focus({preventScroll:true});n.scrollIntoView({block:'nearest',behavior:'smooth'});}},ok?250:450);
+}
+function result(){
+ const n=QS.qs.length, s=QS.score, C=2*Math.PI*78;
+ QS.i=n; dots();
+ const msg=s===n?['ما شاء الله، أحسنت','أجبت عن الأسئلة كلها إجابة صحيحة، فثبّت ما تعلّمته بالعمل في صلاتك']
+  :s>=7?['أحسنت','راجع الأسئلة التي فاتتك، ثم أعد الاختبار']
+  :['بداية طيبة','شاهد الحلقة مرة أخرى، ثم أعد الاختبار'];
+ const i=ready.indexOf(QS.e), nx=ready[i+1];
+ $('qbody').innerHTML=`<div class="qres"><div class="ring"><svg viewBox="0 0 180 180"><circle class="bgc" cx="90" cy="90" r="78"/><circle class="fg" id="qring" cx="90" cy="90" r="78" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><div class="sc"><span id="qcount">${AD(0)}</span><small>من ${AD(n)}</small></div></div><h4>${msg[0]}</h4><p>${msg[1]}</p><div class="nav">${s<n?'<button class="btn" type="button" id="qmiss">راجع أخطاءك</button>':''}${nx?`<button class="btn${s<n?' outline':''}" type="button" id="qgo">شاهد الحلقة التالية · ${nx.title}</button>`:''}<button class="btn${s<n||nx?' ghost':''}" type="button" id="qagain">أعد الاختبار</button><button class="btn ghost" type="button" id="qwatch">${nx?'أعد مشاهدة الحلقة':'شاهد الحلقة'}</button></div></div>`;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{$('qring').style.strokeDashoffset=C*(1-s/n);}));
+ const t0=performance.now(), dur=1300;
+ (function tick(t){const p=Math.min(1,(t-t0)/dur);$('qcount').textContent=AD(Math.round(s*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(tick);else if(s===n)burst($('qring'),true);})(t0);
+ $('qagain').addEventListener('click',()=>openQuiz(QS.e.id));
+ $('qwatch').addEventListener('click',watchAgain);
+ if($('qmiss'))$('qmiss').addEventListener('click',showMisses);
+ if($('qgo'))$('qgo').addEventListener('click',()=>watchNext(nx));
+ setTimeout(()=>{const f=$('qmiss')||$('qgo')||$('qagain');f.focus({preventScroll:true});},100);
+}
+function watchNext(nx){
+ hideQuiz();$('endcard').classList.remove('on');ovPushed=false;
+ try{history.replaceState(null,'','#'+nx.id);}catch(_){}
+ routed=location.hash;select(nx.id,true,true);
+}
+function watchAgain(){closeQuiz();$('endcard').classList.remove('on');vid.currentTime=0;const p=vid.play();if(p&&p.catch)p.catch(()=>{});$('watch').scrollIntoView({behavior:'smooth',block:'start'});}
+function showMisses(){
+ const miss=QS.qs.filter((q,k)=>!QS.res[k]);
+ const nx=ready[ready.indexOf(QS.e)+1];
+ $('qbody').innerHTML=`<div class="qmiss"><h4>الأسئلة التي فاتتك</h4>${miss.map(q=>`<div class="mi"><b>${fmt(q.q)}</b><p class="ma">الصواب: ${fmt(q.o[0])}</p><p>${fmt(q.x)}</p></div>`).join('')}<div class="nav">${nx?`<button class="btn" type="button" id="qgo2">شاهد الحلقة التالية · ${nx.title}</button>`:''}<button class="btn${nx?' ghost':''}" type="button" id="qagain2">أعد الاختبار</button><button class="btn ghost" type="button" id="qwatch2">${nx?'أعد مشاهدة الحلقة':'شاهد الحلقة'}</button></div></div>`;
+ $('qbox').scrollTop=0;
+ $('qagain2').addEventListener('click',()=>openQuiz(QS.e.id));
+ $('qwatch2').addEventListener('click',watchAgain);
+ if($('qgo2'))$('qgo2').addEventListener('click',()=>watchNext(nx));
+ $('qbox').focus({preventScroll:true});
+}
+$('quizbtn').addEventListener('click',()=>openQuiz(cur.id));
+$('endquiz').addEventListener('click',()=>openQuiz(cur.id));
+$('qclose').addEventListener('click',closeQuiz);
+$('qz').addEventListener('click',ev=>{if(ev.target===$('qz'))closeQuiz();});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('qz').classList.contains('on'))closeQuiz();});
+if(H0.endsWith('-quiz'))openQuiz(H0.slice(0,-5));
+
+// ===== المراجعة =====
+function openReview(id){
+ const e=ready.find(x=>x.id===id); if(!e||!e.notes)return;
+ if(cur.id!==e.id)select(e.id,false);
+ try{vid.pause();}catch(_){}
+ lastFocus=document.activeElement;
+ $('rv').style.setProperty('--qa',e.accent);
+ $('rvtitle').style.fontSize=e.title.length>13?'24px':'30px';$('rvtitle').innerHTML=`<small>${QUIZ[e.id]?'مراجعة قبل الاختبار':'مراجعة الحلقة'}</small><span class="rvt">${e.title}<i class="rvarrow" aria-hidden="true"><svg viewBox="0 0 40 24"><path d="M6 6l14 12L34 6" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span>`;
+ $('rvbody').innerHTML=`${e.head?`<p class="rvhead">${e.head}</p>`:''}<ol class="rvlist">${e.items.map((t,i)=>`<li style="--i:${i}"><span>${NUM[i]}</span><div>${fmt(glue(t))}</div></li>`).join('')}</ol><div class="rvnotes"><b>تذكّر</b><ul>${e.notes.map(noteLi).join('')}</ul></div>${QUIZ[e.id]?`<p class="rvgo"><button class="btn" type="button" id="rvgo">ابدأ الاختبار</button></p>`:''}`;
+ $('rv').classList.add('on'); document.body.style.overflow='hidden'; $('rvbox').scrollTop=0;{const bx=$('rvbox');if(!bx.dataset.arw){bx.dataset.arw=1;bx.addEventListener('scroll',()=>{const ar=bx.querySelector('.rvarrow');if(ar)ar.classList.toggle('gone',bx.scrollTop>24)},{passive:true})}}
+ ovEnter(e.id+'-review');
+ if($('rvgo'))$('rvgo').addEventListener('click',()=>{closeReview(true);openQuiz(e.id);});
+ setTimeout(()=>$('rvbox').focus({preventScroll:true}),60);
+}
+function hideReview(){$('rv').classList.remove('on'); document.body.style.overflow='';}
+function closeReview(silent){
+ hideReview();
+ if(silent)return;
+ ovLeave();
+ if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+$('revbtn').addEventListener('click',()=>openReview(cur.id));
+$('endrev').addEventListener('click',()=>openReview(cur.id));
+$('rvclose').addEventListener('click',()=>closeReview());
+$('rv').addEventListener('click',ev=>{if(ev.target===$('rv'))closeReview();});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('rv').classList.contains('on'))closeReview();});
+if(H0.endsWith('-review'))openReview(H0.slice(0,-7));
+}
+</script>
+<script>
+/* عدّاد الزوار من GoatCounter */
+fetch('https://hameed9507.goatcounter.com/counter/' + encodeURIComponent('/arihna/tahara/') + '.json')
+ .then(r => r.ok ? r.json() : Promise.reject()).then(d => {
+  const v = document.getElementById('visits');
+  v.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>عدد زوار السلسلة <b>' + Number(String(d.count).replace(/[^0-9]/g,'')).toLocaleString('ar-SA') + '</b>';
+  v.hidden = false;
+ }).catch(() => {});
+</script>
+<script data-goatcounter="https://hameed9507.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

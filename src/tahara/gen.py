@@ -4,7 +4,15 @@
 import re, sys, os
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 mode = sys.argv[1] if len(sys.argv) > 1 else 'trial'
+STRIP_CSS_OLD = ('.tlink{display:flex;align-items:center;justify-content:center;gap:10px;max-width:460px;margin:12px auto 0;padding:5px 18px;min-height:44px;'
+                 'border-radius:14px;background:#E6F3FD;color:#0B4F8A;text-decoration:none;font-size:18px;border:1px solid #BFDDF5}'
+                 '.tlink b{font-weight:900}.tlink span{font-weight:700;color:#2F6FA3}.tlink svg{width:20px;height:20px;flex:none}')
 src = open(os.path.join(ROOT, 'index.html'), encoding='utf8').read()
+# remove what an earlier run injected into the prayer page (strip, sections card and their styles)
+src = re.sub(r'<a class="tlink" href="tahara/">.*?</a>\n  ', '', src, flags=re.S)
+src = re.sub(r'<!--secs-->.*?<!--/secs-->\n?', '', src, flags=re.S)
+src = re.sub(r'/\*secs\*/.*?/\*/secs\*/', '', src, flags=re.S)
+src = src.replace(STRIP_CSS_OLD, '')
 data = open(os.path.join(os.path.dirname(__file__), 'data.js'), encoding='utf8').read()
 
 ARROW_L = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -14,6 +22,7 @@ STRIP_CSS = ('.tlink{display:flex;align-items:center;justify-content:center;gap:
              'border-radius:14px;background:#E6F3FD;color:#0B4F8A;text-decoration:none;font-size:18px;border:1px solid #BFDDF5}'
              '.tlink b{font-weight:900}.tlink span{font-weight:700;color:#2F6FA3}.tlink svg{width:20px;height:20px;flex:none}')
 
+SRC_STRIP_CSS_PLACEHOLDER = None
 def css_into_main_style(t, css):
     k = t.index(':root{'); e = t.index('</style>', k)
     return t[:e] + css + t[e:]
@@ -23,11 +32,47 @@ def sub(t, a, b, n=1):
     return t.replace(a, b, n)
 
 # ---------- prayer page: the thin entry strip after the watch button ----------
+def ar_num(n):
+    return str(n).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
+def count_line(n, total=None):
+    if total:
+        tw = {10: 'عشر', 9: 'تسع'}.get(total, ar_num(total))
+        if n == 1: return 'حلقة واحدة من ' + tw
+        if n == 2: return 'حلقتان من ' + tw
+        return ar_num(n) + ' حلقات من ' + tw
+    return ar_num(n) + (' حلقات' if 3 <= n <= 10 else ' حلقة')
+def ready_count(t):
+    a = t.index('const EPS=['); b = t.index('\n];', a)
+    return t[a:b].count('ready:true')
+MIHRAB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22V11a7 7 0 0 1 14 0v11z" fill="#E8B86D"/><path d="M8.5 22v-9a3.5 3.5 0 0 1 7 0v9z" fill="#FFF4DC"/><path d="M3 22h18" stroke="#9A4A1C" stroke-width="2" stroke-linecap="round"/></svg>'
+SECS_CSS = ('/*secs*/.secs{margin:22px auto 0;max-width:720px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px 16px}'
+            '.secs h3{margin:0 0 12px;font-size:20px;font-weight:900;text-align:center}'
+            '.secrow{display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:600px){.secrow{grid-template-columns:1fr 1fr}}'
+            '.sec{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);text-decoration:none;color:var(--ink);-webkit-tap-highlight-color:transparent}'
+            '.sec .si{display:flex;flex:none}.sec .si svg{width:34px;height:34px}.sec .st{flex:1;display:flex;flex-direction:column;line-height:1.35}'
+            '.sec b{font-weight:900;font-size:18px}.sec small{font-weight:700;font-size:14px;color:var(--soft)}'
+            '.sec.cur{background:var(--bg2)}.sec .tag{font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;background:var(--line);white-space:nowrap}'
+            '.sec.go{border-color:var(--gocol);background:var(--card)}.sec.go b{color:var(--gocol)}.sec.go .arr{display:flex;color:var(--gocol)}.sec.go .arr svg{width:22px;height:22px}'
+            '.sec.go:focus-visible{outline:3px solid var(--gocol);outline-offset:2px}@media(hover:hover){.sec.go:hover{box-shadow:0 4px 14px rgba(0,0,0,.08)}}/*/secs*/')
+def sections_card(cur, n_salah, n_tahara, total_tahara, href_other):
+    salah = ('أحكام الصلاة', count_line(n_salah), MIHRAB)
+    tahara = ('أحكام الطهارة', count_line(n_tahara, total_tahara), DROP)
+    def item(sec, current, col):
+        name, cnt, icon = sec
+        if current:
+            return f'<div class="sec cur" aria-current="page"><span class="si">{icon}</span><span class="st"><b>{name}</b><small>{cnt}</small></span><span class="tag">القسم الحالي</span></div>'
+        return f'<a class="sec go" href="{href_other}" style="--gocol:{col}"><span class="si">{icon}</span><span class="st"><b>{name}</b><small>{cnt}</small></span><span class="arr">{ARROW_L}</span></a>'
+    return ('<!--secs--><nav class="secs" aria-label="أقسام السلسلة"><h3>أقسام السلسلة</h3><div class="secrow">'
+            + item(salah, cur == 'salah', '#9A4A1C') + item(tahara, cur == 'tahara', '#0063E6') + '</div></nav><!--/secs-->\n')
+EPS_ROW = '<div class="eps" id="eps"></div>\n'
+TOTAL_TAHARA = 10
+
 def main_page(link, extra_head=''):
-    m = css_into_main_style(src, STRIP_CSS)
-    m = sub(m, 'أو اختر حلقة من الأبواب<span id="swipe">، واسحب', 'أو اختر حلقة من الأبواب<span id="swipe"> واسحب')
-    k = m.index('<div class="arcade" id="arcade"')
-    m = m[:k] + f'<a class="tlink" href="{link}">{DROP}<b>مفتاح الصلاة</b><span>أحكام الطهارة</span>{ARROW_L}</a>\n  ' + m[k:]
+    m = css_into_main_style(src, SECS_CSS)
+    if 'أو اختر حلقة من الأبواب<span id="swipe">، واسحب' in m:
+        m = m.replace('أو اختر حلقة من الأبواب<span id="swipe">، واسحب', 'أو اختر حلقة من الأبواب<span id="swipe"> واسحب')
+    card = sections_card('salah', ready_count(src), ready_count(data), TOTAL_TAHARA, link)
+    m = sub(m, EPS_ROW, EPS_ROW + '  ' + card)
     if extra_head: m = sub(m, '<meta charset="utf-8">', '<meta charset="utf-8">\n' + extra_head)
     return m
 
@@ -59,7 +104,8 @@ def tahara_page(back, extra_head=''):
     plan = ('<p class="avail">المتاح الآن حلقتان من عشر<span id="swipe" hidden></span></p><details class="plan"><summary>خطة الحلقات العشر</summary>'
             '<h4>متاح الآن</h4><ol>' + ''.join(f'<li class="on">{x}</li>' for x in PLAN[:2]) + '</ol><h4>الحلقات القادمة</h4><ol start="3">' + ''.join(f'<li>{x}</li>' for x in PLAN[2:]) + '</ol></details>')
     t = t.replace(note, plan)
-    t = css_into_main_style(t, STRIP_CSS +
+    t = sub(t, EPS_ROW, EPS_ROW + '  ' + sections_card('tahara', ready_count(src), ready_count(data), TOTAL_TAHARA, back))
+    t = css_into_main_style(t, SECS_CSS +
         'h1{font-size:clamp(48px,10vw,84px)!important}.sub{font-size:clamp(18px,3vw,22px)!important;margin:14px 0 0!important}'
         '.sub2{font-weight:900;font-size:clamp(32px,5.4vw,44px);line-height:1.25;color:#0063E6;margin:0 0 8px}'
         '.back{display:flex;justify-content:flex-start;max-width:1180px;margin:0 auto 4px}.back a{display:inline-flex;align-items:center;gap:6px;color:#0063E6;font-weight:700;font-size:16px;text-decoration:none;padding:6px 2px}.back svg{width:16px;height:16px}'
