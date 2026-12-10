@@ -44,26 +44,52 @@ def count_line(n, total=None):
 def ready_count(t):
     a = t.index('const EPS=['); b = t.index('\n];', a)
     return t[a:b].count('ready:true')
-MIHRAB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22V11a7 7 0 0 1 14 0v11z" fill="#E8B86D"/><path d="M8.5 22v-9a3.5 3.5 0 0 1 7 0v9z" fill="#FFF4DC"/><path d="M3 22h18" stroke="#9A4A1C" stroke-width="2" stroke-linecap="round"/></svg>'
+MINARET = ('<svg viewBox="0 0 24 24" aria-hidden="true">'
+  '<g class="wv" fill="none" stroke="#C07A3A" stroke-width="1.5" stroke-linecap="round">'
+  '<path class="w1" d="M16.6 5.6a3 3 0 0 1 0 4.4M7.4 5.6a3 3 0 0 0 0 4.4"/>'
+  '<path class="w2" d="M18.8 3.8a5.6 5.6 0 0 1 0 8M5.2 3.8a5.6 5.6 0 0 0 0 8"/></g>'
+  '<rect x="9.2" y="11.6" width="5.6" height="10.4" fill="#E8B86D"/>'
+  '<rect x="7.6" y="10.2" width="8.8" height="1.8" rx=".7" fill="#9A4A1C"/>'
+  '<rect x="10.2" y="6.8" width="3.6" height="3.6" fill="#E8B86D"/>'
+  '<path d="M9.8 7c0-1.5 1.4-2 2.2-3.2.8 1.2 2.2 1.7 2.2 3.2z" fill="#9A4A1C"/><path d="M12 3.8V2.4" stroke="#9A4A1C" stroke-width="1.2" stroke-linecap="round"/>'
+  '<path d="M11 22v-3.4a1 1 0 0 1 2 0V22z" fill="#FFF4DC"/><path d="M3 22h18" stroke="#9A4A1C" stroke-width="2" stroke-linecap="round"/></svg>')
+DROP_ANIM = ('<svg viewBox="0 0 24 24" aria-hidden="true" style="overflow:visible">'
+  '<ellipse class="rp" cx="12" cy="21.2" rx="3.4" ry="1.1" fill="none" stroke="#0090FF" stroke-width="1.3"/>'
+  '<g class="dp"><path d="M12 2C12 2 5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2 12 2z" fill="#0090FF" transform="translate(2.4 .2) scale(.8)"/></g></svg>')
 SECS_CSS = ('/*secs*/.secs{margin:22px auto 0;max-width:720px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px 16px}'
             '.secs h3{margin:0 0 12px;font-size:20px;font-weight:900;text-align:center}'
             '.secrow{display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:600px){.secrow{grid-template-columns:1fr 1fr}}'
             '.sec{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);text-decoration:none;color:var(--ink);-webkit-tap-highlight-color:transparent}'
-            '.sec .si{display:flex;flex:none}.sec .si svg{width:34px;height:34px}.sec .st{flex:1;display:flex;flex-direction:column;line-height:1.35}'
+            '.sec .si{display:flex;flex:none}.sec .si svg{width:40px;height:40px}.sec .st{flex:1;display:flex;flex-direction:column;line-height:1.35}'
             '.sec b{font-weight:900;font-size:18px}.sec small{font-weight:700;font-size:14px;color:var(--soft)}'
             '.sec.cur{background:var(--bg2)}.sec .tag{font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;background:var(--line);white-space:nowrap}'
             '.sec.go{border-color:var(--gocol);background:var(--card)}.sec.go b{color:var(--gocol)}.sec.go .arr{display:flex;color:var(--gocol)}.sec.go .arr svg{width:22px;height:22px}'
+            '.sec .rp{opacity:0}.sec .wv .w1{opacity:.55}.sec .wv .w2{opacity:.3}'
+            '.sec .dp,.sec .rp,.sec .wv path,.sec .arr svg{transform-box:fill-box}.sec .dp{transform-origin:50% 100%}.sec .rp{transform-origin:50% 50%}.sec .wv path{transform-origin:50% 50%}'
+            '.secs.play .sec.go .dp{animation:dpf 1.8s ease-in-out 3}.secs.play .sec.go .rp{animation:rpl 1.8s ease-out 3}'
+            '.secs.play .sec.go .w1{animation:wv 1.8s ease-out 3}.secs.play .sec.go .w2{animation:wv 1.8s ease-out .35s 3}.secs.play .sec.go .arr svg{animation:nud 1.8s ease-in-out 3}'
+            '@keyframes dpf{0%{transform:translateY(-10px);opacity:0}18%{opacity:1}46%{transform:translateY(0) scale(1,1)}54%{transform:translateY(0) scale(1.1,.88)}64%,100%{transform:translateY(0) scale(1,1);opacity:1}}'
+            '@keyframes rpl{0%,46%{transform:scale(.4);opacity:0}52%{opacity:.95}100%{transform:scale(2.3);opacity:0}}'
+            '@keyframes wv{0%{transform:scale(.7);opacity:0}30%{opacity:1}75%,100%{transform:scale(1.12);opacity:0}}'
+            '@keyframes nud{0%,20%,70%,100%{transform:translateX(0)}42%{transform:translateX(-5px)}}'
+            '@media(prefers-reduced-motion:reduce){.secs .sec *{animation:none!important}}'
             '.sec.go:focus-visible{outline:3px solid var(--gocol);outline-offset:2px}@media(hover:hover){.sec.go:hover{box-shadow:0 4px 14px rgba(0,0,0,.08)}}/*/secs*/')
+SECS_JS = ('<script>(function(){var n=document.querySelector(".secs"),g=n&&n.querySelector(".sec.go");if(!n||!g)return;'
+  'try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return}catch(e){}'
+  'var t=0,last=0;function play(){var now=Date.now();if(n.classList.contains("play"))return;last=now;n.classList.add("play");clearTimeout(t);t=setTimeout(function(){n.classList.remove("play")},5600)}'
+  'g.addEventListener("pointerenter",play);g.addEventListener("touchstart",play,{passive:true});'
+  'if("IntersectionObserver" in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&(!last||Date.now()-last>20000))play()})},{threshold:.6}).observe(n)}else{play()}'
+  '})()</script>')
 def sections_card(cur, n_salah, n_tahara, total_tahara, href_other):
-    salah = ('أحكام الصلاة', count_line(n_salah), MIHRAB)
-    tahara = ('أحكام الطهارة', count_line(n_tahara, total_tahara), DROP)
+    salah = ('أحكام الصلاة', count_line(n_salah), MINARET)
+    tahara = ('أحكام الطهارة', count_line(n_tahara, total_tahara), DROP_ANIM)
     def item(sec, current, col):
         name, cnt, icon = sec
         if current:
             return f'<div class="sec cur" aria-current="page"><span class="si">{icon}</span><span class="st"><b>{name}</b><small>{cnt}</small></span><span class="tag">القسم الحالي</span></div>'
         return f'<a class="sec go" href="{href_other}" style="--gocol:{col}"><span class="si">{icon}</span><span class="st"><b>{name}</b><small>{cnt}</small></span><span class="arr">{ARROW_L}</span></a>'
     return ('<!--secs--><nav class="secs" aria-label="أقسام السلسلة"><h3>أقسام السلسلة</h3><div class="secrow">'
-            + item(tahara, cur == 'tahara', '#0063E6') + item(salah, cur == 'salah', '#9A4A1C') + '</div></nav><!--/secs-->\n')
+            + item(tahara, cur == 'tahara', '#0063E6') + item(salah, cur == 'salah', '#9A4A1C') + '</div></nav>' + SECS_JS + '<!--/secs-->\n')
 EPS_ROW = '<div class="eps" id="eps"></div>\n'
 TOTAL_TAHARA = 10
 
