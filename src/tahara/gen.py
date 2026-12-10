@@ -90,6 +90,21 @@ def sections_card(cur, n_salah, n_tahara, total_tahara, href_other):
         return f'<a class="sec go" href="{href_other}" style="--gocol:{col}"><span class="si">{icon}</span><span class="st"><b>{name}</b><small>{cnt}</small></span><span class="arr">{ARROW_L}</span></a>'
     return ('<!--secs--><nav class="secs" aria-label="أقسام السلسلة"><h3>أقسام السلسلة</h3><div class="secrow">'
             + item(tahara, cur == 'tahara', '#0063E6') + item(salah, cur == 'salah', '#9A4A1C') + '</div></nav>' + SECS_JS + '<!--/secs-->\n')
+# ---------- «تنزيل الحلقة» link under each episode (trial, or publish with --dl) ----------
+DL_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.5 10L12 15.5 17.5 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 18.5V20a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'
+def add_download(t):
+    if 'id="dlep"' in t: return t
+    t = sub(t, '<span>نسخ الرابط</span></button></div>', '<span>نسخ الرابط</span></button><a id="dlep" href="#" download>' + DL_ICON + '<span>تنزيل الحلقة</span></a></div>')
+    t = sub(t, '.eshare{display:flex;justify-content:center;gap:22px;margin:12px 0 0}', '.eshare{display:flex;flex-wrap:wrap;justify-content:center;column-gap:16px;row-gap:0;margin:12px 0 0}')
+    t = sub(t, '.eshare button{display:inline-flex;', '.eshare a{text-decoration:none}.eshare button,.eshare a{display:inline-flex;')
+    t = sub(t, '.eshare button svg{', '.eshare button svg,.eshare a svg{')
+    t = sub(t, '.eshare button:focus-visible{', '.eshare button:focus-visible,.eshare a:focus-visible{')
+    t = sub(t, "const ASSET='';", "const ASSET='';const DLN='أرحنا بها';")
+    t = sub(t, " vid.src=ASSET+cur.edu; vid.poster=ASSET+cur.poster;", " vid.src=ASSET+cur.edu; vid.poster=ASSET+cur.poster; $('dlep').href=ASSET+cur.edu; $('dlep').download=DLN+' '+cur.n+' '+cur.title+'.mp4';")
+    t = sub(t, "$('copyep').addEventListener('click',e=>copyText(epUrl(cur),e.currentTarget));", "$('copyep').addEventListener('click',e=>copyText(epUrl(cur),e.currentTarget));\n$('dlep').addEventListener('click',()=>GC('tanzil/'+cur.id,'تنزيل '+cur.title));")
+    return t
+if mode == 'trial' or '--dl' in sys.argv:
+    src = add_download(src)
 EPS_ROW = '<div class="eps" id="eps"></div>\n'
 TOTAL_TAHARA = 10
 
@@ -150,7 +165,7 @@ def tahara_page(back, extra_head=''):
     t = sub(t, "$('rvbody').innerHTML=`<ol class=\"rvlist\">", "$('rvbody').innerHTML=`${e.head?`<p class=\"rvhead\">${e.head}</p>`:''}<ol class=\"rvlist\">")
     # share header, progress storage and private counters are the section's own
     t = sub(t, "const HEAD='«أرِحنا بها» سلسلة في أحكام الصلاة';", "const HEAD='«أرِحنا بها» مفتاح الصلاة أحكام الطهارة';")
-    t = t.replace("'arihna:'", "'tahara:'")
+    t = t.replace("'arihna:'", "'tahara:'").replace("const DLN='أرحنا بها';", "const DLN='مفتاح الصلاة';")
     t = t.replace("GC('itmam/", "GC('tahara/itmam/").replace("GC('mushahada/", "GC('tahara/mushahada/").replace("GC('ikhtibar/", "GC('tahara/ikhtibar/")
     t = re.sub(r"GC\('(?!tahara/)([a-z]+)/", r"GC('tahara/\1/", t)
     t = t.replace("'https://hameed9507.github.io/arihna/'", "'https://hameed9507.github.io/arihna/tahara/'")
