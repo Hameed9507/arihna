@@ -39,7 +39,8 @@ def count_line(n, total=None):
         tw = {10: 'عشر', 9: 'تسع'}.get(total, ar_num(total))
         if n == 1: return 'حلقة واحدة من ' + tw
         if n == 2: return 'حلقتان من ' + tw
-        return ar_num(n) + ' حلقات من ' + tw
+        W = {3: 'ثلاث', 4: 'أربع', 5: 'خمس', 6: 'ست', 7: 'سبع', 8: 'ثماني', 9: 'تسع', 10: 'عشر'}
+        return W.get(n, ar_num(n)) + ' حلقات من ' + tw
     return ar_num(n) + (' حلقات' if 3 <= n <= 10 else ' حلقة')
 def ready_count(t):
     a = t.index('const EPS=['); b = t.index('\n];', a)
