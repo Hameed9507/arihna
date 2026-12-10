@@ -142,8 +142,10 @@ def tahara_page(back, extra_head=''):
     # under the arches: what is ready now, and the plan of nine
     PLAN = ['شروط الوضوء', 'فروض الوضوء', 'صفة الوضوء', 'نواقض الوضوء', 'المسح على الخفين والجوارب', 'الغسل', 'الحيض والنفاس', 'التيمم', 'الاستنجاء وإزالة النجاسة', 'أخطاء شائعة في الطهارة']
     note = re.search(r'<p class="note">.*?</p>', t).group(0)
-    plan = ('<p class="avail">المتاح الآن حلقتان من عشر<span id="swipe" hidden></span></p><details class="plan"><summary>خطة الحلقات العشر</summary>'
-            '<h4>متاح الآن</h4><ol>' + ''.join(f'<li class="on">{x}</li>' for x in PLAN[:2]) + '</ol><h4>الحلقات القادمة</h4><ol start="3">' + ''.join(f'<li>{x}</li>' for x in PLAN[2:]) + '</ol></details>')
+    nr = ready_count(data)
+    AV = {1: 'حلقة واحدة', 2: 'حلقتان', 3: 'ثلاث حلقات', 4: 'أربع حلقات', 5: 'خمس حلقات', 6: 'ست حلقات', 7: 'سبع حلقات', 8: 'ثماني حلقات', 9: 'تسع حلقات', 10: 'عشر حلقات'}
+    plan = ('<p class="avail">المتاح الآن ' + AV[nr] + ' من عشر<span id="swipe" hidden></span></p><details class="plan"><summary>خطة الحلقات العشر</summary>'
+            '<h4>متاح الآن</h4><ol>' + ''.join(f'<li class="on">{x}</li>' for x in PLAN[:nr]) + '</ol><h4>الحلقات القادمة</h4><ol start="' + str(nr + 1) + '">' + ''.join(f'<li>{x}</li>' for x in PLAN[nr:]) + '</ol></details>')
     t = t.replace(note, plan)
     t = sub(t, EPS_ROW, EPS_ROW + '  ' + sections_card('tahara', ready_count(src), ready_count(data), TOTAL_TAHARA, back))
     t = css_into_main_style(t, SECS_CSS +
