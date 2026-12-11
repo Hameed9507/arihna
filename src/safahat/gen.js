@@ -155,9 +155,47 @@ const AWORD = n => n === 1 ? 'حلقة واحدة' : n === 2 ? 'حلقتان' : 
 const HOME = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>';
 const X = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
+// ===== البحث عن الأحكام (src/bahth) =====
+// يُبنى ملف واحد bahth.js فيه نص المراجعة المعتمد للقسمين والعبارات الدارجة، ويُضاف إلى كل صفحة.
+// ما يُضاف إلى الصفحتين الأم يكون بين <!--bahth--> و<!--/bahth-->، ويُحذف قبل توليد صفحات الحلقات.
+const unB = h => h.replace(/<!--bahth-->[\s\S]*?<!--\/bahth-->\n?/g, '');
+const LENS = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>';
+const SXBTN = `<button class="sxo" type="button" data-sx aria-expanded="false" aria-controls="sx" aria-label="ابحث عن حكم"><i>${LENS}</i>ابحث</button>`;
+const SXCSS = fs.readFileSync(path.join(ROOT, 'src/bahth/style.css'), 'utf8');
+const OUTROOT = MODE === 'trial' ? path.join(ROOT, 'tajriba') : ROOT;
+const SXV = (function buildSearch() {
+  const E = [];
+  SECTIONS.forEach((S, si) => {
+    grab(unB(fs.readFileSync(path.join(ROOT, S.src), 'utf8')), 'EPS').filter(e => e.ready).forEach(e => E.push({
+      id: e.id, n: e.n, t: e.title, c: e.count || '', a: e.accent, b: e.btn || e.accent, s: e.src ? AD(e.src) : '', u: S.sub + e.id + '/',
+      l: (si ? 'مفتاح الصلاة' : 'أحكام الصلاة') + ' · الحلقة ' + ORDW[e.n - 1], I: e.items || [], N: e.notes || [],
+    }));
+  });
+  const ids = new Set(E.map(e => e.id));
+  if (ids.size !== E.length) throw new Error('bahth: duplicate episode id');
+  const P = require(path.join(ROOT, 'src/bahth/ibarat.js')).map(([phr, tgs]) => [phr, tgs.map(([id, snip]) => {
+    const e = E.find(x => x.id === id); if (!e) throw new Error('bahth: no episode ' + id);
+    if (snip === '*') return [id, '*'];
+    const ex = snip[0] === '=', s = ex ? snip.slice(1) : snip, hits = [];
+    e.I.forEach((t, k) => { if (ex ? t === s : t.includes(s)) hits.push('i' + k); });
+    e.N.forEach((t, k) => { if (ex ? t === s : t.includes(s)) hits.push('n' + k); });
+    const txt = k => (k[0] === 'i' ? e.I : e.N)[+k.slice(1)];
+    if (hits.length > 1 && hits.every(k => txt(k) === txt(hits[0]))) hits.length = 1; // بند و«تذكّر» بنص واحد
+    if (hits.length !== 1) throw new Error(`bahth: «${phr[0]}» → ${id} «${snip}» matched ${hits.length}`);
+    return [id, hits[0]];
+  })]);
+  const js = fs.readFileSync(path.join(ROOT, 'src/bahth/client.js'), 'utf8').replace('__DATA__', () => JSON.stringify({ e: E, p: P }));
+  fs.mkdirSync(OUTROOT, { recursive: true });
+  fs.writeFileSync(path.join(OUTROOT, 'bahth.js'), js);
+  console.log('bahth.js:', E.length, 'episodes,', P.reduce((a, p) => a + p[0].length, 0), 'phrases');
+  return require('crypto').createHash('md5').update(js + SXCSS).digest('hex').slice(0, 8);
+})();
+const sxHead = `<!--bahth--><style>\n${SXCSS}</style><!--/bahth-->\n`;
+const sxTail = rel => `<!--bahth--><script src="${rel}bahth.js?v=${SXV}"></script><!--/bahth-->\n`;
+
 let built = 0;
 for (const [si, S] of SECTIONS.entries()) {
-  const html = fs.readFileSync(path.join(ROOT, S.src), 'utf8');
+  const html = unB(fs.readFileSync(path.join(ROOT, S.src), 'utf8'));
   const EPS = grab(html, 'EPS');
   const ready = EPS.filter(e => e.ready);
   const outBase = MODE === 'trial' ? path.join(ROOT, 'tajriba', S.sub) : path.join(ROOT, S.sub);
@@ -186,12 +224,14 @@ for (const [si, S] of SECTIONS.entries()) {
     if (MODE === 'trial') { if (!h.includes('name="robots"')) h = h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">'); }
     else h = h.replace('</title>', `</title>\n<link rel="canonical" href="${liveUrlBase + e.id}/">`);
     h = must(h, '</style>', CSS + '</style>');
+    h = must(h, '</head>', sxHead + '</head>');
+    h = must(h, '</body>', sxTail(S.sub ? '../../' : '../') + '</body>');
 
     // ===== الجسم: شريط علوي ورأس الحلقة قبل المشغّل =====
     const arrow = (x, cls, label, svg) => x
       ? `<a class="arrow" href="../${x.id}/" data-l="${label.replace('الحلقة ', '')}" aria-label="${label}: ${esc(x.title)}">${svg}</a>`
       : `<span class="arrow off" aria-hidden="true">${svg}</span>`;
-    const top = `<nav class="pbar" aria-label="السلسلة"><a class="pbrand" href="../"><b>أرِحنا بها</b><small>${S.brand}</small></a><button class="pall" type="button" data-drw aria-expanded="false" aria-controls="drw">${GRID}كل الحلقات</button></nav>
+    const top = `<nav class="pbar" aria-label="السلسلة"><a class="pbrand" href="../"><b>أرِحنا بها</b><small>${S.brand}</small></a><span class="pacts">${SXBTN}<button class="pall" type="button" data-drw aria-expanded="false" aria-controls="drw">${GRID}كل الحلقات</button></span></nav>
 <div class="band phead"><div class="wrap"><div class="titlerow">${arrow(prev, '', 'الحلقة السابقة', AR_R)}<div class="tt"><div class="epno"><span>الحلقة ${ORDW[e.n - 1].replace(/ /g, '\u00A0')}</span>${e.count ? ` <span>· ${esc(e.count)}</span>` : ''}</div><h1>${saw(t)}</h1></div>${arrow(next, '', 'الحلقة التالية', AR_L)}</div><div class="marc"><div class="arcade" id="arcade" aria-label="حلقات السلسلة"></div></div>${e.ask ? `<p class="pask">${askHtml(e.ask)}</p>` : ''}</div></div>
 <script>(function(){var h=document.querySelector('.phead h1');if(!h)return;function fit(){h.style.fontSize='';var s=parseFloat(getComputedStyle(h).fontSize);while(h.scrollWidth>h.clientWidth+1&&s>26){s-=1;h.style.fontSize=s+'px';}}fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('resize',fit);})();</script>
 `;
@@ -250,5 +290,15 @@ document.querySelectorAll('[data-drw]').forEach(function(b){b.addEventListener('
     built++;
   });
   fs.writeFileSync(path.join(__dirname, 'manifest-' + (S.sub ? 'tahara' : 'salah') + '.json'), JSON.stringify(manifest, null, 1));
+}
+// ===== العدسة في الصفحتين الأم: في زاوية الرأس =====
+for (const S of SECTIONS) {
+  const f = path.join(OUTROOT, S.sub, 'index.html');
+  let h = unB(fs.readFileSync(f, 'utf8'));
+  h = must(h, '</head>', sxHead + '</head>');
+  const m = h.match(/<header class="band"[^>]*>\n/); if (!m) throw new Error('header');
+  h = h.replace(m[0], () => m[0] + '<!--bahth-->' + SXBTN + '<!--/bahth-->\n');
+  h = must(h, '</body>', sxTail(S.sub ? '../' : '') + '</body>');
+  fs.writeFileSync(f, h);
 }
 console.log('pages:', built, 'mode:', MODE);
