@@ -145,12 +145,14 @@
 
   // ===== البطاقات =====
   var EYE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff" opacity=".22"/><path d="M15.8 12 9.6 15.9V8.1z" fill="#fff"/></svg>';
+  var SH = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.7l6.8-4M8.6 13.3l6.8 4" stroke="currentColor" stroke-width="2"/></svg>';
   var REV = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/></svg>';
   function bullet(e, k, qs) {
     if (k === '*') return '<p class="sx-tag">' + (e.c ? 'الحلقة كلها · ' + esc(e.c) : 'الحلقة كلها') + '</p><ol class="sx-ol">' +
       e.I.map(function (t, i) { return '<li><b>' + AD(i + 1) + '</b><span>' + hl(t, qs) + '</span></li>'; }).join('') + '</ol>';
     var isN = k[0] === 'n', t = (isN ? e.N : e.I)[+k.slice(1)];
-    return '<p class="sx-tag">' + (isN ? 'تذكّر' : (e.c ? 'من «' + esc(e.c) + '»' : 'من بنود الحلقة')) + '</p><p class="sx-t">' + hl(t, qs) + '</p>';
+    return '<p class="sx-tag">' + (isN ? 'تذكّر' : (e.c ? 'من «' + esc(e.c) + '»' : 'من بنود الحلقة')) + '</p><p class="sx-t">' + hl(t, qs) + '</p>' +
+      '<button class="sx-sh" type="button" data-sh="' + e.id + ':' + k + '">' + SH + 'شارك هذه المسألة</button>';
   }
   // بطاقة لكل حلقة، وفيها ما وُجد من بنودها مرتبًا
   function cards(list, qs) {
@@ -218,7 +220,17 @@
   inp.addEventListener('input', function () { clearTimeout(tm); tm = setTimeout(run, 120); });
   inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { clearTimeout(tm); run(); inp.blur(); } });
   // الحلقة نفسها: تُغلق النافذة ويُنتقل إلى المقطع أو المراجعة في الصفحة دون إعادة تحميل
+  // شارك هذه المسألة: النص المعتمد كما هو، ورابط الحلقة إلى موضع البند
+  function share(id, k) {
+    var e = D.e[IDX[id]], isN = k[0] === 'n', i = +k.slice(1), t = (isN ? e.N : e.I)[i];
+    var msg = 'من حلقة «' + e.t + '» في سلسلة «أرِحنا بها»:\n\n' + t + '\n\nالتفصيل ومصدره في الحلقة:\n' + BASE + e.u + '#' + (isN ? 't' : 'b') + (i + 1);
+    if (navigator.share) navigator.share({ text: msg }).catch(function () {});
+    else window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    try { if (location.protocol !== 'file:' && !/\/tajriba\//.test(location.pathname) && window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'musharaka/' + id + '/' + (isN ? 't' : 'b') + (i + 1), title: 'مشاركة مسألة: ' + e.t, event: true }); } catch (_) {}
+  }
   out.addEventListener('click', function (ev) {
+    var sh = ev.target.closest('[data-sh]');
+    if (sh) { var pp = sh.dataset.sh.split(':'); share(pp[0], pp[1]); return; }
     var a = ev.target.closest('a[data-ep]'); if (!a) return;
     if (new URL(a.href).pathname !== location.pathname) return;
     ev.preventDefault(); close();
