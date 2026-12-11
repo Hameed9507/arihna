@@ -203,7 +203,6 @@
     last = document.activeElement; sy = scrollY;
     box.hidden = false; document.body.style.overflow = 'hidden';
     document.querySelectorAll('[data-sx]').forEach(function (b) { b.setAttribute('aria-expanded', 'true'); });
-    setTimeout(function () { inp.focus(); }, ev && ev.detail === 0 ? 0 : 30);
     inp.focus();
   }
   function close() {
