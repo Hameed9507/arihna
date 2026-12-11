@@ -64,6 +64,24 @@ header.band,#list,.howwrap,.info .titlerow{display:none!important}
 .phead .arrow.off{visibility:hidden}
 .phead h1{font:700 clamp(38px,6vw,58px)/1.2 Amiri,serif;margin:0;text-wrap:balance}
 .pask{margin:14px auto 0;max-width:460px;background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--accent);border-radius:14px;padding:10px 16px;font:700 17px/1.65 Tajawal;text-wrap:balance}
+button.pall{cursor:pointer}
+.pall.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.drw{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto;overscroll-behavior:contain}
+.drw[hidden]{display:none}
+.drw .pbar{position:sticky;top:0;z-index:1}
+.dwrap{max-width:900px;margin:0 auto;padding:14px 14px 34px}
+.dwrap h2{font:700 28px/1.3 Amiri,serif;margin:4px 4px 0;color:var(--ink)}
+.dsub{font:700 13.5px/1.6 Tajawal;color:var(--soft);margin:2px 4px 14px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px}
+.dec{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--c);border-radius:14px;padding:8px 10px;min-height:58px;text-decoration:none;color:var(--ink);font:inherit;text-align:start;cursor:pointer;width:100%}
+.dec b{width:30px;height:30px;flex:none;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:900 14px Tajawal}
+.dec span{font:700 14.5px/1.4 Tajawal;text-wrap:balance}
+.dec small{display:block;font:900 11.5px Tajawal;color:var(--c)}
+.dec.cur{background:color-mix(in srgb,var(--c) 14%,var(--card));box-shadow:0 0 0 2px var(--c) inset}
+.dec.wide{grid-column:1/-1}
+.dsec{margin:18px 4px 8px;font:900 15px Tajawal;color:var(--soft)}
+.dhome{display:block;text-align:center;margin:20px 0 0;font:700 14.5px Tajawal;color:var(--soft);text-decoration:none}
+@media(max-width:400px){.dgrid{grid-template-columns:1fr 1fr}}
 #watch{padding-top:18px;padding-bottom:14px}
 footer{padding-top:14px;padding-bottom:22px}
 .credit{background:linear-gradient(90deg,light-dark(var(--btn),color-mix(in srgb,var(--accent) 65%,#fff)),light-dark(var(--accent),color-mix(in srgb,var(--accent) 40%,#fff)));-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:.6px light-dark(color-mix(in srgb,var(--btn) 55%,transparent),color-mix(in srgb,var(--accent) 40%,transparent))}
@@ -106,8 +124,16 @@ function askHtml(a) {
   return saw(a.slice(0, c + 1)) + '<br class="mbr"> ' + saw(a.slice(c + 2));
 }
 
+const COUNTS = SECTIONS.map(S => grab(fs.readFileSync(path.join(ROOT, S.src), 'utf8'), 'EPS').filter(e => e.ready).length);
+const OTHER = [ // القسم الآخر في قائمة «كل الحلقات»: الرابط من مجلد الحلقة، والاسم، واللون
+  { href: '../tahara/', name: 'مفتاح الصلاة: أحكام الطهارة', color: '#0063E6', idx: 1 },
+  { href: '../../', name: 'أحكام الصلاة', color: '#E0663A', idx: 0 },
+];
+const AWORD = n => n === 1 ? 'حلقة واحدة' : n === 2 ? 'حلقتان' : n <= 10 ? AD(n) + ' حلقات' : AD(n) + ' حلقة';
+const X = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+
 let built = 0;
-for (const S of SECTIONS) {
+for (const [si, S] of SECTIONS.entries()) {
   const html = fs.readFileSync(path.join(ROOT, S.src), 'utf8');
   const EPS = grab(html, 'EPS');
   const ready = EPS.filter(e => e.ready);
@@ -142,11 +168,24 @@ for (const S of SECTIONS) {
     const arrow = (x, cls, label, svg) => x
       ? `<a class="arrow" href="../${x.id}/" aria-label="${label}: ${esc(x.title)}">${svg}</a>`
       : `<span class="arrow off" aria-hidden="true">${svg}</span>`;
-    const top = `<nav class="pbar" aria-label="السلسلة"><a class="pbrand" href="../#${e.id}"><b>أرِحنا بها</b><small>${S.brand}</small></a><a class="pall" href="../#${e.id}">${GRID}كل الحلقات</a></nav>
+    const top = `<nav class="pbar" aria-label="السلسلة"><a class="pbrand" href="../#${e.id}"><b>أرِحنا بها</b><small>${S.brand}</small></a><button class="pall" type="button" data-drw aria-expanded="false" aria-controls="drw">${GRID}كل الحلقات</button></nav>
 <div class="band phead"><div class="wrap"><div class="titlerow">${arrow(prev, '', 'الحلقة السابقة', AR_R)}<div class="tt"><div class="epno"><span>الحلقة ${ORDW[e.n - 1].replace(/ /g, '\u00A0')}</span>${e.count ? ` <span>· ${esc(e.count)}</span>` : ''}</div><h1>${saw(t)}</h1></div>${arrow(next, '', 'الحلقة التالية', AR_L)}</div>${e.ask ? `<p class="pask">${askHtml(e.ask)}</p>` : ''}</div></div>
 <script>(function(){var h=document.querySelector('.phead h1');if(!h)return;function fit(){h.style.fontSize='';var s=parseFloat(getComputedStyle(h).fontSize);while(h.scrollWidth>h.clientWidth+1&&s>26){s-=1;h.style.fontSize=s+'px';}}fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('resize',fit);})();</script>
 `;
+    const O = OTHER[si];
+    const cards = ready.map(x => x.id === e.id
+      ? `<button type="button" class="dec cur" data-close style="--c:${x.accent}"><b>${AD(x.n)}</b><span>${saw(x.title)}<small>أنت هنا</small></span></button>`
+      : `<a class="dec" href="../${x.id}/" style="--c:${x.accent}"><b>${AD(x.n)}</b><span>${saw(x.title)}</span></a>`).join('');
+    const drw = `<div class="drw" id="drw" hidden role="dialog" aria-modal="true" aria-label="حلقات السلسلة"><div class="pbar"><span class="pbrand"><b>أرِحنا بها</b><small>${S.brand}</small></span><button class="pall on" type="button" data-close>${X}عودة للحلقة</button></div>
+<div class="dwrap"><h2>${si ? 'حلقات أحكام الطهارة' : 'حلقات السلسلة'}</h2><p class="dsub">اختر حلقة، أو اضغط «عودة للحلقة» لترجع حيث كنت</p><div class="dgrid">${cards}</div>
+<p class="dsec">أقسام السلسلة</p><div class="dgrid"><a class="dec wide" href="${O.href}" style="--c:${O.color}"><b>${AD(COUNTS[O.idx])}</b><span>${O.name}<small>${AWORD(COUNTS[O.idx])}</small></span></a></div>
+<a class="dhome" href="../#${e.id}">الصفحة الرئيسية للسلسلة ←</a></div></div>
+<script>(function(){var d=document.getElementById('drw'),sy=0;function op(){sy=scrollY;d.hidden=false;document.body.style.overflow='hidden';document.querySelectorAll('[data-drw]').forEach(function(b){b.setAttribute('aria-expanded','true')});var c=d.querySelector('[data-close]');if(c)c.focus({preventScroll:true});}
+function cl(){d.hidden=true;document.body.style.overflow='';scrollTo(0,sy);document.querySelectorAll('[data-drw]').forEach(function(b){b.setAttribute('aria-expanded','false')});}
+document.querySelectorAll('[data-drw]').forEach(function(b){b.addEventListener('click',op)});d.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',cl)});addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!d.hidden)cl();});})();</script>
+`;
     h = must(h, '<main>', top + '<main>');
+    h = must(h, '<footer>', drw + '<footer>');
     h = h.replace('<h1>أرِحنا بها</h1>', '<p class="h1">أرِحنا بها</p>');
     h = must(h, '<section class="band" id="list"', '<section class="band" id="list" hidden');
     h = must(h, '<section class="band">\n <div class="wrap">\n  <details class="howto">', '<section class="band howwrap" hidden>\n <div class="wrap">\n  <details class="howto">');
@@ -159,7 +198,7 @@ for (const S of SECTIONS) {
     // ===== ما في هذه الحلقة (مطوية) وزر تصفح الحلقات =====
     const items = (e.items || []).map((x, k) => `<li><b>${AD(k + 1)}</b><span>${saw(x)}</span></li>`).join('');
     const fold = `   <details class="pfold"><summary><i></i>ما في هذه الحلقة${e.count ? ` <small>(${esc(e.count)})</small>` : ''}${CHEV}</summary><ol>${items}</ol></details>
-   <a class="pbrowse" href="../#${e.id}">${GRID}${S.browse}</a>
+   <button class="pbrowse" type="button" data-drw aria-controls="drw">${GRID}${S.browse}</button>
 `;
     const k1 = h.indexOf('   <div class="eshare">'); if (k1 < 0) throw new Error('eshare');
     const k2 = h.indexOf('\n', k1) + 1;
