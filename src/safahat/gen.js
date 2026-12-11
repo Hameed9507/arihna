@@ -65,6 +65,17 @@ header.band,#list,.howwrap,.info .titlerow{display:none!important}
 .phead h1{font:700 clamp(38px,6vw,58px)/1.2 Amiri,serif;margin:0;text-wrap:balance}
 .pask{margin:14px auto 0;max-width:460px;background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--accent);border-radius:14px;padding:10px 16px;font:700 17px/1.65 Tajawal;text-wrap:balance}
 #watch{padding-top:18px}
+@media(max-width:700px){
+.phead .titlerow{display:grid;grid-template-columns:44px 1fr 44px;grid-template-areas:"pv no nx" "tt tt tt";align-items:center;gap:4px 8px}
+.phead .tt{display:contents}
+.phead .titlerow>.arrow:first-child{grid-area:pv}.phead .titlerow>.arrow:last-child{grid-area:nx}
+.phead .arrow{width:42px;height:42px}
+.phead .epno{grid-area:no}
+.phead h1{grid-area:tt;white-space:nowrap;font-size:48px}
+.phead .epno{font-size:14.5px}
+}
+@media(max-width:400px){.phead .titlerow{grid-template-columns:38px 1fr 38px;gap:4px 4px}.phead .arrow{width:38px;height:38px}.phead .epno{font-size:13.5px}
+}
 .longt .esteps .btn.rev{font-size:14.5px;padding-inline:10px;gap:8px}
 @media(min-width:601px){.mbr{display:none}}
 .pfold{margin:22px 0 0;background:var(--card);border:1px solid var(--line);border-radius:18px;text-align:start}
@@ -130,6 +141,7 @@ for (const S of SECTIONS) {
       : `<span class="arrow off" aria-hidden="true">${svg}</span>`;
     const top = `<nav class="pbar" aria-label="السلسلة"><a class="pbrand" href="../"><b>أرِحنا بها</b><small>${S.brand}</small></a><a class="pall" href="../">${GRID}كل الحلقات</a></nav>
 <div class="band phead"><div class="wrap"><div class="titlerow">${arrow(prev, '', 'الحلقة السابقة', AR_R)}<div class="tt"><div class="epno"><span>الحلقة ${ORDW[e.n - 1].replace(/ /g, '\u00A0')}</span>${e.count ? ` <span>· ${esc(e.count)}</span>` : ''}</div><h1>${saw(t)}</h1></div>${arrow(next, '', 'الحلقة التالية', AR_L)}</div>${e.ask ? `<p class="pask">${askHtml(e.ask)}</p>` : ''}</div></div>
+<script>(function(){var h=document.querySelector('.phead h1');if(!h)return;function fit(){h.style.fontSize='';var s=parseFloat(getComputedStyle(h).fontSize);while(h.scrollWidth>h.clientWidth+1&&s>26){s-=1;h.style.fontSize=s+'px';}}fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('resize',fit);})();</script>
 `;
     h = must(h, '<main>', top + '<main>');
     h = h.replace('<h1>أرِحنا بها</h1>', '<p class="h1">أرِحنا بها</p>');
