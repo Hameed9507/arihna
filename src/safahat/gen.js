@@ -158,7 +158,8 @@ const X = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="curre
 // ===== البحث عن الأحكام (src/bahth) =====
 // يُبنى ملف واحد bahth.js فيه نص المراجعة المعتمد للقسمين والعبارات الدارجة، ويُضاف إلى كل صفحة.
 // ما يُضاف إلى الصفحتين الأم يكون بين <!--bahth--> و<!--/bahth-->، ويُحذف قبل توليد صفحات الحلقات.
-const unB = h => h.replace(/<!--bahth-->[\s\S]*?<!--\/bahth-->\n?/g, '');
+const unB = h => h.replace(/<!--(bahth|raisiya)-->[\s\S]*?<!--\/\1-->\n?/g, '');
+const ORN = '<svg class="orn" viewBox="0 0 320 40" aria-hidden="true"><defs><linearGradient id="orng" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="0"><stop offset="0" style="stop-color:var(--accent);stop-opacity:0"/><stop offset=".5" style="stop-color:var(--accent);stop-opacity:.9"/><stop offset="1" style="stop-color:var(--accent);stop-opacity:0"/></linearGradient></defs><path d="M10 26H132M188 26H310" stroke="url(#orng)" stroke-width="2" stroke-linecap="round"/><path d="M142 32V20Q160 2 178 20V32" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/><rect x="155.5" y="18" width="9" height="11" rx="2.5" fill="#FFE7A8" stroke="var(--accent)" stroke-width="1.8"/><circle cx="136" cy="26" r="2.2" fill="var(--accent)"/><circle cx="184" cy="26" r="2.2" fill="var(--accent)"/></svg>';
 const LENS = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>';
 const SXBTN = `<button class="sxo" type="button" data-sx aria-expanded="false" aria-controls="sx" aria-label="ابحث عن حكم"><i>${LENS}</i>ابحث</button>`;
 const SXCSS = fs.readFileSync(path.join(ROOT, 'src/bahth/style.css'), 'utf8');
@@ -258,7 +259,7 @@ document.querySelectorAll('[data-drw]').forEach(function(b){b.addEventListener('
     // سطر «تُضاف الحلقات الجديدة…» يخص الصفحة الرئيسية، فلا يظهر في صفحة الحلقة
     h = must(h, 'تُضاف الحلقات الجديدة إلى هذه الصفحة تباعًا، والرابط لا يتغير.</footer>', '</footer>');
     // زخرفة القوس تحت الاسم، بلون الحلقة
-    h = must(h, '<div class="credit">إعداد: حميد بن علي هزازي</div>', '<div class="credit">إعداد: حميد بن علي هزازي</div><svg class="orn" viewBox="0 0 320 40" aria-hidden="true"><defs><linearGradient id="orng" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="0"><stop offset="0" style="stop-color:var(--accent);stop-opacity:0"/><stop offset=".5" style="stop-color:var(--accent);stop-opacity:.9"/><stop offset="1" style="stop-color:var(--accent);stop-opacity:0"/></linearGradient></defs><path d="M10 26H132M188 26H310" stroke="url(#orng)" stroke-width="2" stroke-linecap="round"/><path d="M142 32V20Q160 2 178 20V32" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/><rect x="155.5" y="18" width="9" height="11" rx="2.5" fill="#FFE7A8" stroke="var(--accent)" stroke-width="1.8"/><circle cx="136" cy="26" r="2.2" fill="var(--accent)"/><circle cx="184" cy="26" r="2.2" fill="var(--accent)"/></svg>');
+    h = must(h, '<div class="credit">إعداد: حميد بن علي هزازي</div>', '<div class="credit">إعداد: حميد بن علي هزازي</div>' + ORN);
 
     // ===== ما في هذه الحلقة (مطوية) وزر تصفح الحلقات =====
     const items = (e.items || []).map((x, k) => `<li><b>${AD(k + 1)}</b><span>${saw(x)}</span></li>`).join('');
@@ -298,6 +299,9 @@ for (const S of SECTIONS) {
   h = must(h, '</head>', sxHead + '</head>');
   const m = h.match(/<header class="band"[^>]*>\n/); if (!m) throw new Error('header');
   h = h.replace(m[0], () => m[0] + '<!--bahth-->' + SXBTN + '<!--/bahth-->\n');
+  // اسم المعد في الرئيسية بلون الحلقة الحالية، وتحته زخرفة القوس، كما في صفحات الحلقات
+  h = must(h, '</head>', '<!--raisiya--><style>\n.credit{background:linear-gradient(90deg,light-dark(var(--btn,var(--accent)),color-mix(in srgb,var(--accent) 65%,#fff)),light-dark(var(--accent),color-mix(in srgb,var(--accent) 40%,#fff)));-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:.6px light-dark(color-mix(in srgb,var(--btn,var(--accent)) 55%,transparent),color-mix(in srgb,var(--accent) 40%,transparent))}\n.orn{display:block;width:min(78%,300px);height:auto;margin:6px auto 10px}\nfooter{text-wrap:balance}\n</style><!--/raisiya-->\n</head>');
+  h = must(h, '<div class="credit">إعداد: حميد بن علي هزازي</div>', '<div class="credit">إعداد: حميد بن علي هزازي</div><!--raisiya-->' + ORN + '<!--/raisiya-->');
   h = must(h, '</body>', sxTail(S.sub ? '../' : '') + '</body>');
   fs.writeFileSync(f, h);
 }
