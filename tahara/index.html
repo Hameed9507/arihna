@@ -505,7 +505,7 @@ function select(id,autoplay,flash){
 }
 const BASE=/^https?:$/.test(location.protocol)?location.origin+location.pathname:'https://hameed9507.github.io/arihna/tahara/';
 const HEAD='«أرِحنا بها» مفتاح الصلاة أحكام الطهارة';
-const epUrl=e=>BASE+'#'+e.id;
+const epUrl=e=>'https://hameed9507.github.io/arihna/tahara/'+e.id+'/';
 const epMsg=e=>e.ask?e.ask+'\nشاهد حلقة «'+e.title+'» من سلسلة «أرِحنا بها»\n'+epUrl(e):HEAD+'\nالحلقة '+ORDW[e.n-1]+': '+e.title+'\nشاهد الحلقة وراجعها واختبر نفسك\n'+epUrl(e);
 const allMsg=()=>HEAD+'\nشاهد الحلقات وراجعها واختبر نفسك\n'+BASE;
 const canShare=!!navigator.share;

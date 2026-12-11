@@ -170,7 +170,8 @@ for (const S of SECTIONS) {
     h = must(h, "$('src').textContent=e.src?AD(e.src):'';", "$('src').textContent=e.src?AD(e.src).replace(/«[^»]+»/g,m=>m.replace(/ /g,'\\u00A0')):'';");
     h = must(h, "const ASSET='';", `const ASSET='${assetPrefix}';const PAGE='${e.id}';`);
     h = h.replace(/const BASE=[^\n]*\n/, "const BASE=new URL('../',location.href).href;\n");
-    h = must(h, "const epUrl=e=>BASE+'#'+e.id;", "const epUrl=e=>BASE+e.id+'/';");
+    if (!/const epUrl=[^\n]*\n/.test(h)) throw new Error('epUrl');
+    h = h.replace(/const epUrl=[^\n]*\n/, () => "const epUrl=e=>BASE+e.id+'/';\n");
     h = must(h, 'function select(id,autoplay,flash){\n', "function select(id,autoplay,flash){\n if(id!==PAGE&&ready.some(x=>x.id===id)){location.href=BASE+id+'/';return;}\n");
     h = must(h, "try{history.replaceState(null,'','#'+cur.id);}catch(_){}", "try{history.replaceState(null,'',location.pathname);}catch(_){}");
     h = must(h, "select(H0.replace(/-(quiz|review)$/,'')||ctaEp.id,false);", 'select(PAGE,false);');
