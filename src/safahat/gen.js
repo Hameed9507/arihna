@@ -64,7 +64,8 @@ header.band,#list,.howwrap,.info .titlerow{display:none!important}
 .phead .arrow.off{visibility:hidden}
 .phead h1{font:700 clamp(38px,6vw,58px)/1.2 Amiri,serif;margin:0;text-wrap:balance}
 .pask{margin:14px auto 0;max-width:460px;background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--accent);border-radius:14px;padding:10px 16px;font:700 17px/1.65 Tajawal;text-wrap:balance}
-#watch{padding-top:18px}
+#watch{padding-top:18px;padding-bottom:14px}
+footer{padding-top:14px}
 @media(max-width:700px){
 .phead .titlerow{display:grid;grid-template-columns:44px 1fr 44px;grid-template-areas:"pv no nx" "tt tt tt";align-items:center;gap:4px 8px}
 .phead .tt{display:contents}
@@ -147,6 +148,9 @@ for (const S of SECTIONS) {
     h = h.replace('<h1>أرِحنا بها</h1>', '<p class="h1">أرِحنا بها</p>');
     h = must(h, '<section class="band" id="list"', '<section class="band" id="list" hidden');
     h = must(h, '<section class="band">\n <div class="wrap">\n  <details class="howto">', '<section class="band howwrap" hidden>\n <div class="wrap">\n  <details class="howto">');
+
+    // سطر «تُضاف الحلقات الجديدة…» يخص الصفحة الرئيسية، فلا يظهر في صفحة الحلقة
+    h = must(h, 'تُضاف الحلقات الجديدة إلى هذه الصفحة تباعًا، والرابط لا يتغير.</footer>', '</footer>');
 
     // ===== ما في هذه الحلقة (مطوية) وزر تصفح الحلقات =====
     const items = (e.items || []).map((x, k) => `<li><b>${AD(k + 1)}</b><span>${saw(x)}</span></li>`).join('');
