@@ -80,6 +80,24 @@ button.pall{cursor:pointer}
 .dec.cur{background:color-mix(in srgb,var(--c) 14%,var(--card));box-shadow:0 0 0 2px var(--c) inset}
 .dec.wide{grid-column:1/-1}
 .dsec{margin:18px 4px 8px;font:900 15px Tajawal;color:var(--soft)}
+.dhome2{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 0 14px;min-height:52px;border-radius:14px;background:var(--card);border:1.5px solid var(--accent);color:var(--accent);font:900 16px Tajawal;text-decoration:none}
+.dhome2 svg{width:22px;height:22px}
+.dec{position:relative}
+.dec.done::after{content:"";position:absolute;top:-7px;left:-6px;width:22px;height:22px;border-radius:50%;border:2px solid #fff;background:#2E9E5B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.marc{margin:12px calc(-1 * max(4vw,14px)) 2px}
+.marc .arcade{margin:0 auto;max-width:900px;padding:0 8px}
+.marc .arc{width:92px;padding:8px 4px;gap:3px;border-inline-start-width:7px}
+.marc .arc:last-child{border-inline-end-width:7px}
+.marc .arow{border-top-width:9px;border-bottom-width:8px;background:linear-gradient(var(--stone) 0 8px,transparent 8px)}
+.marc .arc svg{width:70%}
+.marc .arc b{font-size:12.5px;min-height:2.6em;line-height:1.3}
+.marc .arc:not([aria-current=true]){opacity:.62}
+.marc .arc .new{display:none}
+.phead .titlerow>a.arrow{position:relative;margin-bottom:16px}
+.phead .titlerow>a.arrow::after{content:attr(data-l);position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;font:900 11.5px Tajawal;color:var(--accent);white-space:nowrap}
+.phead .titlerow>.arrow.off{margin-bottom:16px}
+.stepchip small{font:700 14px Tajawal;color:var(--soft);margin-inline-start:4px}
+.drw [data-close]:focus:not(:focus-visible){outline:none}
 .dhome{display:block;text-align:center;margin:20px 0 0;font:700 14.5px Tajawal;color:var(--soft);text-decoration:none}
 @media(max-width:400px){.dgrid{grid-template-columns:1fr 1fr}}
 #watch{padding-top:18px;padding-bottom:14px}
@@ -129,7 +147,12 @@ const OTHER = [ // القسم الآخر في قائمة «كل الحلقات»
   { href: '../tahara/', name: 'مفتاح الصلاة: أحكام الطهارة', color: '#0063E6', idx: 1 },
   { href: '../../', name: 'أحكام الصلاة', color: '#E0663A', idx: 0 },
 ];
+const fmtDur = t => { if (!t) return ''; t = Math.floor(t); const m = Math.floor(t / 60), x = t % 60;
+  const S = x === 0 ? '' : x === 1 ? 'ثانية' : x === 2 ? 'ثانيتان' : x <= 10 ? AD(x) + ' ثوانٍ' : AD(x) + ' ثانية';
+  if (!m) return S; const M = m === 1 ? 'دقيقة' : m === 2 ? 'دقيقتان' : m <= 10 ? AD(m) + ' دقائق' : AD(m) + ' دقيقة';
+  return S ? M + ' و' + S : M; };
 const AWORD = n => n === 1 ? 'حلقة واحدة' : n === 2 ? 'حلقتان' : n <= 10 ? AD(n) + ' حلقات' : AD(n) + ' حلقة';
+const HOME = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>';
 const X = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
 let built = 0;
@@ -166,27 +189,29 @@ for (const [si, S] of SECTIONS.entries()) {
 
     // ===== الجسم: شريط علوي ورأس الحلقة قبل المشغّل =====
     const arrow = (x, cls, label, svg) => x
-      ? `<a class="arrow" href="../${x.id}/" aria-label="${label}: ${esc(x.title)}">${svg}</a>`
+      ? `<a class="arrow" href="../${x.id}/" data-l="${label.replace('الحلقة ', '')}" aria-label="${label}: ${esc(x.title)}">${svg}</a>`
       : `<span class="arrow off" aria-hidden="true">${svg}</span>`;
-    const top = `<nav class="pbar" aria-label="السلسلة"><a class="pbrand" href="../#${e.id}"><b>أرِحنا بها</b><small>${S.brand}</small></a><button class="pall" type="button" data-drw aria-expanded="false" aria-controls="drw">${GRID}كل الحلقات</button></nav>
-<div class="band phead"><div class="wrap"><div class="titlerow">${arrow(prev, '', 'الحلقة السابقة', AR_R)}<div class="tt"><div class="epno"><span>الحلقة ${ORDW[e.n - 1].replace(/ /g, '\u00A0')}</span>${e.count ? ` <span>· ${esc(e.count)}</span>` : ''}</div><h1>${saw(t)}</h1></div>${arrow(next, '', 'الحلقة التالية', AR_L)}</div>${e.ask ? `<p class="pask">${askHtml(e.ask)}</p>` : ''}</div></div>
+    const top = `<nav class="pbar" aria-label="السلسلة"><a class="pbrand" href="../"><b>أرِحنا بها</b><small>${S.brand}</small></a><button class="pall" type="button" data-drw aria-expanded="false" aria-controls="drw">${GRID}كل الحلقات</button></nav>
+<div class="band phead"><div class="wrap"><div class="titlerow">${arrow(prev, '', 'الحلقة السابقة', AR_R)}<div class="tt"><div class="epno"><span>الحلقة ${ORDW[e.n - 1].replace(/ /g, '\u00A0')}</span>${e.count ? ` <span>· ${esc(e.count)}</span>` : ''}</div><h1>${saw(t)}</h1></div>${arrow(next, '', 'الحلقة التالية', AR_L)}</div><div class="marc"><div class="arcade" id="arcade" aria-label="حلقات السلسلة"></div></div>${e.ask ? `<p class="pask">${askHtml(e.ask)}</p>` : ''}</div></div>
 <script>(function(){var h=document.querySelector('.phead h1');if(!h)return;function fit(){h.style.fontSize='';var s=parseFloat(getComputedStyle(h).fontSize);while(h.scrollWidth>h.clientWidth+1&&s>26){s-=1;h.style.fontSize=s+'px';}}fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('resize',fit);})();</script>
 `;
     const O = OTHER[si];
     const cards = ready.map(x => x.id === e.id
-      ? `<button type="button" class="dec cur" data-close style="--c:${x.accent}"><b>${AD(x.n)}</b><span>${saw(x.title)}<small>أنت هنا</small></span></button>`
-      : `<a class="dec" href="../${x.id}/" style="--c:${x.accent}"><b>${AD(x.n)}</b><span>${saw(x.title)}</span></a>`).join('');
+      ? `<button type="button" class="dec cur" data-id="${x.id}" data-close style="--c:${x.accent}"><b>${AD(x.n)}</b><span>${saw(x.title)}<small>أنت هنا</small></span></button>`
+      : `<a class="dec" data-id="${x.id}" href="../${x.id}/" style="--c:${x.accent}"><b>${AD(x.n)}</b><span>${saw(x.title)}</span></a>`).join('');
     const drw = `<div class="drw" id="drw" hidden role="dialog" aria-modal="true" aria-label="حلقات السلسلة"><div class="pbar"><span class="pbrand"><b>أرِحنا بها</b><small>${S.brand}</small></span><button class="pall on" type="button" data-close>${X}عودة للحلقة</button></div>
-<div class="dwrap"><h2>${si ? 'حلقات أحكام الطهارة' : 'حلقات السلسلة'}</h2><p class="dsub">اختر حلقة، أو اضغط «عودة للحلقة» لترجع حيث كنت</p><div class="dgrid">${cards}</div>
+<div class="dwrap"><h2>${si ? 'حلقات أحكام الطهارة' : 'حلقات السلسلة'}</h2><p class="dsub">اختر حلقة، أو اضغط «عودة للحلقة» لترجع حيث كنت</p><a class="dhome2" href="../">${HOME}${si ? 'الصفحة الرئيسية لأحكام الطهارة' : 'الصفحة الرئيسية للسلسلة'}</a><div class="dgrid">${cards}</div>
 <p class="dsec">أقسام السلسلة</p><div class="dgrid"><a class="dec wide" href="${O.href}" style="--c:${O.color}"><b>${AD(COUNTS[O.idx])}</b><span>${O.name}<small>${AWORD(COUNTS[O.idx])}</small></span></a></div>
-<a class="dhome" href="../#${e.id}">الصفحة الرئيسية للسلسلة ←</a></div></div>
-<script>(function(){var d=document.getElementById('drw'),sy=0;function op(){sy=scrollY;d.hidden=false;document.body.style.overflow='hidden';document.querySelectorAll('[data-drw]').forEach(function(b){b.setAttribute('aria-expanded','true')});var c=d.querySelector('[data-close]');if(c)c.focus({preventScroll:true});}
+</div></div>
+<script>(function(){var d=document.getElementById('drw'),sy=0;function op(ev){sy=scrollY;var dn=[];try{dn=JSON.parse(localStorage.getItem('${si ? 'tahara' : 'arihna'}:done')||'[]')}catch(_){}d.querySelectorAll('.dec[data-id]').forEach(function(x){x.classList.toggle('done',dn.indexOf(x.dataset.id)>-1)});d.hidden=false;document.body.style.overflow='hidden';document.querySelectorAll('[data-drw]').forEach(function(b){b.setAttribute('aria-expanded','true')});var cu=d.querySelector('.dec.cur');if(cu){var r=cu.getBoundingClientRect();d.scrollTop=Math.max(0,r.top-d.clientHeight/2+r.height/2);}if(ev&&ev.detail===0){var c=d.querySelector('[data-close]');if(c)c.focus({preventScroll:true});}}
 function cl(){d.hidden=true;document.body.style.overflow='';scrollTo(0,sy);document.querySelectorAll('[data-drw]').forEach(function(b){b.setAttribute('aria-expanded','false')});}
-document.querySelectorAll('[data-drw]').forEach(function(b){b.addEventListener('click',op)});d.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',cl)});addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!d.hidden)cl();});})();</script>
+document.querySelectorAll('[data-drw]').forEach(function(b){b.addEventListener('click',op)});function ctr(){var a=document.getElementById('arcade'),c=a&&a.querySelector('.arc[aria-current=true]');if(c)a.scrollLeft=c.offsetLeft-a.clientWidth/2+c.clientWidth/2;}addEventListener('load',ctr);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ctr);d.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',cl)});addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!d.hidden)cl();});})();</script>
 `;
     h = must(h, '<main>', top + '<main>');
     h = must(h, '<footer>', drw + '<footer>');
     h = h.replace('<h1>أرِحنا بها</h1>', '<p class="h1">أرِحنا بها</p>');
+    h = must(h, '<div class="arcade" id="arcade" aria-label="حلقات السلسلة"></div>', '');
+    h = must(h, '<div class="stepchip"><span>١</span>شاهد الحلقة</div>', `<div class="stepchip"><span>١</span>شاهد الحلقة${e.sec ? `<small>· ${fmtDur(e.sec)}</small>` : ''}</div>`);
     h = must(h, '<section class="band" id="list"', '<section class="band" id="list" hidden');
     h = must(h, '<section class="band">\n <div class="wrap">\n  <details class="howto">', '<section class="band howwrap" hidden>\n <div class="wrap">\n  <details class="howto">');
 
