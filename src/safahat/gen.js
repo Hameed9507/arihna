@@ -142,7 +142,7 @@ for (const S of SECTIONS) {
     const arrow = (x, cls, label, svg) => x
       ? `<a class="arrow" href="../${x.id}/" aria-label="${label}: ${esc(x.title)}">${svg}</a>`
       : `<span class="arrow off" aria-hidden="true">${svg}</span>`;
-    const top = `<nav class="pbar" aria-label="السلسلة"><a class="pbrand" href="../"><b>أرِحنا بها</b><small>${S.brand}</small></a><a class="pall" href="../">${GRID}كل الحلقات</a></nav>
+    const top = `<nav class="pbar" aria-label="السلسلة"><a class="pbrand" href="../#${e.id}"><b>أرِحنا بها</b><small>${S.brand}</small></a><a class="pall" href="../#${e.id}">${GRID}كل الحلقات</a></nav>
 <div class="band phead"><div class="wrap"><div class="titlerow">${arrow(prev, '', 'الحلقة السابقة', AR_R)}<div class="tt"><div class="epno"><span>الحلقة ${ORDW[e.n - 1].replace(/ /g, '\u00A0')}</span>${e.count ? ` <span>· ${esc(e.count)}</span>` : ''}</div><h1>${saw(t)}</h1></div>${arrow(next, '', 'الحلقة التالية', AR_L)}</div>${e.ask ? `<p class="pask">${askHtml(e.ask)}</p>` : ''}</div></div>
 <script>(function(){var h=document.querySelector('.phead h1');if(!h)return;function fit(){h.style.fontSize='';var s=parseFloat(getComputedStyle(h).fontSize);while(h.scrollWidth>h.clientWidth+1&&s>26){s-=1;h.style.fontSize=s+'px';}}fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('resize',fit);})();</script>
 `;
@@ -159,7 +159,7 @@ for (const S of SECTIONS) {
     // ===== ما في هذه الحلقة (مطوية) وزر تصفح الحلقات =====
     const items = (e.items || []).map((x, k) => `<li><b>${AD(k + 1)}</b><span>${saw(x)}</span></li>`).join('');
     const fold = `   <details class="pfold"><summary><i></i>ما في هذه الحلقة${e.count ? ` <small>(${esc(e.count)})</small>` : ''}${CHEV}</summary><ol>${items}</ol></details>
-   <a class="pbrowse" href="../">${GRID}${S.browse}</a>
+   <a class="pbrowse" href="../#${e.id}">${GRID}${S.browse}</a>
 `;
     const k1 = h.indexOf('   <div class="eshare">'); if (k1 < 0) throw new Error('eshare');
     const k2 = h.indexOf('\n', k1) + 1;
