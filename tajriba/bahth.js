@@ -115,6 +115,8 @@
       });
       if (!dup) { L.push(x.r); out.push(x.r); }
     });
+    var onlyCommon = use.every(function (u, j) { return !u || df[j] > ROWS.length * .1; });
+    if (pinned.length && onlyCommon) out = [];
     return { pinned: pinned, rows: out, qs: qs.filter(function (x, j) { return use[j]; }) };
   }
 
@@ -172,14 +174,16 @@
   var box = document.createElement('div');
   box.className = 'sx'; box.id = 'sx'; box.hidden = true;
   box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'ابحث عن حكم');
-  box.innerHTML = '<div class="sx-bar"><label class="sx-f">' + LENS + '<input id="sxq" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="اكتب مسألتك بكلماتك" aria-label="اكتب مسألتك"></label><button class="sx-x" type="button" data-sxclose>' + X + 'إغلاق</button></div>' +
+  box.innerHTML = '<div class="sx-bar"><label class="sx-f">' + LENS + '<input id="sxq" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="اكتب مسألتك بكلماتك" aria-label="اكتب مسألتك"><button class="sx-clr" type="button" aria-label="امسح ما كتبت" hidden>' + X + '</button></label><button class="sx-x" type="button" data-sxclose>' + X + 'إغلاق</button></div>' +
     '<div class="sx-body"><p class="sx-hint" id="sxhint">اكتب ما يشغلك كما تقوله، مثل: سهيت في الصلاة، أو نمت عن الفجر</p><p class="sx-n" id="sxn" aria-live="polite"></p><div id="sxr"></div></div>';
   document.body.appendChild(box);
+  var clr = box.querySelector('.sx-clr');
   var inp = box.querySelector('#sxq'), out = box.querySelector('#sxr'), cnt = box.querySelector('#sxn'), hint = box.querySelector('#sxhint');
   var sy = 0, last = null, tm = 0;
 
   function run() {
     var q = inp.value.trim();
+    clr.hidden = !inp.value;
     if (nz(q).replace(/\s/g, '').length < 2) { out.innerHTML = ''; cnt.textContent = ''; hint.hidden = false; return; }
     hint.hidden = true;
     var r = search(q), h = '', rows = r.rows.slice(0, 30), n = r.pinned.length + rows.length;
@@ -203,6 +207,7 @@
     inp.focus();
   }
   function close() {
+    clearTimeout(tm); inp.value = ''; run();
     box.hidden = true; document.body.style.overflow = ''; scrollTo(0, sy);
     document.querySelectorAll('[data-sx]').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
     if (last && last.focus) last.focus({ preventScroll: true });
@@ -210,6 +215,7 @@
   document.querySelectorAll('[data-sx]').forEach(function (b) { b.addEventListener('click', open); });
   box.querySelector('[data-sxclose]').addEventListener('click', close);
   addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !box.hidden) close(); });
+  clr.addEventListener('click', function (ev) { ev.preventDefault(); clearTimeout(tm); inp.value = ''; run(); inp.focus(); });
   inp.addEventListener('input', function () { clearTimeout(tm); tm = setTimeout(run, 120); });
   inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { clearTimeout(tm); run(); inp.blur(); } });
   // الحلقة نفسها: تُغلق النافذة ويُنتقل إلى المقطع أو المراجعة في الصفحة دون إعادة تحميل
