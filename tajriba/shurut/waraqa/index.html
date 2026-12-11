@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" style="--a:#bc5631">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ورقة عمل: شروط الصلاة | أرِحنا بها</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@500;700;900&display=swap">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#ECE6DC;color:#111;font:500 13pt/1.7 Tajawal,sans-serif}
+.bar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px 10px;justify-content:center;align-items:flex-start;padding:10px;background:#fff;border-bottom:3px solid var(--a)}
+.bar button,.bar a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:8px 16px;border-radius:12px;border:2px solid var(--a);background:#fff;color:var(--a);font:900 16px Tajawal;text-decoration:none;cursor:pointer}
+.bar button.main{background:var(--a);color:#fff}
+.bar svg{width:20px;height:20px}
+.bar label{display:inline-flex;align-items:center;gap:6px;font:700 15px Tajawal;color:#333;min-height:40px;cursor:pointer}
+.bar input{width:20px;height:20px;accent-color:var(--a)}
+.bar .grp{display:flex;flex-direction:column;align-items:center}
+.sheet{width:min(210mm,100%);min-height:297mm;margin:14px auto;padding:15mm 16mm;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.15)}
+@media(max-width:600px){.sheet{padding:7mm 6mm;min-height:0}body{font-size:12.5pt}}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:5px;border-bottom:2px solid var(--a)}
+.br b{display:block;font:700 25pt/1.1 Amiri,serif;color:var(--a)}
+.br span{font:700 11pt Tajawal;color:#333}
+.qr{margin:0;text-align:center;flex:none}
+.qr svg{width:19mm;height:19mm;display:block;margin:0 auto}
+.qr figcaption{font:700 8pt Tajawal;color:#333;margin-top:2px}
+.tt{text-align:center;margin:5px 0 0}
+.tt small{display:block;font:700 11pt Tajawal;color:#333}
+.tt h1{font:700 21pt/1.25 Amiri,serif;margin:0;color:var(--a)}
+.orn{display:block;width:52mm;height:auto;margin:0 auto}
+.who{margin:2px 0 4px;font:700 12pt Tajawal}
+.who p{display:flex;align-items:flex-end;gap:6px;margin:3px 0}
+.who i{flex:1;border-bottom:1.5px dotted #000;height:1.2em}
+.who i.g{flex:0 0 14mm}
+h2{font:900 14pt Tajawal;margin:8px 0 4px;padding:0 0 3px;color:var(--a);border-bottom:1.5px solid var(--a);text-wrap:balance;break-after:avoid}
+h2 small{font-weight:700;color:#333}
+.qs,.ky,.it{list-style:none;margin:0;padding:0}
+.qs>li,.ky>li{display:flex;gap:9px;padding:4px 0;border-bottom:1px solid #D8D8D8;break-inside:avoid}
+.n{flex:none;width:7.5mm;height:7.5mm;border:1.8px solid var(--a);color:var(--a);border-radius:50%;display:grid;place-items:center;font:900 11pt Tajawal;margin-top:2px}
+.qs p{margin:0 0 1px;font:900 13.5pt/1.6 Tajawal;color:#000;text-wrap:pretty}
+.op{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;column-gap:9mm;row-gap:1mm}
+.op li{display:flex;gap:2mm;align-items:baseline;font:500 13pt/1.5 Tajawal}
+.l{flex:none;font:900 13pt Tajawal;color:#000;padding:0 1.5mm}
+.pb{break-before:page;height:0}
+.it{columns:2;column-gap:9mm}
+.it li{display:flex;gap:6px;break-inside:avoid;padding:2px 0;font:500 12.5pt/1.65 Tajawal}
+.it b{flex:none;min-width:6mm;color:var(--a);font-weight:900}
+.tz{margin-top:9px;border:1.8px solid var(--a);border-radius:3mm;padding:4px 12px 7px;break-inside:avoid}
+.tz h3{margin:0 0 2px;font:700 16pt Amiri,serif;color:var(--a)}
+.tz ul{margin:0;padding-inline-start:18px}
+.tz li{font:500 12.5pt/1.65 Tajawal}
+.src{font:500 10.5pt/1.6 Tajawal;color:#333;margin:8px 0 0}
+.ft{margin-top:8px;padding-top:5px;border-top:1px solid #555;font:500 10pt Tajawal;text-align:center;color:#333}
+.kq{margin:0;font:900 11.5pt/1.5 Tajawal}
+.ka{margin:1px 0 0;display:flex;gap:2mm;align-items:baseline;font:900 11.5pt/1.5 Tajawal;color:var(--a)}
+.ka .l{color:var(--a)}
+.kx{margin:0;font:500 10.5pt/1.45 Tajawal;color:#333}
+.key .ky>li{padding:2px 0}.key .tt h1{font-size:18pt}.key .orn{display:none}
+.saw{font-family:Amiri,serif}
+@media(max-width:600px){.it{columns:1}}
+body.nosum .stu .sum,body.nosum .stu .qr{display:none}
+@page{size:A4;margin:11mm 12mm 13mm;@bottom-center{content:"الصفحة " counter(page,arabic-indic) " من " counter(pages,arabic-indic);font:500 9pt Tajawal;color:#333}@top-center{content:"شروط الصلاة · أرِحنا بها";font:500 9pt Tajawal;color:#333}}
+@page:first{@top-center{content:none}}
+@media print{
+ body{background:#fff}
+ .bar{display:none}
+ .sheet{width:auto;min-height:0;margin:0;padding:0;box-shadow:none}
+ body.p-stu .key,body.p-key .stu{display:none}
+ .sheet+.sheet{break-before:page}
+ .it{columns:2}
+}
+</style>
+</head>
+<body>
+<nav class="bar"><div class="grp"><button class="main" type="button" data-p="stu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>اطبع ورقة الطالب</button><label><input type="checkbox" id="sum" checked>تضمين ملخص الحلقة</label></div><button type="button" data-p="key"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>اطبع نموذج الإجابة</button><a href="../">عودة للحلقة</a></nav>
+<section class="sheet stu"><header class="hd"><div class="br"><b>أرِحنا بها</b><span>سلسلة في أحكام الصلاة · ورقة عمل</span></div><figure class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h33v33H0z"/><path stroke="#000000" d="M0 0.5h7m3 0h1m5 0h1m2 0h3m1 0h1m2 0h7M0 1.5h1m5 0h1m4 0h1m3 0h2m1 0h1m1 0h2m4 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m4 0h2m3 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m5 0h2m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h3m3 0h3m3 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m1 0h2m9 0h1m1 0h4m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h1m1 0h3m1 0h1m1 0h1m1 0h4m1 0h1M0 8.5h1m1 0h5m2 0h2m1 0h3m2 0h1m1 0h1m3 0h2m1 0h5M0 9.5h1m2 0h3m2 0h2m3 0h2m2 0h4m1 0h2m2 0h2m1 0h2m1 0h1M0 10.5h1m4 0h2m2 0h2m2 0h5m2 0h1m1 0h1m2 0h1m2 0h1m1 0h2M0 11.5h2m1 0h1m1 0h1m1 0h1m1 0h5m2 0h5m4 0h1m2 0h3M1 12.5h1m3 0h2m3 0h3m1 0h1m1 0h1m3 0h3m1 0h2m2 0h2m2 0h1M3 13.5h1m5 0h1m2 0h1m2 0h1m1 0h2m5 0h3m2 0h1m1 0h2M1 14.5h2m1 0h1m1 0h2m1 0h1m3 0h4m1 0h1m1 0h2m3 0h3m3 0h1M1 15.5h1m1 0h2m3 0h2m1 0h2m1 0h2m2 0h1m2 0h3m1 0h6M0 16.5h1m2 0h2m1 0h1m6 0h3m1 0h1m5 0h3m1 0h2m3 0h1M0 17.5h4m3 0h1m1 0h5m2 0h1m2 0h5m2 0h2m1 0h2m1 0h1M0 18.5h1m1 0h7m2 0h1m1 0h4m1 0h1m2 0h1m5 0h2m1 0h2M3 19.5h1m3 0h3m1 0h3m1 0h1m3 0h4m3 0h6M1 20.5h1m1 0h2m1 0h6m2 0h1m3 0h2m1 0h1m1 0h3m1 0h3m2 0h1M0 21.5h1m4 0h1m1 0h1m2 0h1m1 0h2m1 0h2m3 0h7m3 0h1m1 0h1M0 22.5h1m5 0h2m1 0h2m2 0h1m5 0h1m1 0h2m1 0h1m1 0h1m1 0h4M0 23.5h1m3 0h1m7 0h1m1 0h1m1 0h1m2 0h4m4 0h1m2 0h3M0 24.5h1m1 0h2m1 0h4m1 0h1m3 0h1m2 0h1m1 0h1m4 0h5m3 0h1M8 25.5h1m3 0h2m2 0h4m2 0h1m1 0h1m3 0h1m1 0h1m1 0h1M0 26.5h7m2 0h1m3 0h3m1 0h1m2 0h1m1 0h3m1 0h1m1 0h1m1 0h2M0 27.5h1m5 0h1m1 0h1m3 0h1m1 0h1m1 0h5m2 0h2m3 0h3m1 0h1M0 28.5h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m3 0h3m1 0h6M0 29.5h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h2m2 0h1m2 0h1m1 0h3m2 0h2m2 0h1M0 30.5h1m1 0h3m1 0h1m1 0h1m3 0h2m1 0h4m1 0h2m2 0h1m1 0h2m1 0h1M0 31.5h1m5 0h1m2 0h3m1 0h3m2 0h1m2 0h1m1 0h1m1 0h1m2 0h3M0 32.5h7m1 0h1m1 0h2m3 0h1m1 0h2m1 0h1m2 0h3m1 0h1m1 0h1m1 0h1"/></svg>
+<figcaption>امسح الرمز لمشاهدة الحلقة</figcaption></figure></header>
+<div class="tt"><small>أحكام الصلاة · الحلقة الأولى</small><h1>شروط الصلاة</h1><svg class="orn" viewBox="0 0 320 40" aria-hidden="true"><defs><linearGradient id="orng" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="0"><stop offset="0" style="stop-color:var(--a);stop-opacity:0"/><stop offset=".5" style="stop-color:var(--a);stop-opacity:.9"/><stop offset="1" style="stop-color:var(--a);stop-opacity:0"/></linearGradient></defs><path d="M10 26H132M188 26H310" stroke="url(#orng)" stroke-width="2" stroke-linecap="round"/><path d="M142 32V20Q160 2 178 20V32" fill="none" stroke="var(--a)" stroke-width="2.4" stroke-linejoin="round"/><rect x="155.5" y="18" width="9" height="11" rx="2.5" fill="#fff" stroke="var(--a)" stroke-width="1.8"/><circle cx="136" cy="26" r="2.2" fill="var(--a)"/><circle cx="184" cy="26" r="2.2" fill="var(--a)"/></svg></div>
+<div class="who"><p><span>الاسم:</span><i></i></p><p><span>الفصل:</span><i></i><span>التاريخ:</span><i></i><span>الدرجة:</span><i class="g"></i><span>من ١٠</span></p></div>
+<h2>أولًا: ضع دائرة حول حرف الإجابة الصحيحة</h2>
+<ol class="qs"><li><b class="n">١</b><div><p>كم شروط الصلاة؟</p><ul class="op"><li><span class="l">أ</span>سبعة</li><li><span class="l">ب</span>ثمانية</li><li><span class="l">ج</span>أربعة عشر</li><li><span class="l">د</span>تسعة</li></ul></div></li><li><b class="n">٢</b><div><p>ما معنى أن الشيء شرط للصلاة؟</p><ul class="op"><li><span class="l">أ</span>سنة يُثاب فاعلها</li><li><span class="l">ب</span>يجبره سجود السهو</li><li><span class="l">ج</span>لا تصح الصلاة إلا به</li></ul></div></li><li><b class="n">٣</b><div><p>متى نتأكد من الشروط؟</p><ul class="op"><li><span class="l">أ</span>قبل التكبير ونحافظ عليها حتى التسليم</li><li><span class="l">ب</span>بعد السلام</li><li><span class="l">ج</span>عند الركوع فقط</li></ul></div></li><li><b class="n">٤</b><div><p>أيّها من شروط الصلاة؟</p><ul class="op"><li><span class="l">أ</span>استقبال القبلة</li><li><span class="l">ب</span>الطمأنينة</li><li><span class="l">ج</span>التشهد الأول</li></ul></div></li><li><b class="n">٥</b><div><p>بماذا يكون رفع الحدث؟</p><ul class="op"><li><span class="l">أ</span>بغسل الثوب</li><li><span class="l">ب</span>بالوضوء أو الغسل</li><li><span class="l">ج</span>بالسواك</li></ul></div></li><li><b class="n">٦</b><div><p>من أين تكون إزالة النجاسة؟</p><ul class="op"><li><span class="l">أ</span>من البدن فقط</li><li><span class="l">ب</span>من المكان فقط</li><li><span class="l">ج</span>من البدن والثوب والمكان</li></ul></div></li><li><b class="n">٧</b><div><p>أين محل النية؟</p><ul class="op"><li><span class="l">أ</span>القلب</li><li><span class="l">ب</span>اللسان</li><li><span class="l">ج</span>لا محل لها</li></ul></div></li><li><b class="n">٨</b><div><p>ماذا فعل أهل قباء لما جاءهم الخبر وهم في صلاة الصبح؟</p><ul class="op"><li><span class="l">أ</span>قطعوا الصلاة وأعادوها</li><li><span class="l">ب</span>أكملوا إلى جهتهم الأولى</li><li><span class="l">ج</span>استداروا إلى الكعبة وهم في صلاتهم</li></ul></div></li><li><b class="n">٩</b><div><p>إلى أين كانوا يستقبلون قبل الكعبة؟</p><ul class="op"><li><span class="l">أ</span>بيت المقدس</li><li><span class="l">ب</span>المسجد النبوي</li><li><span class="l">ج</span>مسجد قباء</li></ul></div></li><li><b class="n">١٠</b><div><p>أيّها ليس من شروط الصلاة؟</p><ul class="op"><li><span class="l">أ</span>دخول الوقت</li><li><span class="l">ب</span>قراءة الفاتحة</li><li><span class="l">ج</span>التمييز</li><li><span class="l">د</span>العقل</li></ul></div></li></ol>
+<div class="sum">
+<h2>ثانيًا: ملخص الحلقة <small>(تسعة شروط)</small></h2>
+<ol class="it"><li><b>١</b><span>الإسلام</span></li><li><b>٢</b><span>العقل</span></li><li><b>٣</b><span>التمييز</span></li><li><b>٤</b><span>رفع الحدث</span></li><li><b>٥</b><span>إزالة النجاسة</span></li><li><b>٦</b><span>ستر العورة</span></li><li><b>٧</b><span>دخول الوقت</span></li><li><b>٨</b><span>استقبال القبلة</span></li><li><b>٩</b><span>النية</span></li></ol>
+<div class="tz"><h3>تذكّر</h3><ul><li>الشرط لا تصح الصلاة إلا به، فتأكد منه قبل التكبير وحافظ عليه حتى التسليم</li><li>من صلى ناسيًا أنه على غير وضوء تطهّر وأعاد صلاته</li><li>من لم يعلم بنجاسة في ثوبه أو بدنه إلا بعد الصلاة قال فيه الشيخ ابن باز: «فصلاته صحيحة»</li><li>يُرفع الحدث الأصغر بالوضوء، والأكبر بالغسل، ويقوم التيمم مقامهما عند فقد الماء أو العجز عن استعماله</li><li>تُزال النجاسة من البدن والثوب والمكان</li><li>النية محلها القلب</li></ul></div>
+<p class="src">كما عدّها الشيخ ابن باز في «الدروس المهمة لعامة الأمة»، وحكم من نسي الحدث أو النجاسة من مجموع فتاواه (١٠/٤٠١).</p></div>
+<footer class="ft">إعداد: حميد بن علي هزازي · hameed9507.github.io/arihna/shurut/</footer></section>
+<section class="sheet key"><header class="hd"><div class="br"><b>أرِحنا بها</b><span>سلسلة في أحكام الصلاة · نموذج الإجابة للمعلم</span></div><figure class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h33v33H0z"/><path stroke="#000000" d="M0 0.5h7m3 0h1m5 0h1m2 0h3m1 0h1m2 0h7M0 1.5h1m5 0h1m4 0h1m3 0h2m1 0h1m1 0h2m4 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m4 0h2m3 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m5 0h2m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h3m3 0h3m3 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m1 0h2m9 0h1m1 0h4m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h1m1 0h3m1 0h1m1 0h1m1 0h4m1 0h1M0 8.5h1m1 0h5m2 0h2m1 0h3m2 0h1m1 0h1m3 0h2m1 0h5M0 9.5h1m2 0h3m2 0h2m3 0h2m2 0h4m1 0h2m2 0h2m1 0h2m1 0h1M0 10.5h1m4 0h2m2 0h2m2 0h5m2 0h1m1 0h1m2 0h1m2 0h1m1 0h2M0 11.5h2m1 0h1m1 0h1m1 0h1m1 0h5m2 0h5m4 0h1m2 0h3M1 12.5h1m3 0h2m3 0h3m1 0h1m1 0h1m3 0h3m1 0h2m2 0h2m2 0h1M3 13.5h1m5 0h1m2 0h1m2 0h1m1 0h2m5 0h3m2 0h1m1 0h2M1 14.5h2m1 0h1m1 0h2m1 0h1m3 0h4m1 0h1m1 0h2m3 0h3m3 0h1M1 15.5h1m1 0h2m3 0h2m1 0h2m1 0h2m2 0h1m2 0h3m1 0h6M0 16.5h1m2 0h2m1 0h1m6 0h3m1 0h1m5 0h3m1 0h2m3 0h1M0 17.5h4m3 0h1m1 0h5m2 0h1m2 0h5m2 0h2m1 0h2m1 0h1M0 18.5h1m1 0h7m2 0h1m1 0h4m1 0h1m2 0h1m5 0h2m1 0h2M3 19.5h1m3 0h3m1 0h3m1 0h1m3 0h4m3 0h6M1 20.5h1m1 0h2m1 0h6m2 0h1m3 0h2m1 0h1m1 0h3m1 0h3m2 0h1M0 21.5h1m4 0h1m1 0h1m2 0h1m1 0h2m1 0h2m3 0h7m3 0h1m1 0h1M0 22.5h1m5 0h2m1 0h2m2 0h1m5 0h1m1 0h2m1 0h1m1 0h1m1 0h4M0 23.5h1m3 0h1m7 0h1m1 0h1m1 0h1m2 0h4m4 0h1m2 0h3M0 24.5h1m1 0h2m1 0h4m1 0h1m3 0h1m2 0h1m1 0h1m4 0h5m3 0h1M8 25.5h1m3 0h2m2 0h4m2 0h1m1 0h1m3 0h1m1 0h1m1 0h1M0 26.5h7m2 0h1m3 0h3m1 0h1m2 0h1m1 0h3m1 0h1m1 0h1m1 0h2M0 27.5h1m5 0h1m1 0h1m3 0h1m1 0h1m1 0h5m2 0h2m3 0h3m1 0h1M0 28.5h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m3 0h3m1 0h6M0 29.5h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h2m2 0h1m2 0h1m1 0h3m2 0h2m2 0h1M0 30.5h1m1 0h3m1 0h1m1 0h1m3 0h2m1 0h4m1 0h2m2 0h1m1 0h2m1 0h1M0 31.5h1m5 0h1m2 0h3m1 0h3m2 0h1m2 0h1m1 0h1m1 0h1m2 0h3M0 32.5h7m1 0h1m1 0h2m3 0h1m1 0h2m1 0h1m2 0h3m1 0h1m1 0h1m1 0h1"/></svg>
+<figcaption>امسح الرمز لمشاهدة الحلقة</figcaption></figure></header>
+<div class="tt"><small>أحكام الصلاة · الحلقة الأولى</small><h1>شروط الصلاة</h1><svg class="orn" viewBox="0 0 320 40" aria-hidden="true"><defs><linearGradient id="orng" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="0"><stop offset="0" style="stop-color:var(--a);stop-opacity:0"/><stop offset=".5" style="stop-color:var(--a);stop-opacity:.9"/><stop offset="1" style="stop-color:var(--a);stop-opacity:0"/></linearGradient></defs><path d="M10 26H132M188 26H310" stroke="url(#orng)" stroke-width="2" stroke-linecap="round"/><path d="M142 32V20Q160 2 178 20V32" fill="none" stroke="var(--a)" stroke-width="2.4" stroke-linejoin="round"/><rect x="155.5" y="18" width="9" height="11" rx="2.5" fill="#fff" stroke="var(--a)" stroke-width="1.8"/><circle cx="136" cy="26" r="2.2" fill="var(--a)"/><circle cx="184" cy="26" r="2.2" fill="var(--a)"/></svg></div>
+<ol class="ky"><li><b class="n">١</b><div><p class="kq">كم شروط الصلاة؟</p><p class="ka"><span class="l">د</span>تسعة</p><p class="kx">عدّها الشيخ ابن باز تسعة شروط في «الدروس المهمة».</p></div></li><li><b class="n">٢</b><div><p class="kq">ما معنى أن الشيء شرط للصلاة؟</p><p class="ka"><span class="l">ج</span>لا تصح الصلاة إلا به</p><p class="kx">الشروط هي التي لا تصح الصلاة إلا بها.</p></div></li><li><b class="n">٣</b><div><p class="kq">متى نتأكد من الشروط؟</p><p class="ka"><span class="l">أ</span>قبل التكبير ونحافظ عليها حتى التسليم</p><p class="kx">تأكد منها قبل أن تكبّر، وحافظ عليها حتى تسلّم.</p></div></li><li><b class="n">٤</b><div><p class="kq">أيّها من شروط الصلاة؟</p><p class="ka"><span class="l">أ</span>استقبال القبلة</p><p class="kx">استقبال القبلة شرط، أما الطمأنينة فركن، والتشهد الأول واجب.</p></div></li><li><b class="n">٥</b><div><p class="kq">بماذا يكون رفع الحدث؟</p><p class="ka"><span class="l">ب</span>بالوضوء أو الغسل</p><p class="kx">يُرفع الحدث الأصغر بالوضوء، والأكبر بالغسل، ويقوم التيمم مقامهما عند فقد الماء أو العجز عن استعماله.</p></div></li><li><b class="n">٦</b><div><p class="kq">من أين تكون إزالة النجاسة؟</p><p class="ka"><span class="l">ج</span>من البدن والثوب والمكان</p><p class="kx">تُزال النجاسة من البدن والثوب والمكان الذي يصلي فيه.</p></div></li><li><b class="n">٧</b><div><p class="kq">أين محل النية؟</p><p class="ka"><span class="l">أ</span>القلب</p><p class="kx">النية محلها القلب.</p></div></li><li><b class="n">٨</b><div><p class="kq">ماذا فعل أهل قباء لما جاءهم الخبر وهم في صلاة الصبح؟</p><p class="ka"><span class="l">ج</span>استداروا إلى الكعبة وهم في صلاتهم</p><p class="kx">استداروا إلى الكعبة وهم في صلاتهم، والقصة في صحيح البخاري.</p></div></li><li><b class="n">٩</b><div><p class="kq">إلى أين كانوا يستقبلون قبل الكعبة؟</p><p class="ka"><span class="l">أ</span>بيت المقدس</p><p class="kx">كانوا يستقبلون بيت المقدس، ثم أُمروا باستقبال الكعبة.</p></div></li><li><b class="n">١٠</b><div><p class="kq">أيّها ليس من شروط الصلاة؟</p><p class="ka"><span class="l">ب</span>قراءة الفاتحة</p><p class="kx">قراءة الفاتحة ركن من أركان الصلاة، لا شرط.</p></div></li></ol>
+<footer class="ft">إعداد: حميد بن علي هزازي · hameed9507.github.io/arihna/shurut/</footer></section>
+<script>(function(){var s=document.getElementById('sum');function nos(){document.body.classList.toggle('nosum',!s.checked);}s.addEventListener('change',nos);nos();
+document.querySelectorAll('[data-p]').forEach(function(b){b.addEventListener('click',function(){document.body.classList.remove('p-stu','p-key');document.body.classList.add('p-'+b.dataset.p);var go=function(){setTimeout(function(){window.print();},60);};if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);else go();});});
+addEventListener('afterprint',function(){document.body.classList.remove('p-stu','p-key');});})();</script>
+</body>
+</html>

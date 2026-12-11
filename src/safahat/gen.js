@@ -218,13 +218,33 @@ const relHtml = (id, si) => {
   return `   <section class="zrel" aria-label="حلقات ذات صلة"><h3 class="zrelh"><i></i>حلقات ذات صلة</h3><div class="zrelg">${L.map(x => `<a class="zrc" href="${href(x)}" style="--c:${x.e.accent}"><b>${AD(x.e.n)}</b><span><small>${x.si ? 'أحكام الطهارة' : 'أحكام الصلاة'} · الحلقة ${ORDW[x.e.n - 1]}</small><strong>${saw(x.e.title)}</strong>${x.e.ask ? `<em>${saw(x.e.ask)}</em>` : ''}</span>${AR_L}</a>`).join('')}</div></section>\n`;
 };
 
+// ===== النقطة ١١: بطاقة الفرق بين الركن والواجب والسنة =====
+const FARQ = require(path.join(ROOT, 'src/ziyada/farq.js'));
+FARQ.on.concat(FARQ.cols.map(c => c.ep)).forEach(x => { if (!ALL[x]) throw new Error('farq: no episode ' + x); });
+// لون داكن مقروء من لون الحلقة (تباين ٤٫٦ على الأقل مع الأبيض)، للنص الملون وللطباعة
+const DARK = hex => {
+  const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+  const L = a => { const l = a.map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * l[0] + .7152 * l[1] + .0722 * l[2]; };
+  let k = 1, d = c;
+  while ((1.05) / (L(d) + .05) < 4.6 && k > .2) { k -= .02; d = c.map(v => Math.round(v * k)); }
+  return '#' + d.map(v => v.toString(16).padStart(2, '0')).join('');
+};
+const farqHtml = (id, si) => {
+  if (FARQ.on.indexOf(id) < 0) return '';
+  const col = c => { const x = ALL[c.ep].e; return `<div class="zfc" style="--c:${x.accent};--cd:${DARK(x.accent)}"><h4>${c.ep === id ? `<span>${c.name}</span>` : `<a href="../${c.ep}/">${c.name}<small>حلقة ${saw(x.title)}</small></a>`}</h4>${FARQ.rows.map((r, k) => `<div class="zr"><b>${r}</b><span>${saw(c.cells[k])}</span></div>`).join('')}</div>`; };
+  return `   <section class="zfarq" aria-label="${FARQ.title}"><h3 class="zrelh"><i></i>${FARQ.title}</h3><p class="zfsub">${saw(FARQ.sub)}</p><div class="zfg">${FARQ.cols.map(col).join('')}</div><p class="zfn"><b>تنبيه للمأموم</b>${saw(FARQ.note)}</p><div class="zfr"><b>${FARQ.ruleTitle}</b><p>${saw(FARQ.ruleIntro)}</p><q>${saw(FARQ.rule)}</q><small>${FARQ.ruleBy}</small></div></section>\n`;
+};
+// ===== النقطة ١٢: ورقة العمل =====
+const WARAQA = require(path.join(ROOT, 'src/ziyada/waraqa.js'));
+const PRN = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>';
+
 const sxHead = `<!--bahth--><style>\n${SXCSS}</style><!--/bahth-->\n`;
 const sxTail = rel => `<!--bahth--><script src="${rel}bahth.js?v=${SXV}"></script><!--/bahth-->\n`;
 
 let built = 0;
 for (const [si, S] of SECTIONS.entries()) {
   const html = unB(fs.readFileSync(path.join(ROOT, S.src), 'utf8'));
-  const EPS = grab(html, 'EPS');
+  const EPS = grab(html, 'EPS'), QZ = grab(html, 'QUIZ');
   const ready = EPS.filter(e => e.ready);
   const outBase = MODE === 'trial' ? path.join(ROOT, 'tajriba', S.sub) : path.join(ROOT, S.sub);
   const pageUrlBase = (MODE === 'trial' ? SITE + 'tajriba/' : SITE) + S.sub;
@@ -291,7 +311,7 @@ document.querySelectorAll('[data-drw]').forEach(function(b){b.addEventListener('
     // ===== ما في هذه الحلقة (مطوية) وزر تصفح الحلقات =====
     const items = (e.items || []).map((x, k) => `<li><b>${AD(k + 1)}</b><span>${saw(x)}</span></li>`).join('');
     const fold = `   <details class="pfold"><summary><i></i>ما في هذه الحلقة${e.count ? ` <small>(${esc(e.count)})</small>` : ''}${CHEV}</summary><ol>${items}</ol></details>
-` + '<!--ziyada-->\n' + relHtml(e.id, si) + '<!--/ziyada-->\n' + `   <button class="pbrowse" type="button" data-drw aria-controls="drw">${GRID}${S.browse}</button>
+` + '<!--ziyada-->\n' + farqHtml(e.id, si) + relHtml(e.id, si) + '<!--/ziyada-->\n' + `   <button class="pbrowse" type="button" data-drw aria-controls="drw">${GRID}${S.browse}</button>
 `;
     const k1 = h.indexOf('   <div class="eshare">'); if (k1 < 0) throw new Error('eshare');
     const k2 = h.indexOf('\n', k1) + 1;
@@ -311,8 +331,15 @@ document.querySelectorAll('[data-drw]').forEach(function(b){b.addEventListener('
     // لا تُضاف علامة # إلى رابط الحلقة عند فتحها
     h = must(h, "if(location.hash!=='#'+e.id&&(autoplay||location.hash)){", "if(false){");
 
+    h = must(h, '<span>تنزيل الحلقة</span></a></div>', `<span>تنزيل الحلقة</span></a><a id="waraqa" href="waraqa/">${PRN}<span>ورقة عمل للطباعة</span></a></div>`);
     h = ziyada(h);
     const dir = path.join(outBase, e.id);
+    if (QZ[e.id]) {
+      const qf = path.join(ROOT, 'src/ziyada/qr', e.id + '.svg');
+      if (!fs.existsSync(qf)) throw new Error('waraqa: QR missing for ' + e.id + ' (run src/ziyada/qr.js)');
+      fs.mkdirSync(path.join(dir, 'waraqa'), { recursive: true });
+      fs.writeFileSync(path.join(dir, 'waraqa', 'index.html'), WARAQA({ e, quiz: QZ[e.id], brand: S.brand, epLabel: (si ? 'أحكام الطهارة' : 'أحكام الصلاة') + ' · الحلقة ' + ORDW[e.n - 1], url: liveUrlBase + e.id + '/', back: '../', qr: fs.readFileSync(qf, 'utf8'), glue, dark: DARK(e.accent), orn: ORN.replace(/var\(--accent\)/g, 'var(--a)').replace('#FFE7A8', '#fff') }));
+    }
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'index.html'), h);
     manifest.push({ id: e.id, n: e.n, title: t, ask: e.ask || '', accent: e.accent, poster: path.join(ROOT, S.sub, e.poster.split('?')[0]), out: path.join(dir, 'og.jpg'), section: S.sub ? 'tahara' : 'salah' });

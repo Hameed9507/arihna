@@ -485,6 +485,30 @@ header.band>.sxo{font-size:12.5px}
 .sx-i{position:relative}
 .sx-sh{display:inline-flex;align-items:center;gap:6px;margin-top:6px;border:1.5px solid color-mix(in srgb,var(--c) 38%,#d8cbbb);background:transparent;color:var(--cb,var(--c));border-radius:999px;padding:4px 12px 4px 10px;min-height:34px;font:700 13.5px Tajawal;cursor:pointer}
 .sx-sh svg{width:14px;height:14px}
+/* ١١ بطاقة الفرق بين الركن والواجب والسنة */
+.zfarq{margin:22px 0 0;text-align:start}
+.zfsub{margin:-4px 2px 10px;font:700 13.5px/1.6 Tajawal;color:var(--soft);text-wrap:balance}
+.zfg{display:grid;grid-template-columns:1fr;gap:10px}
+.zfc{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:16px;padding:10px 14px 10px}
+.zfc h4{margin:0 0 4px;font:700 24px/1.25 Amiri,serif;color:light-dark(var(--cd),color-mix(in srgb,var(--c) 55%,#fff))}
+.zfc h4 a{color:inherit;text-decoration:none;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.zfc h4 small{font:700 12.5px Tajawal;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
+.zr{display:grid;grid-template-columns:6.4em 1fr;gap:10px;align-items:baseline;padding:6px 0;border-top:1px dashed var(--line)}
+.zr b{font:900 13.5px Tajawal;color:light-dark(var(--cd),color-mix(in srgb,var(--c) 55%,#fff))}
+.zr span{font:700 15.5px/1.6 Tajawal;color:var(--ink);text-wrap:pretty}
+.zfn{margin:10px 0 0;background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--accent);border-radius:14px;padding:9px 14px;font:700 15px/1.7 Tajawal;color:var(--ink);text-wrap:pretty}
+.zfn b{display:block;font:900 13.5px Tajawal;color:var(--btn,var(--accent))}
+.zfr{margin:10px 0 0;background:var(--bg2);border-inline-start:5px solid var(--accent);border-radius:14px;padding:10px 14px}
+.zfr b{display:block;font:900 16px Tajawal;color:var(--ink)}
+.zfr p{margin:2px 0 4px;font:700 14px/1.6 Tajawal;color:var(--soft)}
+.zfr q{display:block;font:700 15.5px/1.8 Tajawal;color:var(--ink);quotes:"«" "»";text-wrap:pretty}
+.zfr small{display:block;font:700 12.5px Tajawal;color:var(--soft);margin-top:4px}
+@media(min-width:701px){
+ .zfarq{max-width:760px}
+ .zfg{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,auto);column-gap:10px;row-gap:0}
+ .zfc{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}
+ .zr{grid-template-columns:1fr;gap:2px;align-content:start}
+}
 </style><!--/ziyada-->
 </head>
 <body>
@@ -519,7 +543,7 @@ header.band>.sxo{font-size:12.5px}
    </div>
    <p class="src" id="src"></p>
    <div class="esteps"><button class="btn rev" id="revbtn" type="button"><span class="num">٢</span><span id="revtxt">راجع الحلقة</span><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/><path d="M8 3.5V2M12 3.5V2M16 3.5V2"/></svg></button><button class="btn quiz" id="quizbtn" type="button"><span class="num">٣</span><span id="quiztxt">اختبر نفسك</span><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H7A2.5 2.5 0 0 0 4.5 6v12A2.5 2.5 0 0 0 7 20.5h7.5"/><path d="M8 9h6M8 12.5h3"/><path d="M7.8 16.2l1.3 1.3 2.4-2.6"/><path d="M19.6 7.4l-6.3 6.3-.6 2.6 2.6-.6 6.3-6.3a1.4 1.4 0 0 0-2-2z"/></svg></button></div>
-   <div class="eshare"><button id="shareep" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.7l6.8-4M8.6 13.3l6.8 4" stroke="currentColor" stroke-width="2"/></svg><span>شارك الحلقة</span></button><button id="copyep" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 8V5.5A2.5 2.5 0 0 0 13.5 3h-7A2.5 2.5 0 0 0 4 5.5v9A2.5 2.5 0 0 0 6.5 17H8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>نسخ الرابط</span></button><a id="dlep" href="#" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.5 10L12 15.5 17.5 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 18.5V20a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>تنزيل الحلقة</span></a></div>
+   <div class="eshare"><button id="shareep" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.7l6.8-4M8.6 13.3l6.8 4" stroke="currentColor" stroke-width="2"/></svg><span>شارك الحلقة</span></button><button id="copyep" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 8V5.5A2.5 2.5 0 0 0 13.5 3h-7A2.5 2.5 0 0 0 4 5.5v9A2.5 2.5 0 0 0 6.5 17H8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>نسخ الرابط</span></button><a id="dlep" href="#" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.5 10L12 15.5 17.5 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 18.5V20a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>تنزيل الحلقة</span></a><a id="waraqa" href="waraqa/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg><span>ورقة عمل للطباعة</span></a></div>
    <details class="pfold"><summary><i></i>ما في هذه الحلقة <small>(ثلاثة أوقات)</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ol><li><b>١</b><span>عند الفجر: إذا طلع الفجر فاقتصر قبل الفريضة على ركعتي سنة الفجر، وبعد صلاة الفجر لا تتطوع بصلاة لا سبب لها حتى ترتفع الشمس قيد رمح، أي بعد الشروق بنحو ربع ساعة إلى ثلث ساعة</span></li><li><b>٢</b><span>قبيل الظهر: حين تكون الشمس في وسط السماء، قبيل دخول وقت الظهر بنحو عشر دقائق، حتى تميل إلى جهة الغرب</span></li><li><b>٣</b><span>بعد صلاة العصر: من حين تصلي العصر حتى يغيب قرص الشمس كاملًا</span></li></ol></details>
 <!--ziyada-->
    <section class="zrel" aria-label="حلقات ذات صلة"><h3 class="zrelh"><i></i>حلقات ذات صلة</h3><div class="zrelg"><a class="zrc" href="../qada/" style="--c:#CF6478"><b>١٤</b><span><small>أحكام الصلاة · الحلقة الرابعة عشرة</small><strong>قضاء الصلاة الفائتة</strong><em>فاتتك صلاة الفجر رغم المنبه، واستيقظت بعد طلوع الشمس، فماذا تفعل؟</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="zrc" href="../qiyam/" style="--c:#B8901A"><b>١٦</b><span><small>أحكام الصلاة · الحلقة السادسة عشرة</small><strong>قيام الليل</strong><em>طال ليل الشتاء، فهل توتر قبل أن تنام أم تؤخر وترك إلى آخر الليل؟</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></section>
