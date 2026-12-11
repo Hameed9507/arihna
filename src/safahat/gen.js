@@ -65,7 +65,8 @@ header.band,#list,.howwrap,.info .titlerow{display:none!important}
 .phead h1{font:700 clamp(38px,6vw,58px)/1.2 Amiri,serif;margin:0;text-wrap:balance}
 .pask{margin:14px auto 0;max-width:460px;background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--accent);border-radius:14px;padding:10px 16px;font:700 17px/1.65 Tajawal;text-wrap:balance}
 #watch{padding-top:18px;padding-bottom:14px}
-footer{padding-top:14px}
+footer{padding-top:14px;padding-bottom:22px}
+.orn{display:block;width:min(78%,300px);height:auto;margin:6px auto 0}
 @media(max-width:700px){
 .phead .titlerow{display:grid;grid-template-columns:44px 1fr 44px;grid-template-areas:"pv no nx" "tt tt tt";align-items:center;gap:4px 8px}
 .phead .tt{display:contents}
@@ -151,6 +152,8 @@ for (const S of SECTIONS) {
 
     // سطر «تُضاف الحلقات الجديدة…» يخص الصفحة الرئيسية، فلا يظهر في صفحة الحلقة
     h = must(h, 'تُضاف الحلقات الجديدة إلى هذه الصفحة تباعًا، والرابط لا يتغير.</footer>', '</footer>');
+    // زخرفة القوس تحت الاسم، بلون الحلقة
+    h = must(h, '<div class="credit">إعداد: حميد بن علي هزازي</div>', '<div class="credit">إعداد: حميد بن علي هزازي</div><svg class="orn" viewBox="0 0 320 40" aria-hidden="true"><defs><linearGradient id="orng" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="0"><stop offset="0" style="stop-color:var(--accent);stop-opacity:0"/><stop offset=".5" style="stop-color:var(--accent);stop-opacity:.9"/><stop offset="1" style="stop-color:var(--accent);stop-opacity:0"/></linearGradient></defs><path d="M10 26H132M188 26H310" stroke="url(#orng)" stroke-width="2" stroke-linecap="round"/><path d="M142 32V20Q160 2 178 20V32" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/><rect x="155.5" y="18" width="9" height="11" rx="2.5" fill="#FFE7A8" stroke="var(--accent)" stroke-width="1.8"/><circle cx="136" cy="26" r="2.2" fill="var(--accent)"/><circle cx="184" cy="26" r="2.2" fill="var(--accent)"/></svg>');
 
     // ===== ما في هذه الحلقة (مطوية) وزر تصفح الحلقات =====
     const items = (e.items || []).map((x, k) => `<li><b>${AD(k + 1)}</b><span>${saw(x)}</span></li>`).join('');
