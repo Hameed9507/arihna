@@ -453,6 +453,39 @@ header.band>.sxo{font-size:12.5px}
 .sx-clr svg{width:15px;height:15px}
 @media(max-width:359px){.pbar .pbrand:has(+.pacts) small{display:none}}
 </style><!--/bahth-->
+<!--ziyada--><style>
+/* ===== إضافات النقاط ٤ و٥ و٦ و١٣ (src/ziyada) ===== */
+/* ٤ زر «شارك هذه المسألة» في نهاية كل بند من المراجعة: هادئ بلون الحلقة */
+.zsh{flex:none;width:32px;height:32px;margin-inline-start:2px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--qa) 22%,var(--line));background:var(--card);color:var(--qa);display:grid;place-items:center;cursor:pointer;padding:0;opacity:.85;-webkit-tap-highlight-color:transparent}
+.zsh svg{width:15px;height:15px}
+.zsh:hover,.zsh:focus-visible{opacity:1;background:color-mix(in srgb,var(--qa) 12%,var(--card))}
+.zsh:active{transform:scale(.92)}
+.rvlist li.zhit,.rvnotes li.zhit{box-shadow:0 0 0 3px var(--qa);background:color-mix(in srgb,var(--qa) 12%,var(--card));animation:zpulse 1.2s ease-in-out .5s 2}
+@keyframes zpulse{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--qa) 30%,transparent)}}
+/* ٥ عدد الأسئلة داخل زر «أعد ما أخطأت فيه» */
+.btn small.zn{font:700 14px Tajawal;opacity:.85;margin-inline-start:4px}
+/* ٦ اسم الحلقة القادمة إن لم تُنشر بعد */
+.zsoon{margin:0 0 12px!important;font:700 15px/1.6 Tajawal;color:var(--soft)}
+.zsoon b{color:var(--qa);font-weight:900}
+/* ١٣ حلقتان ذات صلة (صفحة الحلقة) */
+.zrel{margin:22px 0 0;text-align:start}
+.zrelh{display:flex;align-items:center;gap:8px;margin:0 2px 10px;font:900 18px Tajawal;color:var(--ink)}
+.zrelh i{width:7px;height:22px;border-radius:4px;background:var(--accent);flex:none}
+.zrelg{display:grid;grid-template-columns:1fr;gap:10px}
+.zrc{position:relative;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-inline-start:6px solid var(--c);border-radius:16px;padding:12px 12px 12px 10px;text-decoration:none;color:var(--ink);min-height:72px}
+.zrc>b{flex:none;width:38px;height:38px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:900 16px Tajawal}
+.zrc>span{flex:1;min-width:0}
+.zrc small{display:block;font:900 12px Tajawal;color:var(--c)}
+.zrc strong{display:block;font:700 20px/1.3 Amiri,serif;text-wrap:balance}
+.zrc em{display:block;font:700 13.5px/1.55 Tajawal;font-style:normal;color:var(--soft);margin-top:2px;text-wrap:pretty}
+.zrc>svg{flex:none;width:20px;height:20px;color:var(--c)}
+.zrc:active{transform:scale(.99)}
+@media(min-width:701px){.zrel{max-width:560px}}
+/* ٤ في نتائج البحث */
+.sx-i{position:relative}
+.sx-sh{display:inline-flex;align-items:center;gap:6px;margin-top:6px;border:1.5px solid color-mix(in srgb,var(--c) 38%,#d8cbbb);background:transparent;color:var(--cb,var(--c));border-radius:999px;padding:4px 12px 4px 10px;min-height:34px;font:700 13.5px Tajawal;cursor:pointer}
+.sx-sh svg{width:14px;height:14px}
+</style><!--/ziyada-->
 </head>
 <body>
 <header class="band" style="padding-bottom:0;padding-top:10px">
@@ -489,6 +522,9 @@ header.band>.sxo{font-size:12.5px}
    <div class="esteps"><button class="btn rev" id="revbtn" type="button"><span class="num">٢</span><span id="revtxt">راجع الحلقة</span><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/><path d="M8 3.5V2M12 3.5V2M16 3.5V2"/></svg></button><button class="btn quiz" id="quizbtn" type="button"><span class="num">٣</span><span id="quiztxt">اختبر نفسك</span><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H7A2.5 2.5 0 0 0 4.5 6v12A2.5 2.5 0 0 0 7 20.5h7.5"/><path d="M8 9h6M8 12.5h3"/><path d="M7.8 16.2l1.3 1.3 2.4-2.6"/><path d="M19.6 7.4l-6.3 6.3-.6 2.6 2.6-.6 6.3-6.3a1.4 1.4 0 0 0-2-2z"/></svg></button></div>
    <div class="eshare"><button id="shareep" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.7l6.8-4M8.6 13.3l6.8 4" stroke="currentColor" stroke-width="2"/></svg><span>شارك الحلقة</span></button><button id="copyep" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 8V5.5A2.5 2.5 0 0 0 13.5 3h-7A2.5 2.5 0 0 0 4 5.5v9A2.5 2.5 0 0 0 6.5 17H8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>نسخ الرابط</span></button><a id="dlep" href="#" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.5 10L12 15.5 17.5 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 18.5V20a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>تنزيل الحلقة</span></a></div>
    <details class="pfold"><summary><i></i>ما في هذه الحلقة <small>(ستة فروض)</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ol><li><b>١</b><span>غسل الوجه، ومنه المضمضة والاستنشاق. قال الشيخ ابن باز: «فلا يصح غسل الوجه إلا بالمضمضة والاستنشاق ولو مرة واحدة»</span></li><li><b>٢</b><span>غسل اليدين مع المرفقين</span></li><li><b>٣</b><span>مسح الرأس كله، ومنه الأذنان، مرة واحدة، كما أفتى الشيخ ابن باز</span></li><li><b>٤</b><span>غسل الرجلين مع الكعبين</span></li><li><b>٥</b><span>الترتيب: الوجه، ثم اليدان، ثم الرأس، ثم الرجلان، كما في الآية</span></li><li><b>٦</b><span>الموالاة: أن تتابع بين أعضاء الوضوء دون فاصل طويل</span></li></ol></details>
+<!--ziyada-->
+   <section class="zrel" aria-label="حلقات ذات صلة"><h3 class="zrelh"><i></i>حلقات ذات صلة</h3><div class="zrelg"><a class="zrc" href="../sifat-wudu/" style="--c:#0063E6"><b>٣</b><span><small>أحكام الطهارة · الحلقة الثالثة</small><strong>صفة الوضوء</strong><em>تتوضأ على عجل قبل الإقامة، فهل وضوؤك مثل وضوء النبي <span class="saw">ﷺ</span>؟</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="zrc" href="../shurut-wudu/" style="--c:#0063E6"><b>١</b><span><small>أحكام الطهارة · الحلقة الأولى</small><strong>شروط الوضوء</strong><em>قد تتوضأ وضوءًا يبدو كاملًا ولا يصح وضوؤك، فما شروط الوضوء؟</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></section>
+<!--/ziyada-->
    <button class="pbrowse" type="button" data-drw aria-controls="drw"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>تصفّح حلقات أحكام الطهارة كلها</button>
   </div>
  </div>
@@ -837,7 +873,7 @@ function answer(k,btn,bs){
  $('qnext').addEventListener('click',()=>{if(last)result();else{QS.i++;renderQ();}});
  setTimeout(()=>{const n=$('qnext');if(n){n.focus({preventScroll:true});n.scrollIntoView({block:'nearest',behavior:'smooth'});}},ok?250:450);
 }
-function result(){
+function result(){/*z*/if(QS.sub){zSubRes();return;}/*/z*/
  const n=QS.qs.length, s=QS.score, C=2*Math.PI*78;
  QS.i=n; dots();
  const msg=s===n?['ما شاء الله، أحسنت','أجبت عن الأسئلة كلها إجابة صحيحة، فثبّت ما تعلّمته بالعمل في صلاتك']
@@ -845,7 +881,7 @@ function result(){
   :['بداية طيبة','شاهد الحلقة مرة أخرى، ثم أعد الاختبار'];
  const i=ready.indexOf(QS.e), nx=ready[i+1];
  $('qbody').innerHTML=`<div class="qres"><div class="ring"><svg viewBox="0 0 180 180"><circle class="bgc" cx="90" cy="90" r="78"/><circle class="fg" id="qring" cx="90" cy="90" r="78" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><div class="sc"><span id="qcount">${AD(0)}</span><small>من ${AD(n)}</small></div></div><h4>${msg[0]}</h4><p>${msg[1]}</p><div class="nav">${s<n?'<button class="btn" type="button" id="qmiss">راجع أخطاءك</button>':''}${nx?`<button class="btn${s<n?' outline':''}" type="button" id="qgo">شاهد الحلقة التالية · ${nx.title}</button>`:''}<button class="btn${s<n||nx?' ghost':''}" type="button" id="qagain">أعد الاختبار</button><button class="btn ghost" type="button" id="qwatch">${nx?'أعد مشاهدة الحلقة':'شاهد الحلقة'}</button></div></div>`;
- requestAnimationFrame(()=>requestAnimationFrame(()=>{$('qring').style.strokeDashoffset=C*(1-s/n);}));
+ /*z*/zSoon(nx);/*/z*/requestAnimationFrame(()=>requestAnimationFrame(()=>{$('qring').style.strokeDashoffset=C*(1-s/n);}));
  const t0=performance.now(), dur=1300;
  (function tick(t){const p=Math.min(1,(t-t0)/dur);$('qcount').textContent=AD(Math.round(s*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(tick);else if(s===n)burst($('qring'),true);})(t0);
  $('qagain').addEventListener('click',()=>openQuiz(QS.e.id));
@@ -865,7 +901,7 @@ function showMisses(){
  const nx=ready[ready.indexOf(QS.e)+1];
  $('qbody').innerHTML=`<div class="qmiss"><h4>الأسئلة التي فاتتك</h4>${miss.map(q=>`<div class="mi"><b>${fmt(q.q)}</b><p class="ma">الصواب: ${fmt(q.o[0])}</p><p>${fmt(q.x)}</p></div>`).join('')}<div class="nav">${nx?`<button class="btn" type="button" id="qgo2">شاهد الحلقة التالية · ${nx.title}</button>`:''}<button class="btn${nx?' ghost':''}" type="button" id="qagain2">أعد الاختبار</button><button class="btn ghost" type="button" id="qwatch2">${nx?'أعد مشاهدة الحلقة':'شاهد الحلقة'}</button></div></div>`;
  $('qbox').scrollTop=0;
- $('qagain2').addEventListener('click',()=>openQuiz(QS.e.id));
+ $('qagain2').addEventListener('click',()=>openQuiz(QS.e.id));/*z*/zMiss();/*/z*/
  $('qwatch2').addEventListener('click',watchAgain);
  if($('qgo2'))$('qgo2').addEventListener('click',()=>watchNext(nx));
  $('qbox').focus({preventScroll:true});
@@ -887,7 +923,7 @@ function openReview(id){
  $('rvtitle').style.fontSize=e.title.length>13?'24px':'30px';$('rvtitle').innerHTML=`<small>${QUIZ[e.id]?'مراجعة قبل الاختبار':'مراجعة الحلقة'}</small><span class="rvt">${e.title}<i class="rvarrow" aria-hidden="true"><svg viewBox="0 0 40 24"><path d="M6 6l14 12L34 6" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span>`;
  $('rvbody').innerHTML=`${e.head?`<p class="rvhead">${e.head}</p>`:''}<ol class="rvlist">${e.items.map((t,i)=>`<li style="--i:${i}"><span>${NUM[i]}</span><div>${fmt(glue(t))}</div></li>`).join('')}</ol><div class="rvnotes"><b>تذكّر</b><ul>${e.notes.map(noteLi).join('')}</ul></div>${QUIZ[e.id]?`<p class="rvgo"><button class="btn" type="button" id="rvgo">ابدأ الاختبار</button></p>`:''}`;
  $('rv').classList.add('on'); document.body.style.overflow='hidden'; $('rvbox').scrollTop=0;{const bx=$('rvbox');if(!bx.dataset.arw){bx.dataset.arw=1;bx.addEventListener('scroll',()=>{const ar=bx.querySelector('.rvarrow');if(ar)ar.classList.toggle('gone',bx.scrollTop>24)},{passive:true})}}
- ovEnter(e.id+'-review');
+ /*z*/zRev(e);/*/z*/ovEnter(e.id+'-review');
  if($('rvgo'))$('rvgo').addEventListener('click',()=>{closeReview(true);openQuiz(e.id);});
  setTimeout(()=>$('rvbox').focus({preventScroll:true}),60);
 }
@@ -903,7 +939,62 @@ $('endrev').addEventListener('click',()=>openReview(cur.id));
 $('rvclose').addEventListener('click',()=>closeReview());
 $('rv').addEventListener('click',ev=>{if(ev.target===$('rv'))closeReview();});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('rv').classList.contains('on'))closeReview();});
-if(H0.endsWith('-review'))openReview(H0.slice(0,-7));
+if(H0.endsWith('-review'))openReview(H0.slice(0,-7));/*z*/
+// ===== إضافات النقاط ٤ و٥ و٦ (src/ziyada) =====
+// يُدرج المولّد هذا داخل سكربت الصفحة نفسه، فيستعمل دوالها (doShare وrenderQ وshowMisses…) دون تغييرها.
+const ZSH='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.7l6.8-4M8.6 13.3l6.8 4" stroke="currentColor" stroke-width="2"/></svg>';
+const zQW=n=>n===1?'سؤال واحد':n===2?'سؤالان':n<=10?AD(n)+' أسئلة':AD(n)+' سؤالًا';
+// ٤ شارك هذه المسألة: النص المعتمد كما هو، ثم رابط الحلقة إلى موضع البند
+const zMsg=(e,t,key)=>'من حلقة «'+e.title+'» في سلسلة «أرِحنا بها»:\n\n'+t+'\n\nالتفصيل ومصدره في الحلقة:\n'+epUrl(e)+'#'+key;
+function zRev(e){
+ const add=(li,t,key)=>{if(!li||!t||li.querySelector('.zsh'))return;const b=document.createElement('button');b.type='button';b.className='zsh';b.setAttribute('aria-label','شارك هذه المسألة');b.innerHTML=ZSH;
+  b.addEventListener('click',ev=>{ev.stopPropagation();doShare(zMsg(e,t,key));GC('musharaka/'+e.id+'/'+key,'مشاركة مسألة: '+e.title);});li.appendChild(b);};
+ $('rvbody').querySelectorAll('.rvlist>li').forEach((li,i)=>add(li,e.items[i],'b'+(i+1)));
+ $('rvbody').querySelectorAll('.rvnotes li').forEach((li,i)=>add(li,(e.notes||[])[i],'t'+(i+1)));
+}
+// فتح الحلقة على بند بعينه (#b3 بند، #t2 تذكّر): تُفتح المراجعة ويُبرز البند
+function zHit(kind,i){
+ const li=$('rvbody').querySelectorAll(kind==='b'?'.rvlist>li':'.rvnotes li')[i-1];if(!li)return;
+ li.classList.add('zhit');setTimeout(()=>li.scrollIntoView({block:'center',behavior:'smooth'}),350);
+}
+// ٥ راجع ما أخطأت فيه: إعادة الأسئلة التي فاتتك وحدها
+function zMiss(){
+ const m=QS.qs.filter((q,k)=>!QS.res[k]);if(!m.length)return;
+ const nav=$('qbody').querySelector('.qmiss .nav');if(!nav)return;
+ const b=document.createElement('button');b.type='button';b.className='btn';b.id='qre';b.innerHTML='أعد ما أخطأت فيه <small class="zn">('+zQW(m.length)+')</small>';
+ b.addEventListener('click',()=>zRetry(m));
+ const g=$('qgo2');if(g)g.classList.add('outline');
+ nav.prepend(b);
+}
+function zRetry(m){
+ const e=QS.e;QS={e,i:0,score:0,res:[],sub:1,qs:m.map(q=>({...q,ord:shuf(q.o.map((_,k)=>k))}))};
+ $('qtitle').innerHTML=`<small>أعد ما أخطأت فيه</small>${e.title}`;
+ GC('iada/'+e.id,'إعادة الأخطاء: '+e.title);
+ renderQ();
+}
+function zSubRes(){
+ const n=QS.qs.length,s=QS.score,C=2*Math.PI*78;QS.i=n;dots();
+ const nx=ready[ready.indexOf(QS.e)+1];
+ const msg=s===n?['ما شاء الله، أحسنت','أجبت الآن عن الأسئلة التي فاتتك كلها إجابة صحيحة']:['أحسنت المحاولة','راجع ما بقي، ثم أعده'];
+ $('qbody').innerHTML=`<div class="qres"><div class="ring"><svg viewBox="0 0 180 180"><circle class="bgc" cx="90" cy="90" r="78"/><circle class="fg" id="qring" cx="90" cy="90" r="78" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><div class="sc"><span id="qcount">${AD(0)}</span><small>من ${AD(n)}</small></div></div><h4>${msg[0]}</h4><p>${msg[1]}</p><div class="nav">${s<n?'<button class="btn" type="button" id="qmiss">راجع أخطاءك</button>':''}${nx?`<button class="btn${s<n?' outline':''}" type="button" id="qgo">شاهد الحلقة التالية · ${nx.title}</button>`:''}<button class="btn${s<n||nx?' ghost':''}" type="button" id="qagain">أعد الاختبار كاملًا</button><button class="btn ghost" type="button" id="qwatch">${nx?'أعد مشاهدة الحلقة':'شاهد الحلقة'}</button></div></div>`;
+ zSoon(nx);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{$('qring').style.strokeDashoffset=C*(1-s/n);}));
+ const t0=performance.now(),dur=1100;
+ (function tick(t){const p=Math.min(1,(t-t0)/dur);$('qcount').textContent=AD(Math.round(s*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(tick);else if(s===n)burst($('qring'),true);})(t0);
+ $('qagain').addEventListener('click',()=>openQuiz(QS.e.id));
+ $('qwatch').addEventListener('click',watchAgain);
+ if($('qmiss'))$('qmiss').addEventListener('click',showMisses);
+ if($('qgo'))$('qgo').addEventListener('click',()=>watchNext(nx));
+ setTimeout(()=>{const f=$('qmiss')||$('qgo')||$('qagain');f.focus({preventScroll:true});},100);
+}
+// ٦ الحلقة التالية: إن لم تُنشر بعد، يُذكر اسمها تحت النتيجة
+function zSoon(nx){
+ if(nx)return;const up=EPS.find(x=>x.n===QS.e.n+1&&!x.ready);if(!up)return;
+ const nav=$('qbody').querySelector('.qres .nav');if(!nav)return;
+ const p=document.createElement('p');p.className='zsoon';p.innerHTML='الحلقة القادمة بإذن الله <b>'+up.title+'</b>';nav.before(p);
+}
+if(typeof PAGE==='string'){const m=H0.match(/^(b|t)(\d+)$/);if(m&&cur.notes){try{history.replaceState(null,'',location.pathname+location.search);}catch(_){}routed=location.hash;openReview(cur.id);zHit(m[1],+m[2]);}}
+/*/z*/
 }
 </script>
 <script>
@@ -916,6 +1007,6 @@ fetch('https://hameed9507.goatcounter.com/counter/' + encodeURIComponent('/arihn
  }).catch(() => {});
 </script>
 <script data-goatcounter="https://hameed9507.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<!--bahth--><script src="../../bahth.js?v=5e5cd5a0"></script><!--/bahth-->
+<!--bahth--><script src="../../bahth.js?v=b9cdba57"></script><!--/bahth-->
 </body>
 </html>

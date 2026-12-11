@@ -158,7 +158,7 @@ const X = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="curre
 // ===== البحث عن الأحكام (src/bahth) =====
 // يُبنى ملف واحد bahth.js فيه نص المراجعة المعتمد للقسمين والعبارات الدارجة، ويُضاف إلى كل صفحة.
 // ما يُضاف إلى الصفحتين الأم يكون بين <!--bahth--> و<!--/bahth-->، ويُحذف قبل توليد صفحات الحلقات.
-const unB = h => h.replace(/<!--(bahth|raisiya)-->[\s\S]*?<!--\/\1-->\n?/g, '');
+const unB = h => h.replace(/<!--(bahth|raisiya|ziyada)-->[\s\S]*?<!--\/\1-->\n?/g, '').replace(/\/\*z\*\/[\s\S]*?\/\*\/z\*\//g, '');
 const ORN = '<svg class="orn" viewBox="0 0 320 40" aria-hidden="true"><defs><linearGradient id="orng" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="0"><stop offset="0" style="stop-color:var(--accent);stop-opacity:0"/><stop offset=".5" style="stop-color:var(--accent);stop-opacity:.9"/><stop offset="1" style="stop-color:var(--accent);stop-opacity:0"/></linearGradient></defs><path d="M10 26H132M188 26H310" stroke="url(#orng)" stroke-width="2" stroke-linecap="round"/><path d="M142 32V20Q160 2 178 20V32" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/><rect x="155.5" y="18" width="9" height="11" rx="2.5" fill="#FFE7A8" stroke="var(--accent)" stroke-width="1.8"/><circle cx="136" cy="26" r="2.2" fill="var(--accent)"/><circle cx="184" cy="26" r="2.2" fill="var(--accent)"/></svg>';
 const LENS = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>';
 const SXBTN = `<button class="sxo" type="button" data-sx aria-expanded="false" aria-controls="sx" aria-label="ابحث عن حكم"><i>${LENS}</i>ابحث</button>`;
@@ -191,6 +191,33 @@ const SXV = (function buildSearch() {
   console.log('bahth.js:', E.length, 'episodes,', P.reduce((a, p) => a + p[0].length, 0), 'phrases');
   return require('crypto').createHash('md5').update(js + SXCSS).digest('hex').slice(0, 8);
 })();
+// ===== إضافات النقاط ٤ و٥ و٦ و١٣ (src/ziyada) =====
+// تُدرج في الصفحتين الأم وصفحات الحلقات إدراجًا فقط: الكود بين /*z*/ و/*/z*/ والشكل بين <!--ziyada--> و<!--/ziyada-->
+const ZJS = fs.readFileSync(path.join(ROOT, 'src/ziyada/client.js'), 'utf8');
+const ZCSS = fs.readFileSync(path.join(ROOT, 'src/ziyada/style.css'), 'utf8');
+if (/\/\*\/z\*\/|<\/script|<!--/.test(ZJS)) throw new Error('ziyada: forbidden sequence in client.js');
+function ziyada(h) {
+  const after = (a, add) => { if (h.split(a).length !== 2) throw new Error('ziyada anchor: ' + a.slice(0, 60)); h = h.replace(a, () => a + '/*z*/' + add + '/*/z*/'); };
+  const before = (a, add) => { if (h.split(a).length !== 2) throw new Error('ziyada anchor: ' + a.slice(0, 60)); h = h.replace(a, () => '/*z*/' + add + '/*/z*/' + a); };
+  before("ovEnter(e.id+'-review');", 'zRev(e);');
+  after("$('qagain2').addEventListener('click',()=>openQuiz(QS.e.id));", 'zMiss();');
+  after('function result(){', 'if(QS.sub){zSubRes();return;}');
+  before("requestAnimationFrame(()=>requestAnimationFrame(()=>{$('qring')", 'zSoon(nx);');
+  after("if(H0.endsWith('-review'))openReview(H0.slice(0,-7));", '\n' + ZJS);
+  h = must(h, '</head>', `<!--ziyada--><style>\n${ZCSS}</style><!--/ziyada-->\n</head>`);
+  return h;
+}
+const SILA = require(path.join(ROOT, 'src/ziyada/sila.js'));
+const ALL = {};
+SECTIONS.forEach((S, si) => grab(unB(fs.readFileSync(path.join(ROOT, S.src), 'utf8')), 'EPS').forEach(e => { ALL[e.id] = { e, si }; }));
+for (const [k, v] of Object.entries(SILA)) { if (!ALL[k]) throw new Error('sila: no episode ' + k); v.forEach(x => { if (!ALL[x]) throw new Error('sila: no episode ' + x); if (x === k) throw new Error('sila: self ' + k); }); }
+const relHtml = (id, si) => {
+  const L = (SILA[id] || []).map(x => ALL[x]).filter(x => x && x.e.ready).slice(0, 2);
+  if (!L.length) return '';
+  const href = x => x.si === si ? `../${x.e.id}/` : (si ? `../../${x.e.id}/` : `../tahara/${x.e.id}/`);
+  return `   <section class="zrel" aria-label="حلقات ذات صلة"><h3 class="zrelh"><i></i>حلقات ذات صلة</h3><div class="zrelg">${L.map(x => `<a class="zrc" href="${href(x)}" style="--c:${x.e.accent}"><b>${AD(x.e.n)}</b><span><small>${x.si ? 'أحكام الطهارة' : 'أحكام الصلاة'} · الحلقة ${ORDW[x.e.n - 1]}</small><strong>${saw(x.e.title)}</strong>${x.e.ask ? `<em>${saw(x.e.ask)}</em>` : ''}</span>${AR_L}</a>`).join('')}</div></section>\n`;
+};
+
 const sxHead = `<!--bahth--><style>\n${SXCSS}</style><!--/bahth-->\n`;
 const sxTail = rel => `<!--bahth--><script src="${rel}bahth.js?v=${SXV}"></script><!--/bahth-->\n`;
 
@@ -264,7 +291,7 @@ document.querySelectorAll('[data-drw]').forEach(function(b){b.addEventListener('
     // ===== ما في هذه الحلقة (مطوية) وزر تصفح الحلقات =====
     const items = (e.items || []).map((x, k) => `<li><b>${AD(k + 1)}</b><span>${saw(x)}</span></li>`).join('');
     const fold = `   <details class="pfold"><summary><i></i>ما في هذه الحلقة${e.count ? ` <small>(${esc(e.count)})</small>` : ''}${CHEV}</summary><ol>${items}</ol></details>
-   <button class="pbrowse" type="button" data-drw aria-controls="drw">${GRID}${S.browse}</button>
+` + '<!--ziyada-->\n' + relHtml(e.id, si) + '<!--/ziyada-->\n' + `   <button class="pbrowse" type="button" data-drw aria-controls="drw">${GRID}${S.browse}</button>
 `;
     const k1 = h.indexOf('   <div class="eshare">'); if (k1 < 0) throw new Error('eshare');
     const k2 = h.indexOf('\n', k1) + 1;
@@ -284,6 +311,7 @@ document.querySelectorAll('[data-drw]').forEach(function(b){b.addEventListener('
     // لا تُضاف علامة # إلى رابط الحلقة عند فتحها
     h = must(h, "if(location.hash!=='#'+e.id&&(autoplay||location.hash)){", "if(false){");
 
+    h = ziyada(h);
     const dir = path.join(outBase, e.id);
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'index.html'), h);
@@ -303,6 +331,7 @@ for (const S of SECTIONS) {
   h = must(h, '</head>', '<!--raisiya--><style>\n.credit{background:linear-gradient(90deg,light-dark(var(--btn,var(--accent)),color-mix(in srgb,var(--accent) 65%,#fff)),light-dark(var(--accent),color-mix(in srgb,var(--accent) 40%,#fff)));-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:.6px light-dark(color-mix(in srgb,var(--btn,var(--accent)) 55%,transparent),color-mix(in srgb,var(--accent) 40%,transparent))}\n.orn{display:block;width:min(78%,300px);height:auto;margin:6px auto 10px}\nfooter{text-wrap:balance}\n</style><!--/raisiya-->\n</head>');
   h = must(h, '<div class="credit">إعداد: حميد بن علي هزازي</div>', '<div class="credit">إعداد: حميد بن علي هزازي</div><!--raisiya-->' + ORN + '<!--/raisiya-->');
   h = must(h, '</body>', sxTail(S.sub ? '../' : '') + '</body>');
+  h = ziyada(h);
   fs.writeFileSync(f, h);
 }
 console.log('pages:', built, 'mode:', MODE);
