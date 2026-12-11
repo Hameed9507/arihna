@@ -13,15 +13,16 @@ function order(id, k, n) {
   return a;
 }
 module.exports = function waraqa({ e, quiz, brand, epLabel, url, back, qr, glue, dark, orn }) {
-  const T = t => esc(glue(t)).replace(/ﷺ/g, '<span class="saw">ﷺ</span>');
+  const T = t => esc(glue(t).replace(/«[^»]{1,32}»/g, m => m.replace(/ /g, '\u00A0'))).replace(/ﷺ/g, '<span class="saw">ﷺ</span>');
+  const opc = q => { const m = Math.max(...q.o.map(x => x.length)); return m <= 16 && q.o.length > 2 ? 'g' + q.o.length : 'w'; };
   const qs = quiz.map((q, k) => ({ q, ord: order(e.id, k, q.o.length) }));
-  const n = qs.length, site = esc(url.replace('https://', ''));
-  const head = sub => `<header class="hd"><div class="br"><b>أرِحنا بها</b><span>${esc(brand)} · ${sub}</span></div><figure class="qr">${qr}<figcaption>امسح الرمز لمشاهدة الحلقة</figcaption></figure></header>
+  const n = qs.length, site = '<bdi dir="ltr" class="url">' + esc(url.replace('https://', '').replace(/\/$/, '')) + '</bdi>';
+  const head = sub => `<header class="hd"><div class="br"><b>أرِحنا بها</b><span>${esc(brand)}</span><span class="sb">${sub}</span></div><figure class="qr">${qr}<figcaption>امسح الرمز لمشاهدة الحلقة</figcaption></figure></header>
 <div class="tt"><small>${esc(epLabel)}</small><h1>${T(e.title)}</h1>${orn}</div>`;
   const stu = `<section class="sheet stu">${head('ورقة عمل')}
-<div class="who"><p><span>الاسم:</span><i></i><span>الفصل:</span><i class="c"></i></p><p><span>التاريخ:</span><i class="c"></i><span>الدرجة:</span><i class="g"></i><span>من ${AD(n)}</span></p></div>
+<div class="who"><p><span>الاسم:</span><i></i><span>الفصل:</span><i class="c"></i></p><p><span>التاريخ:</span><i class="c"></i><span>الدرجة:</span><i class="g"></i><span class="nw">من ${AD(n)}</span></p></div>
 <h2><span class="n1">أولًا: </span>ضع دائرة حول حرف الإجابة الصحيحة</h2>
-<ol class="qs">${qs.map(({ q, ord }, k) => `<li><b class="n">${AD(k + 1)}</b><div><p>${T(q.q)}</p><ul class="op">${ord.map((o, j) => `<li><span class="l">${LET[j]}</span>${T(q.o[o])}</li>`).join('')}</ul></div></li>`).join('')}</ol>
+<ol class="qs">${qs.map(({ q, ord }, k) => `<li><b class="n">${AD(k + 1)}</b><div><p>${T(q.q)}</p><ul class="op ${opc(q)}">${ord.map((o, j) => `<li><span class="l">${LET[j]}</span>${T(q.o[o])}</li>`).join('')}</ul></div></li>`).join('')}</ol>
 <div class="sum">
 <h2>ثانيًا: ملخص الحلقة${e.count ? ` <small>(${esc(e.count)})</small>` : ''}</h2>
 <ol class="it">${(e.items || []).map((t, k) => `<li><b>${AD(k + 1)}</b><span>${T(t)}</span></li>`).join('')}</ol>
@@ -58,7 +59,8 @@ body{margin:0;background:#ECE6DC;color:#111;font:500 13pt/1.7 Tajawal,sans-serif
 @media(max-width:600px){.sheet{padding:7mm 6mm;min-height:0}body{font-size:12.5pt}}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:5px;border-bottom:2px solid var(--a)}
 .br b{display:block;font:700 25pt/1.1 Amiri,serif;color:var(--a)}
-.br span{font:700 11pt Tajawal;color:#333}
+.br span{display:block;font:700 11pt/1.4 Tajawal;color:#333}
+.br .sb{color:var(--a);font-weight:900}
 .qr{margin:0;text-align:center;flex:none}
 .qr svg{width:21mm;height:21mm;display:block;margin:0 auto}
 .qr figcaption{font:700 8pt Tajawal;color:#333;margin-top:2px}
@@ -73,24 +75,27 @@ body{margin:0;background:#ECE6DC;color:#111;font:500 13pt/1.7 Tajawal,sans-serif
 h2{font:900 14pt Tajawal;margin:6px 0 3px;padding:0 0 3px;color:var(--a);border-bottom:1.5px solid var(--a);text-wrap:balance;break-after:avoid}
 h2 small{font-weight:700;color:#333}
 .qs,.ky,.it{list-style:none;margin:0;padding:0}
-.qs>li,.ky>li{display:flex;gap:9px;padding:2px 0;border-bottom:1px solid #D8D8D8;break-inside:avoid}
+.qs>li,.ky>li{display:flex;gap:9px;padding:calc(2px + (var(--qf,13.5) - 13.5) * 2.2px) 0;border-bottom:1px solid #D8D8D8;break-inside:avoid}
 .n{flex:none;width:7mm;height:7mm;border:1.8px solid var(--a);color:var(--a);border-radius:50%;display:grid;place-items:center;font:900 11pt Tajawal;margin-top:2px}
-.qs p{margin:0;font:900 13.5pt/1.45 Tajawal;color:#000;text-wrap:pretty}
-.op{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;column-gap:6mm;row-gap:0}
-.op li{display:flex;gap:1mm;align-items:baseline;font:500 13pt/1.45 Tajawal}
-.l{flex:none;font:900 13pt Tajawal;color:#000;min-width:7mm;text-align:center}
+.qs p{text-wrap:balance;margin:0;font:900 calc(var(--qf,13.5) * 1pt)/1.45 Tajawal;color:#000;text-wrap:pretty}
+.op{list-style:none;margin:0;padding:0;display:grid;column-gap:5mm;row-gap:0}
+.op.w{display:flex;flex-wrap:wrap;column-gap:6mm}.op.g3{grid-template-columns:repeat(3,1fr)}.op.g4{grid-template-columns:repeat(4,1fr)}.op.g1{grid-template-columns:1fr}
+@media screen and (max-width:600px){.op.g3,.op.g4{grid-template-columns:1fr 1fr}.who p{flex-wrap:wrap;row-gap:4px}.who i{min-width:28%}.who .nw{white-space:nowrap}}
+.op li{display:flex;gap:1mm;align-items:baseline;font:500 calc((var(--qf,13.5) - .5) * 1pt)/1.45 Tajawal}
+.l{flex:none;font:900 calc((var(--qf,13.5) - .5) * 1pt) Tajawal;color:#000;min-width:7mm;text-align:center}
 .pb{break-before:page;height:0}
 .it{columns:2;column-gap:9mm}
-.it li{display:flex;gap:6px;break-inside:avoid;padding:1px 0;font:500 12.5pt/1.45 Tajawal;text-wrap:pretty}
+.it li{display:flex;gap:6px;break-inside:avoid;padding:calc(1px + (var(--sf,12.5) - 12.5) * 2px) 0;font:500 calc(var(--sf,12.5) * 1pt)/1.45 Tajawal;text-wrap:pretty}
 .it b{flex:none;min-width:6mm;color:var(--a);font-weight:900}
 .tz{margin-top:6px;border:1.8px solid var(--a);border-radius:3mm;padding:4px 12px 7px;break-inside:avoid}
-.tz h3{margin:0 0 2px;font:700 16pt Amiri,serif;color:var(--a)}
+.tz h3{margin:0 0 2px;font:700 calc((var(--sf,12.5) + 3.5) * 1pt) Amiri,serif;color:var(--a)}
 .tz ul{margin:0;padding-inline-start:18px}
-.tz li{font:500 12.5pt/1.5 Tajawal;text-wrap:pretty}
+.tz li{font:500 calc(var(--sf,12.5) * 1pt)/1.5 Tajawal;text-wrap:pretty}
 .src{text-wrap:pretty;font:500 10.5pt/1.45 Tajawal;color:#333;margin:8px 0 0}
-.ft{margin-top:8px;padding-top:5px;border-top:1px solid #555;font:500 10pt Tajawal;text-align:center;color:#333}
-.kq{margin:0;font:900 11.5pt/1.5 Tajawal}
-.ka{margin:1px 0 0;display:flex;gap:2mm;align-items:baseline;font:900 11.5pt/1.5 Tajawal;color:var(--a)}
+.ft .url{white-space:nowrap;font-family:Tajawal}
+.ft{text-wrap:balance;margin-top:8px;padding-top:5px;border-top:1px solid #555;font:500 10pt Tajawal;text-align:center;color:#333}
+.kq{text-wrap:balance;margin:0;font:900 11.5pt/1.5 Tajawal}
+.ka{text-wrap:balance;margin:1px 0 0;display:flex;gap:2mm;align-items:baseline;font:900 11.5pt/1.5 Tajawal;color:var(--a)}
 .ka .l{color:var(--a)}
 .kx{margin:0;font:500 10pt/1.4 Tajawal;color:#333;text-wrap:pretty}
 .kk{display:flex;flex-wrap:wrap;justify-content:center;gap:0;margin:6px 0 4px;border:1.5px solid var(--a);border-radius:2mm;overflow:hidden}
@@ -101,6 +106,8 @@ h2 small{font-weight:700;color:#333}
 .key .ky>li{padding:2px 0}.key .tt h1{font-size:17pt}.key .qr svg{width:17mm;height:17mm}.key .br b{font-size:21pt}.key .orn{display:none}
 .saw{font-family:Amiri,serif}
 @media(max-width:600px){.it{columns:1}}
+.stu.one .it{columns:1}
+body.mz .sheet{width:186mm!important;padding:0!important;min-height:0!important;margin:0!important;box-shadow:none}body.mz .bar{display:none}
 body.nosum .stu .sum,body.nosum .stu .qr,body.nosum .stu .n1{display:none}.stu .orn{display:none}
 @media screen and (max-width:600px){.bar{position:static}}
 @page{size:A4;margin:11mm 12mm 13mm;@bottom-center{content:"الصفحة " counter(page,arabic-indic) " من " counter(pages,arabic-indic);font:500 9pt Tajawal;color:#333}@top-center{content:"${pageTitle}";font:500 9pt Tajawal;color:#333}}
@@ -111,7 +118,7 @@ body.nosum .stu .sum,body.nosum .stu .qr,body.nosum .stu .n1{display:none}.stu .
  .sheet{width:auto;min-height:0;margin:0;padding:0;box-shadow:none}
  body.p-stu .key,body.p-key .stu{display:none}
  .sheet+.sheet{break-before:page}
- .it{columns:2}
+ .stu:not(.one) .it{columns:2}
  .sum{break-before:page}
 }
 </style>
@@ -120,7 +127,14 @@ body.nosum .stu .sum,body.nosum .stu .qr,body.nosum .stu .n1{display:none}.stu .
 <nav class="bar"><div class="grp"><button class="main" type="button" data-p="stu">${PR}اطبع ورقة الطالب</button><label><input type="checkbox" id="sum" checked>تضمين ملخص الحلقة</label></div><button type="button" data-p="key">${PR}اطبع نموذج الإجابة</button><a href="${back}">عودة للحلقة</a></nav>
 ${stu}
 ${key}
-<script>(function(){var s=document.getElementById('sum');function nos(){document.body.classList.toggle('nosum',!s.checked);}s.addEventListener('change',nos);nos();
+<script>(function(){var s=document.getElementById('sum'),st=document.querySelector('.stu'),PH=273*96/25.4-16;
+/* تملأ كل صفحة نفسها: يكبر خط الأسئلة ثم خط الملخص حتى تمتلئ الصفحة، ولا يتجاوزها */
+function fit(){var b=document.body;b.classList.add('mz');var t=st.getBoundingClientRect().top,q=st.querySelector('.qs'),sm=st.querySelector('.sum'),ft=st.querySelector('.ft');
+function h1(){return (b.classList.contains('nosum')?ft.getBoundingClientRect().bottom:q.getBoundingClientRect().bottom)-t}function h2(){return sm.getBoundingClientRect().height+ft.getBoundingClientRect().height+16}
+var f=13.5;st.style.setProperty('--qf',f);if(h1()<=PH){while(f<16){st.style.setProperty('--qf',f+.25);if(h1()>PH)break;f+=.25}}st.style.setProperty('--qf',f);
+var g=12.5;st.classList.remove('one');st.style.setProperty('--sf',g);if(h2()<=PH){while(g<18){var ng=g+.25;st.style.setProperty('--sf',ng);st.classList.toggle('one',ng>=14.5);if(h2()>PH)break;g=ng}}st.style.setProperty('--sf',g);st.classList.toggle('one',g>=14.5);
+b.classList.remove('mz')}
+function nos(){document.body.classList.toggle('nosum',!s.checked);fit();}s.addEventListener('change',nos);document.body.classList.toggle('nosum',!s.checked);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);else fit();addEventListener('beforeprint',fit);
 document.querySelectorAll('[data-p]').forEach(function(b){b.addEventListener('click',function(){document.body.classList.remove('p-stu','p-key');document.body.classList.add('p-'+b.dataset.p);var go=function(){setTimeout(function(){window.print();},60);};if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);else go();});});
 addEventListener('afterprint',function(){document.body.classList.remove('p-stu','p-key');});})();</script>
 </body>
