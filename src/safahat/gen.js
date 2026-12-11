@@ -1,0 +1,169 @@
+// يولّد صفحة مستقلة لكل حلقة جاهزة من الصفحة الأم نفسها (index.html أو tahara/index.html)
+// الاستعمال: node src/safahat/gen.js trial   ← يبني في tajriba/
+//            node src/safahat/gen.js live    ← يبني في جذر الموقع (بعد «انشر»)
+// لا يغيّر الصفحتين الأم، ويأخذ البيانات (EPS وQUIZ) منهما فلا يتكرر نص معتمد في مكان آخر.
+const fs = require('fs'), path = require('path');
+const ROOT = path.resolve(__dirname, '../..');
+const MODE = process.argv[2] === 'live' ? 'live' : 'trial';
+const SITE = 'https://hameed9507.github.io/arihna/';
+
+const ORDW = ['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة','التاسعة','العاشرة','الحادية عشرة','الثانية عشرة','الثالثة عشرة','الرابعة عشرة','الخامسة عشرة','السادسة عشرة','السابعة عشرة','الثامنة عشرة','التاسعة عشرة','العشرون','الحادية والعشرون','الثانية والعشرون','الثالثة والعشرون','الرابعة والعشرون','الخامسة والعشرون'];
+const AD = s => String(s).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const KEEP = ['رضي الله عنهما','رضي الله عنها','رضي الله عنه','رسول الله','الشيخ ابن باز','اللجنة الدائمة','ذي الحجة','صلاة الكسوف','صلاة العيد','صلاة الجمعة'];
+const GLUE = /(?:(?<=[\s\u00A0])|^)(لا|في|إلى|على|عن|من|حتى|أن|أو|ثم|قبل|بعد|حين|عند|التي|الذين|ولا|ولو|وفي|وإلى|ومن|وعلى|وأن|وحتى|إن|وإن|فإن|إذا|وإذا|مع|أي|كما|أما|وأما|يوم|قال|غير|فما|فهل|فكم|فماذا|هل|ما|كم|أم|أنك|بأنه|مثل|صلاة|يبدو) /g;
+const glue = t => KEEP.reduce((s, k) => s.split(k).join(k.replace(/ /g, '\u00A0')), t)
+  .replace(/(\S+) (عشر|عشرة) (\S+)/g, '$1\u00A0$2\u00A0$3').replace(/\s+(ﷺ|بن)(?=[\s»،.:]|$)/g, '\u00A0$1').replace(GLUE, '$1\u00A0');
+const saw = s => esc(glue(String(s))).replace(/ﷺ/g, '<span class="saw">ﷺ</span>');
+
+const SECTIONS = [
+  { src: 'index.html', sub: '', brand: 'سلسلة في أحكام الصلاة', browse: 'تصفّح حلقات السلسلة كلها', siteLabel: 'أرِحنا بها' },
+  { src: 'tahara/index.html', sub: 'tahara/', brand: 'مفتاح الصلاة · أحكام الطهارة', browse: 'تصفّح حلقات أحكام الطهارة كلها', siteLabel: 'مفتاح الصلاة | أرِحنا بها' },
+];
+
+function grab(html, name) {
+  const i = html.indexOf('const ' + name + '=');
+  if (i < 0) throw new Error('missing ' + name);
+  let j = i + ('const ' + name + '=').length, depth = 0, q = null;
+  for (let k = j; k < html.length; k++) {
+    const c = html[k];
+    if (q) { if (c === '\\') { k++; continue; } if (c === q) q = null; continue; }
+    if (c === "'" || c === '"' || c === '`') { q = c; continue; }
+    if (c === '[' || c === '{') depth++;
+    else if (c === ']' || c === '}') { depth--; if (depth === 0) return Function('return ' + html.slice(j, k + 1))(); }
+  }
+  throw new Error('unterminated ' + name);
+}
+
+function must(html, a, b) {
+  if (!html.includes(a)) throw new Error('anchor not found: ' + a.slice(0, 60));
+  return html.replace(a, () => b);
+}
+
+const CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const GRID = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>';
+const AR_R = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const AR_L = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+const CSS = `
+/* ===== الصفحة المستقلة للحلقة ===== */
+header.band,#list,.howwrap,.info .titlerow{display:none!important}
+.pbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px max(4vw,14px);border-bottom:1px solid var(--line);background:var(--bg)}
+.pbrand{display:flex;align-items:baseline;gap:8px;color:var(--ink);text-decoration:none;min-width:0}
+.pbrand b{font:700 30px/1.1 Amiri,serif;flex:none}
+.pbrand small{font:700 13px/1.3 Tajawal;color:var(--soft);white-space:nowrap}
+.phead .epno span{white-space:nowrap}
+@media(max-width:420px){.pbrand b{font-size:26px}.pbrand small{font-size:12px}.pall{font-size:13px;padding:6px 10px;gap:5px}.pbar{padding-inline:12px}}
+@media(max-width:359px){.pbrand small{display:none}}
+.pall{display:inline-flex;align-items:center;gap:6px;flex:none;font:700 14px Tajawal;color:var(--soft);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;min-height:40px}
+.pall svg{width:16px;height:16px}
+.phead{text-align:center;padding-bottom:0!important}
+.phead .titlerow{display:flex;align-items:center;gap:12px;max-width:720px;margin:0 auto}
+.phead .tt{flex:1}
+.phead a.arrow{text-decoration:none}
+.phead .arrow.off{visibility:hidden}
+.phead h1{font:700 clamp(38px,6vw,58px)/1.2 Amiri,serif;margin:0;text-wrap:balance}
+.pask{margin:14px auto 0;max-width:460px;background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--accent);border-radius:14px;padding:10px 16px;font:700 17px/1.65 Tajawal;text-wrap:balance}
+#watch{padding-top:18px}
+.longt .esteps .btn.rev{font-size:14.5px;padding-inline:10px;gap:8px}
+@media(min-width:601px){.mbr{display:none}}
+.pfold{margin:22px 0 0;background:var(--card);border:1px solid var(--line);border-radius:18px;text-align:start}
+.pfold summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:12px 16px;min-height:52px;font:900 18px Tajawal}
+.pfold summary::-webkit-details-marker{display:none}
+.pfold summary i{width:7px;height:22px;border-radius:4px;background:var(--accent);flex:none}
+.pfold summary small{font:700 15px Tajawal;color:var(--soft)}
+.pfold summary svg{width:20px;height:20px;margin-inline-start:auto;color:var(--accent);flex:none;transition:transform .25s}
+.pfold[open] summary svg{transform:rotate(180deg)}
+.pfold ol{list-style:none;margin:0;padding:0 16px 12px;counter-reset:p}
+.pfold li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line);font:700 15.5px/1.6 Tajawal;text-wrap:pretty}
+.pfold li b{color:var(--accent);font-weight:900;min-width:1.6em;flex:none}
+.pfold:focus-within summary,.pfold summary:focus-visible{outline:none}
+.pfold summary:focus-visible{box-shadow:inset 0 0 0 3px var(--ink);border-radius:18px}
+.pbrowse{display:flex;align-items:center;justify-content:center;gap:10px;width:min(100%,340px);margin:18px auto 0;min-height:50px;border-radius:14px;font:900 16px Tajawal;text-decoration:none;color:var(--ink);background:var(--bg2);border:1px solid var(--line)}
+.pbrowse svg{width:22px;height:22px}
+@media(min-width:701px){.pbrowse{margin-inline:0}.pfold{max-width:560px}}
+`;
+
+// سؤال الحلقة على الجوال: يُقسم عند الفاصلة الأقرب إلى الوسط، فلا تنقطع عبارة
+function askHtml(a) {
+  const cs = [...a.matchAll(/، /g)].map(m => m.index);
+  if (!cs.length) return saw(a);
+  const c = cs.reduce((b, x) => Math.abs(x - a.length / 2) < Math.abs(b - a.length / 2) ? x : b);
+  return saw(a.slice(0, c + 1)) + '<br class="mbr"> ' + saw(a.slice(c + 2));
+}
+
+let built = 0;
+for (const S of SECTIONS) {
+  const html = fs.readFileSync(path.join(ROOT, S.src), 'utf8');
+  const EPS = grab(html, 'EPS');
+  const ready = EPS.filter(e => e.ready);
+  const outBase = MODE === 'trial' ? path.join(ROOT, 'tajriba', S.sub) : path.join(ROOT, S.sub);
+  const pageUrlBase = (MODE === 'trial' ? SITE + 'tajriba/' : SITE) + S.sub;
+  const liveUrlBase = SITE + S.sub;
+  // مسار الملفات من مجلد الحلقة إلى مجلد المقاطع الأصلي
+  const assetPrefix = MODE === 'trial' ? (S.sub ? '../../../tahara/' : '../../') : '../';
+  const manifest = [];
+
+  ready.forEach((e, i) => {
+    const prev = ready[i - 1], next = ready[i + 1];
+    const t = e.title, url = pageUrlBase + e.id + '/';
+    const desc = (e.ask ? e.ask + ' ' : '') + 'شاهد حلقة «' + t + '» وراجعها واختبر نفسك.';
+    let h = html;
+
+    // ===== الرأس: عنوان الحلقة ووصفها وصورتها =====
+    h = h.replace(/<title>[^<]*<\/title>/, `<title>${esc(t)} | ${esc(S.siteLabel)}</title>`);
+    h = h.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(desc)}">`);
+    h = h.replace(/<meta property="og:type" content="[^"]*">/, '<meta property="og:type" content="video.other">');
+    h = h.replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(t)} | ${esc(S.siteLabel)}">`);
+    h = h.replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(e.ask || desc)}">`);
+    h = h.replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${url}">`);
+    h = h.replace(/<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${url}og.jpg">`);
+    h = h.replace(/<meta name="twitter:image" content="[^"]*">/, `<meta name="twitter:image" content="${url}og.jpg">`);
+    h = h.replace('<html lang="ar" dir="rtl">', `<html lang="ar" dir="rtl"${t.length >= 16 ? ' class="longt"' : ''} style="--accent:${e.accent};--btn:${e.btn || e.accent}">`);
+    if (MODE === 'trial') { if (!h.includes('name="robots"')) h = h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">'); }
+    else h = h.replace('</title>', `</title>\n<link rel="canonical" href="${liveUrlBase + e.id}/">`);
+    h = must(h, '</style>', CSS + '</style>');
+
+    // ===== الجسم: شريط علوي ورأس الحلقة قبل المشغّل =====
+    const arrow = (x, cls, label, svg) => x
+      ? `<a class="arrow" href="../${x.id}/" aria-label="${label}: ${esc(x.title)}">${svg}</a>`
+      : `<span class="arrow off" aria-hidden="true">${svg}</span>`;
+    const top = `<nav class="pbar" aria-label="السلسلة"><a class="pbrand" href="../"><b>أرِحنا بها</b><small>${S.brand}</small></a><a class="pall" href="../">${GRID}كل الحلقات</a></nav>
+<div class="band phead"><div class="wrap"><div class="titlerow">${arrow(prev, '', 'الحلقة السابقة', AR_R)}<div class="tt"><div class="epno"><span>الحلقة ${ORDW[e.n - 1].replace(/ /g, '\u00A0')}</span>${e.count ? ` <span>· ${esc(e.count)}</span>` : ''}</div><h1>${saw(t)}</h1></div>${arrow(next, '', 'الحلقة التالية', AR_L)}</div>${e.ask ? `<p class="pask">${askHtml(e.ask)}</p>` : ''}</div></div>
+`;
+    h = must(h, '<main>', top + '<main>');
+    h = h.replace('<h1>أرِحنا بها</h1>', '<p class="h1">أرِحنا بها</p>');
+    h = must(h, '<section class="band" id="list"', '<section class="band" id="list" hidden');
+    h = must(h, '<section class="band">\n <div class="wrap">\n  <details class="howto">', '<section class="band howwrap" hidden>\n <div class="wrap">\n  <details class="howto">');
+
+    // ===== ما في هذه الحلقة (مطوية) وزر تصفح الحلقات =====
+    const items = (e.items || []).map((x, k) => `<li><b>${AD(k + 1)}</b><span>${saw(x)}</span></li>`).join('');
+    const fold = `   <details class="pfold"><summary><i></i>ما في هذه الحلقة${e.count ? ` <small>(${esc(e.count)})</small>` : ''}${CHEV}</summary><ol>${items}</ol></details>
+   <a class="pbrowse" href="../">${GRID}${S.browse}</a>
+`;
+    const k1 = h.indexOf('   <div class="eshare">'); if (k1 < 0) throw new Error('eshare');
+    const k2 = h.indexOf('\n', k1) + 1;
+    h = h.slice(0, k2) + fold + h.slice(k2);
+
+    // ===== السكربت: الحلقة ثابتة، والانتقال إلى غيرها بصفحتها =====
+    // اسم الكتاب بين «» لا ينقسم على سطرين في سطر المصدر
+    h = must(h, "$('src').textContent=e.src?AD(e.src):'';", "$('src').textContent=e.src?AD(e.src).replace(/«[^»]+»/g,m=>m.replace(/ /g,'\\u00A0')):'';");
+    h = must(h, "const ASSET='';", `const ASSET='${assetPrefix}';const PAGE='${e.id}';`);
+    h = h.replace(/const BASE=[^\n]*\n/, "const BASE=new URL('../',location.href).href;\n");
+    h = must(h, "const epUrl=e=>BASE+'#'+e.id;", "const epUrl=e=>BASE+e.id+'/';");
+    h = must(h, 'function select(id,autoplay,flash){\n', "function select(id,autoplay,flash){\n if(id!==PAGE&&ready.some(x=>x.id===id)){location.href=BASE+id+'/';return;}\n");
+    h = must(h, "try{history.replaceState(null,'','#'+cur.id);}catch(_){}", "try{history.replaceState(null,'',location.pathname);}catch(_){}");
+    h = must(h, "select(H0.replace(/-(quiz|review)$/,'')||ctaEp.id,false);", 'select(PAGE,false);');
+    h = h.replace("if(H0&&ready.some(e=>e.id===H0))setTimeout(()=>$('watch').scrollIntoView({block:'start'}),0);", '');
+    // لا تُضاف علامة # إلى رابط الحلقة عند فتحها
+    h = must(h, "if(location.hash!=='#'+e.id&&(autoplay||location.hash)){", "if(false){");
+
+    const dir = path.join(outBase, e.id);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'index.html'), h);
+    manifest.push({ id: e.id, n: e.n, title: t, ask: e.ask || '', accent: e.accent, poster: path.join(ROOT, S.sub, e.poster.split('?')[0]), out: path.join(dir, 'og.jpg'), section: S.sub ? 'tahara' : 'salah' });
+    built++;
+  });
+  fs.writeFileSync(path.join(__dirname, 'manifest-' + (S.sub ? 'tahara' : 'salah') + '.json'), JSON.stringify(manifest, null, 1));
+}
+console.log('pages:', built, 'mode:', MODE);
