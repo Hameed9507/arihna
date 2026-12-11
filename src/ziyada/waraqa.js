@@ -19,8 +19,8 @@ module.exports = function waraqa({ e, quiz, brand, epLabel, url, back, qr, glue,
   const head = sub => `<header class="hd"><div class="br"><b>أرِحنا بها</b><span>${esc(brand)} · ${sub}</span></div><figure class="qr">${qr}<figcaption>امسح الرمز لمشاهدة الحلقة</figcaption></figure></header>
 <div class="tt"><small>${esc(epLabel)}</small><h1>${T(e.title)}</h1>${orn}</div>`;
   const stu = `<section class="sheet stu">${head('ورقة عمل')}
-<div class="who"><p><span>الاسم:</span><i></i></p><p><span>الفصل:</span><i></i><span>التاريخ:</span><i></i><span>الدرجة:</span><i class="g"></i><span>من ${AD(n)}</span></p></div>
-<h2>أولًا: ضع دائرة حول حرف الإجابة الصحيحة</h2>
+<div class="who"><p><span>الاسم:</span><i></i><span>الفصل:</span><i class="c"></i></p><p><span>التاريخ:</span><i class="c"></i><span>الدرجة:</span><i class="g"></i><span>من ${AD(n)}</span></p></div>
+<h2><span class="n1">أولًا: </span>ضع دائرة حول حرف الإجابة الصحيحة</h2>
 <ol class="qs">${qs.map(({ q, ord }, k) => `<li><b class="n">${AD(k + 1)}</b><div><p>${T(q.q)}</p><ul class="op">${ord.map((o, j) => `<li><span class="l">${LET[j]}</span>${T(q.o[o])}</li>`).join('')}</ul></div></li>`).join('')}</ol>
 <div class="sum">
 <h2>ثانيًا: ملخص الحلقة${e.count ? ` <small>(${esc(e.count)})</small>` : ''}</h2>
@@ -29,6 +29,7 @@ ${(e.notes || []).length ? `<div class="tz"><h3>تذكّر</h3><ul>${e.notes.map
 ${e.src ? `<p class="src">${esc(AD(e.src))}</p>` : ''}</div>
 <footer class="ft">إعداد: حميد بن علي هزازي · ${site}</footer></section>`;
   const key = `<section class="sheet key">${head('نموذج الإجابة للمعلم')}
+<div class="kk" aria-label="مفتاح الإجابات">${qs.map(({ ord }, k) => `<span><i>${AD(k + 1)}</i><b>${LET[ord.indexOf(0)]}</b></span>`).join('')}</div>
 <ol class="ky">${qs.map(({ q, ord }, k) => `<li><b class="n">${AD(k + 1)}</b><div><p class="kq">${T(q.q)}</p><p class="ka"><span class="l">${LET[ord.indexOf(0)]}</span>${T(q.o[0])}</p>${q.x ? `<p class="kx">${T(q.x)}</p>` : ''}</div></li>`).join('')}</ol>
 <footer class="ft">إعداد: حميد بن علي هزازي · ${site}</footer></section>`;
   const PR = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>';
@@ -59,43 +60,49 @@ body{margin:0;background:#ECE6DC;color:#111;font:500 13pt/1.7 Tajawal,sans-serif
 .br b{display:block;font:700 25pt/1.1 Amiri,serif;color:var(--a)}
 .br span{font:700 11pt Tajawal;color:#333}
 .qr{margin:0;text-align:center;flex:none}
-.qr svg{width:19mm;height:19mm;display:block;margin:0 auto}
+.qr svg{width:21mm;height:21mm;display:block;margin:0 auto}
 .qr figcaption{font:700 8pt Tajawal;color:#333;margin-top:2px}
 .tt{text-align:center;margin:5px 0 0}
 .tt small{display:block;font:700 11pt Tajawal;color:#333}
-.tt h1{font:700 21pt/1.25 Amiri,serif;margin:0;color:var(--a)}
+.tt h1{font:700 20pt/1.2 Amiri,serif;margin:0;color:var(--a)}
 .orn{display:block;width:52mm;height:auto;margin:0 auto}
-.who{margin:2px 0 4px;font:700 12pt Tajawal}
-.who p{display:flex;align-items:flex-end;gap:6px;margin:3px 0}
-.who i{flex:1;border-bottom:1.5px dotted #000;height:1.2em}
-.who i.g{flex:0 0 14mm}
-h2{font:900 14pt Tajawal;margin:8px 0 4px;padding:0 0 3px;color:var(--a);border-bottom:1.5px solid var(--a);text-wrap:balance;break-after:avoid}
+.who{margin:0 0 2px;font:700 12pt Tajawal}
+.who p{display:flex;align-items:flex-end;gap:6px;margin:1px 0}
+.who i{flex:1;border-bottom:1.5px dotted #000;height:7mm}
+.who i.g{flex:0 0 14mm}.who i.c{flex:0 0 38mm}.who .dg{display:none}
+h2{font:900 14pt Tajawal;margin:6px 0 3px;padding:0 0 3px;color:var(--a);border-bottom:1.5px solid var(--a);text-wrap:balance;break-after:avoid}
 h2 small{font-weight:700;color:#333}
 .qs,.ky,.it{list-style:none;margin:0;padding:0}
-.qs>li,.ky>li{display:flex;gap:9px;padding:4px 0;border-bottom:1px solid #D8D8D8;break-inside:avoid}
-.n{flex:none;width:7.5mm;height:7.5mm;border:1.8px solid var(--a);color:var(--a);border-radius:50%;display:grid;place-items:center;font:900 11pt Tajawal;margin-top:2px}
-.qs p{margin:0 0 1px;font:900 13.5pt/1.6 Tajawal;color:#000;text-wrap:pretty}
-.op{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;column-gap:9mm;row-gap:1mm}
-.op li{display:flex;gap:2mm;align-items:baseline;font:500 13pt/1.5 Tajawal}
-.l{flex:none;font:900 13pt Tajawal;color:#000;padding:0 1.5mm}
+.qs>li,.ky>li{display:flex;gap:9px;padding:2px 0;border-bottom:1px solid #D8D8D8;break-inside:avoid}
+.n{flex:none;width:7mm;height:7mm;border:1.8px solid var(--a);color:var(--a);border-radius:50%;display:grid;place-items:center;font:900 11pt Tajawal;margin-top:2px}
+.qs p{margin:0;font:900 13.5pt/1.45 Tajawal;color:#000;text-wrap:pretty}
+.op{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;column-gap:6mm;row-gap:0}
+.op li{display:flex;gap:1mm;align-items:baseline;font:500 13pt/1.45 Tajawal}
+.l{flex:none;font:900 13pt Tajawal;color:#000;min-width:7mm;text-align:center}
 .pb{break-before:page;height:0}
 .it{columns:2;column-gap:9mm}
-.it li{display:flex;gap:6px;break-inside:avoid;padding:2px 0;font:500 12.5pt/1.65 Tajawal}
+.it li{display:flex;gap:6px;break-inside:avoid;padding:1px 0;font:500 12.5pt/1.45 Tajawal;text-wrap:pretty}
 .it b{flex:none;min-width:6mm;color:var(--a);font-weight:900}
-.tz{margin-top:9px;border:1.8px solid var(--a);border-radius:3mm;padding:4px 12px 7px;break-inside:avoid}
+.tz{margin-top:6px;border:1.8px solid var(--a);border-radius:3mm;padding:4px 12px 7px;break-inside:avoid}
 .tz h3{margin:0 0 2px;font:700 16pt Amiri,serif;color:var(--a)}
 .tz ul{margin:0;padding-inline-start:18px}
-.tz li{font:500 12.5pt/1.65 Tajawal}
-.src{font:500 10.5pt/1.6 Tajawal;color:#333;margin:8px 0 0}
+.tz li{font:500 12.5pt/1.5 Tajawal;text-wrap:pretty}
+.src{text-wrap:pretty;font:500 10.5pt/1.45 Tajawal;color:#333;margin:8px 0 0}
 .ft{margin-top:8px;padding-top:5px;border-top:1px solid #555;font:500 10pt Tajawal;text-align:center;color:#333}
 .kq{margin:0;font:900 11.5pt/1.5 Tajawal}
 .ka{margin:1px 0 0;display:flex;gap:2mm;align-items:baseline;font:900 11.5pt/1.5 Tajawal;color:var(--a)}
 .ka .l{color:var(--a)}
-.kx{margin:0;font:500 10.5pt/1.45 Tajawal;color:#333}
-.key .ky>li{padding:2px 0}.key .tt h1{font-size:18pt}.key .orn{display:none}
+.kx{margin:0;font:500 10pt/1.4 Tajawal;color:#333;text-wrap:pretty}
+.kk{display:flex;flex-wrap:wrap;justify-content:center;gap:0;margin:6px 0 4px;border:1.5px solid var(--a);border-radius:2mm;overflow:hidden}
+.kk span{flex:1 0 8%;display:flex;flex-direction:column;text-align:center;border-inline-start:1px solid #CFCFCF}
+.kk span:first-child{border-inline-start:0}
+.kk i{font:700 10pt Tajawal;font-style:normal;color:#333;border-bottom:1px solid #CFCFCF;padding:1px 0}
+.kk b{font:900 13pt Tajawal;color:var(--a);padding:1px 0}
+.key .ky>li{padding:2px 0}.key .tt h1{font-size:17pt}.key .qr svg{width:17mm;height:17mm}.key .br b{font-size:21pt}.key .orn{display:none}
 .saw{font-family:Amiri,serif}
 @media(max-width:600px){.it{columns:1}}
-body.nosum .stu .sum,body.nosum .stu .qr{display:none}
+body.nosum .stu .sum,body.nosum .stu .qr,body.nosum .stu .n1{display:none}.stu .orn{display:none}
+@media screen and (max-width:600px){.bar{position:static}}
 @page{size:A4;margin:11mm 12mm 13mm;@bottom-center{content:"الصفحة " counter(page,arabic-indic) " من " counter(pages,arabic-indic);font:500 9pt Tajawal;color:#333}@top-center{content:"${pageTitle}";font:500 9pt Tajawal;color:#333}}
 @page:first{@top-center{content:none}}
 @media print{
@@ -105,6 +112,7 @@ body.nosum .stu .sum,body.nosum .stu .qr{display:none}
  body.p-stu .key,body.p-key .stu{display:none}
  .sheet+.sheet{break-before:page}
  .it{columns:2}
+ .sum{break-before:page}
 }
 </style>
 </head>

@@ -215,29 +215,33 @@ const relHtml = (id, si) => {
   const L = (SILA[id] || []).map(x => ALL[x]).filter(x => x && x.e.ready).slice(0, 2);
   if (!L.length) return '';
   const href = x => x.si === si ? `../${x.e.id}/` : (si ? `../../${x.e.id}/` : `../tahara/${x.e.id}/`);
-  return `   <section class="zrel" aria-label="حلقات ذات صلة"><h3 class="zrelh"><i></i>حلقات ذات صلة</h3><div class="zrelg">${L.map((x, k) => `<a class="zrc" href="${href(x)}" style="--c:${x.e.accent};--i:${k}" title="${esc(x.e.ask || '')}"><b>${AD(x.e.n)}</b><span><strong>${saw(x.e.title)}</strong><small>${x.si ? 'أحكام الطهارة' : 'أحكام الصلاة'}</small></span><span class="zgo">شاهد${AR_L}</span></a>`).join('')}</div>
+  return `   <section class="zrel" aria-label="حلقات ذات صلة"><h3 class="zrelh"><i></i>حلقات ذات صلة</h3><div class="zrelg">${L.map((x, k) => `<a class="zrc" href="${href(x)}" style="--c:${x.e.accent};--i:${k}"><b>${AD(x.e.n)}</b><span><strong>${saw(x.e.title)}</strong>${x.si !== si ? `<small>${x.si ? 'أحكام الطهارة' : 'أحكام الصلاة'}</small>` : ''}${x.e.ask ? `<em class="zask">${saw(x.e.ask)}</em>` : ''}</span><span class="zgo">شاهد${AR_L}</span></a>`).join('')}</div>
 <script>(function(){var s=document.currentScript.parentNode;try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return}catch(e){return}s.classList.add('zw');new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){s.classList.add('in');o.disconnect()}})},{threshold:.4}).observe(s)})();</script></section>\n`;
 };
 
 // ===== النقطة ١١: بطاقة الفرق بين الركن والواجب والسنة =====
 const FARQ = require(path.join(ROOT, 'src/ziyada/farq.js'));
 FARQ.on.concat(FARQ.cols.map(c => c.ep)).forEach(x => { if (!ALL[x]) throw new Error('farq: no episode ' + x); });
+// عبارات لا تنقسم على سطرين في الإضافات الجديدة
+const NBP = ['تكبيرة الإحرام','تكبيرات الانتقال','سجود السهو','للسهو','التشهد الأول','التشهد الأخير','دعاء الاستفتاح','رفع اليدين','ابن عثيمين','ابن باز','البخاري ومسلم','الموسوعة الفقهية','نور على الدرب','الدروس المهمة','عند النسيان','عند التعمد'];
+const nbp = t => NBP.reduce((x, k) => x.split(k).join(k.replace(/ /g, '\u00A0')), String(t));
+const sawn = t => saw(nbp(t));
 // لون داكن مقروء من لون الحلقة (تباين ٤٫٦ على الأقل مع الأبيض)، للنص الملون وللطباعة
-const DARK = hex => {
+const DARK = (hex, T = 4.6) => {
   const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
   const L = a => { const l = a.map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * l[0] + .7152 * l[1] + .0722 * l[2]; };
   let k = 1, d = c;
-  while ((1.05) / (L(d) + .05) < 4.6 && k > .2) { k -= .02; d = c.map(v => Math.round(v * k)); }
+  while ((1.05) / (L(d) + .05) < T && k > .2) { k -= .02; d = c.map(v => Math.round(v * k)); }
   return '#' + d.map(v => v.toString(16).padStart(2, '0')).join('');
 };
 const ZCH = '<svg class="zc1" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="zc2" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
-const zHead = name => `<button class="zfh" type="button" aria-expanded="false"><span class="zfn0">${name}</span><span class="zfa"><em>اقرأ</em>${ZCH}</span></button>`;
+const zHead = name => `<button class="zfh" type="button" aria-expanded="false"><span class="zfn0">${name}</span><span class="zfa" aria-hidden="true"><em>اقرأ</em>${ZCH}</span></button>`;
 const farqHtml = (id, si) => {
   if (FARQ.on.indexOf(id) < 0) return '';
   const col = (c, k) => { const x = ALL[c.ep].e;
-    return `<div class="zfc" style="--c:${x.accent};--cd:${DARK(x.accent)}">${zHead(c.name)}<div class="zfp"><div>${FARQ.rows.map((r, j) => `<div class="zr" style="--i:${j}"><b>${r}</b><span>${saw(c.cells[j])}</span></div>`).join('')}<div class="zr zfl" style="--i:3">${c.ep === id ? '<span class="zhere">أنت في هذه الحلقة</span>' : `<a href="../${c.ep}/">شاهد حلقة ${saw(x.title)} ${AR_L}</a>`}</div></div></div></div>`; };
-  return `   <section class="zfarq" aria-label="${FARQ.title}"><h3 class="zrelh"><i></i>${FARQ.title}</h3><p class="zfsub">${saw(FARQ.sub).replace(/«[^»]+»/, m => `<span class="nw">${m}</span>`)}</p><div class="zfg">${FARQ.cols.map(col).join('')}<div class="zfc zrule">${zHead(FARQ.ruleTitle)}<div class="zfp"><div><div class="zr" style="--i:0"><p>${saw(FARQ.ruleIntro)}</p><q>${saw(FARQ.rule)}</q><small>${FARQ.ruleBy}</small></div><div class="zr zfn" style="--i:1"><b>تنبيه للمأموم</b>${saw(FARQ.note)}</div></div></div></div></div>
-<script>(function(){var s=document.currentScript.parentNode,wide=matchMedia('(min-width:701px)'),all=[].slice.call(s.querySelectorAll('.zfc'));all.forEach(function(c,k){var h=c.querySelector('.zfh'),p=c.querySelector('.zfp');p.id='zfp'+k;h.setAttribute('aria-controls',p.id)});function set(c,o){c.classList.toggle('open',o);var h=c.querySelector('.zfh');h.setAttribute('aria-expanded',o);h.querySelector('em').textContent=o?'إغلاق':'اقرأ'}all.forEach(function(c){c.querySelector('.zfh').addEventListener('click',function(){var o=!c.classList.contains('open'),rule=c.classList.contains('zrule');if(wide.matches){if(rule)set(c,o);else all.forEach(function(x){if(!x.classList.contains('zrule'))set(x,o)})}else all.forEach(function(x){set(x,x===c?o:false)})})})})();</script></section>\n`;
+    return `<div class="zfc" style="--c:${x.accent};--cd:${DARK(x.accent)}">${zHead(c.name)}<div class="zfp"><div>${FARQ.rows.map((r, j) => `<div class="zr" style="--i:${j}"><b>${r}</b><span>${sawn(c.cells[j])}</span></div>`).join('')}<div class="zr zfl" style="--i:3">${c.ep === id ? '<span class="zhere">أنت في هذه الحلقة</span>' : `<a href="../${c.ep}/">شاهد حلقة ${saw(x.title)} ${AR_L}</a>`}</div></div></div></div>`; };
+  return `   <section class="zfarq" aria-label="${FARQ.title}"><h3 class="zrelh"><i></i>${FARQ.title}</h3><p class="zfsub">${saw(FARQ.sub).replace(/«[^»]+»/, m => `<span class="nw">${m}</span>`)}</p><div class="zfg">${FARQ.cols.map(col).join('')}<div class="zfc zrule">${zHead(FARQ.ruleTitle)}<div class="zfp"><div><div class="zr" style="--i:0"><p>${sawn(FARQ.ruleIntro)}</p><p class="zq">«${sawn(FARQ.rule)}»</p><small>${nbp(FARQ.ruleBy)}</small></div><div class="zr zfn" style="--i:1"><b>تنبيه للمأموم</b>${sawn(FARQ.note)}</div></div></div></div></div>
+<script>(function(){var s=document.currentScript.parentNode,all=[].slice.call(s.querySelectorAll('.zfc'));function wide(){return s.querySelector('.zfg').clientWidth>=600}all.forEach(function(c,k){var h=c.querySelector('.zfh'),p=c.querySelector('.zfp');p.id='zfp'+k;h.setAttribute('aria-controls',p.id)});function lab(c){var o=c.classList.contains('open');c.querySelector('.zfh em').textContent=o?'إغلاق':(wide()&&!c.classList.contains('zrule')?'قارن':'اقرأ')}function set(c,o){c.classList.toggle('open',o);c.querySelector('.zfh').setAttribute('aria-expanded',o);lab(c)}all.forEach(function(c){c.querySelector('.zfh').addEventListener('click',function(){var o=!c.classList.contains('open'),rule=c.classList.contains('zrule');if(wide()){if(rule)set(c,o);else all.forEach(function(x){if(!x.classList.contains('zrule'))set(x,o)})}else all.forEach(function(x){set(x,x===c?o:false)})})});function relab(){all.forEach(lab)}relab();addEventListener('resize',relab)})();</script></section>\n`;
 };
 // ===== النقطة ١٢: ورقة العمل =====
 const WARAQA = require(path.join(ROOT, 'src/ziyada/waraqa.js'));
@@ -343,7 +347,7 @@ document.querySelectorAll('[data-drw]').forEach(function(b){b.addEventListener('
       const qf = path.join(ROOT, 'src/ziyada/qr', e.id + '.svg');
       if (!fs.existsSync(qf)) throw new Error('waraqa: QR missing for ' + e.id + ' (run src/ziyada/qr.js)');
       fs.mkdirSync(path.join(dir, 'waraqa'), { recursive: true });
-      fs.writeFileSync(path.join(dir, 'waraqa', 'index.html'), WARAQA({ e, quiz: QZ[e.id], brand: S.brand, epLabel: (si ? 'أحكام الطهارة' : 'أحكام الصلاة') + ' · الحلقة ' + ORDW[e.n - 1], url: liveUrlBase + e.id + '/', back: '../', qr: fs.readFileSync(qf, 'utf8'), glue, dark: DARK(e.accent), orn: ORN.replace(/var\(--accent\)/g, 'var(--a)').replace('#FFE7A8', '#fff') }));
+      fs.writeFileSync(path.join(dir, 'waraqa', 'index.html'), WARAQA({ e, quiz: QZ[e.id], brand: S.brand, epLabel: (si ? 'أحكام الطهارة' : 'أحكام الصلاة') + ' · الحلقة ' + ORDW[e.n - 1], url: liveUrlBase + e.id + '/', back: '../', qr: fs.readFileSync(qf, 'utf8'), glue: t => glue(nbp(t)), dark: DARK(e.accent, 6.2), orn: ORN.replace(/var\(--accent\)/g, 'var(--a)').replace('#FFE7A8', '#fff') }));
     }
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'index.html'), h);
