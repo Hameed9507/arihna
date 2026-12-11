@@ -20,7 +20,7 @@ module.exports = function waraqa({ e, quiz, brand, epLabel, url, back, qr, glue,
   const head = sub => `<header class="hd"><div class="br"><b>أرِحنا بها</b><span>${esc(brand)}</span><span class="sb">${sub}</span></div><figure class="qr">${qr}<figcaption>امسح الرمز لمشاهدة الحلقة</figcaption></figure></header>
 <div class="tt"><small>${esc(epLabel)}</small><h1>${T(e.title)}</h1>${orn}</div>`;
   const stu = `<section class="sheet stu">${head('ورقة عمل')}
-<div class="who"><p><span>الاسم:</span><i></i><span>الفصل:</span><i class="c"></i></p><p><span>التاريخ:</span><i class="c"></i><span>الدرجة:</span><i class="g"></i><span class="nw">من ${AD(n)}</span></p></div>
+<div class="who"><span class="f fn"><span>الاسم:</span><i></i></span><span class="f"><span>الفصل:</span><i></i></span><span class="f"><span>التاريخ:</span><i></i></span><span class="f fg"><span>الدرجة:</span><i></i><span class="nw">من ${AD(n)}</span></span></div>
 <h2><span class="n1">أولًا: </span>ضع دائرة حول حرف الإجابة الصحيحة</h2>
 <ol class="qs">${qs.map(({ q, ord }, k) => `<li><b class="n">${AD(k + 1)}</b><div><p>${T(q.q)}</p><ul class="op ${opc(q)}">${ord.map((o, j) => `<li><span class="l">${LET[j]}</span>${T(q.o[o])}</li>`).join('')}</ul></div></li>`).join('')}</ol>
 <div class="sum">
@@ -71,7 +71,8 @@ body{margin:0;background:#ECE6DC;color:#111;font:500 13pt/1.7 Tajawal,sans-serif
 .who{margin:0 0 2px;font:700 12pt Tajawal}
 .who p{display:flex;align-items:flex-end;gap:6px;margin:1px 0}
 .who i{flex:1;border-bottom:1.5px dotted #000;height:7mm}
-.who i.g{flex:0 0 14mm}.who i.c{flex:0 0 38mm}.who .dg{display:none}
+.who{display:flex;flex-wrap:wrap;column-gap:6mm;row-gap:1mm}.who .f{display:flex;align-items:flex-end;gap:5px;flex:1 1 40%}.who .fn{flex:1 1 55%}.who .f:nth-child(2){flex:0 1 35%}
+@media screen and (max-width:600px){.who .fn{flex-basis:100%}.who .f:nth-child(2){flex:1 1 40%}}.who .fg i{flex:0 0 16mm}.who .nw{white-space:nowrap}
 h2{font:900 14pt Tajawal;margin:6px 0 3px;padding:0 0 3px;color:var(--a);border-bottom:1.5px solid var(--a);text-wrap:balance;break-after:avoid}
 h2 small{font-weight:700;color:#333}
 .qs,.ky,.it{list-style:none;margin:0;padding:0}
@@ -80,7 +81,7 @@ h2 small{font-weight:700;color:#333}
 .qs p{text-wrap:balance;margin:0;font:900 calc(var(--qf,13.5) * 1pt)/1.45 Tajawal;color:#000;text-wrap:pretty}
 .op{list-style:none;margin:0;padding:0;display:grid;column-gap:5mm;row-gap:0}
 .op.w{display:flex;flex-wrap:wrap;column-gap:6mm}.op.g3{grid-template-columns:repeat(3,1fr)}.op.g4{grid-template-columns:repeat(4,1fr)}.op.g1{grid-template-columns:1fr}
-@media screen and (max-width:600px){.op.g3,.op.g4{grid-template-columns:1fr 1fr}.who p{flex-wrap:wrap;row-gap:4px}.who i{min-width:28%}.who .nw{white-space:nowrap}}
+@media screen and (max-width:600px){.op.g3,.op.g4{grid-template-columns:1fr 1fr}}
 .op li{display:flex;gap:1mm;align-items:baseline;font:500 calc((var(--qf,13.5) - .5) * 1pt)/1.45 Tajawal}
 .l{flex:none;font:900 calc((var(--qf,13.5) - .5) * 1pt) Tajawal;color:#000;min-width:7mm;text-align:center}
 .pb{break-before:page;height:0}
