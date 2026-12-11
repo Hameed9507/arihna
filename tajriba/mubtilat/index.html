@@ -474,45 +474,56 @@ header.band>.sxo{font-size:12.5px}
 .zrelg{display:grid;grid-template-columns:1fr;gap:8px}
 .zrc{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-inline-start:6px solid var(--c);border-radius:999px;padding:7px 10px 7px 16px;text-decoration:none;color:var(--ink);min-height:54px;transition:transform .2s,box-shadow .2s}
 .zrc>b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:900 15px Tajawal}
-.zrc>span{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.zrc>span:not(.zgo){flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .zrc strong{font:700 20px/1.3 Amiri,serif}
 .zrc small{font:900 11.5px Tajawal;color:var(--soft)}
-.zrc>svg{flex:none;width:20px;height:20px;color:var(--c)}
+.zgo{flex:none;display:inline-flex;align-items:center;gap:3px;padding:5px 10px 5px 8px;border-radius:999px;background:color-mix(in srgb,var(--c) 12%,var(--card));color:light-dark(color-mix(in srgb,var(--c) 75%,#000),#fff);font:900 13px Tajawal}
+.zgo svg{width:15px;height:15px;transition:transform .25s ease}
+.zrc:hover .zgo svg,.zrc:focus-visible .zgo svg{transform:translateX(-4px)}
 .zrc:hover{box-shadow:0 4px 14px color-mix(in srgb,var(--c) 22%,transparent)}
 .zrc:active{transform:scale(.98)}
 .zrel.zw .zrc{opacity:0;transform:translateY(12px)}
 .zrel.zw.in .zrc{opacity:1;transform:none;transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*140ms)}
-@media(min-width:701px){.zrel{max-width:560px}}
+@media(min-width:701px){.zrel{max-width:760px}.zrelg{grid-template-columns:1fr 1fr}}
 /* ٤ في نتائج البحث */
 .sx-i{position:relative}
 .sx-sh{display:inline-flex;align-items:center;gap:6px;margin-top:6px;border:1.5px solid color-mix(in srgb,var(--c) 38%,#d8cbbb);background:transparent;color:var(--cb,var(--c));border-radius:999px;padding:4px 12px 4px 10px;min-height:34px;font:700 13.5px Tajawal;cursor:pointer}
 .sx-sh svg{width:14px;height:14px}
-/* ١١ بطاقة الفرق بين الركن والواجب والسنة: أشرطة مغلقة، تُفتح بضغطة وتُغلق بأخرى */
+/* ١١ بطاقة الفرق بين الركن والواجب والسنة: أوراق متراكبة، تنفتح بنعومة وتُغلق بضغطة */
 .zfarq{margin:22px 0 0;text-align:start}
-.zfsub{margin:-4px 2px 10px;font:700 13px/1.6 Tajawal;color:var(--soft);text-wrap:balance}
-.zfg{display:grid;grid-template-columns:1fr;gap:8px}
-.zfc{background:var(--card);border:1px solid var(--line);border-inline-start:6px solid var(--c,var(--accent));border-radius:16px;padding:0 14px;transition:box-shadow .25s}
-.zfc.open{box-shadow:0 6px 18px color-mix(in srgb,var(--c,var(--accent)) 16%,transparent);padding-bottom:6px}
-.zfh{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;margin:0;padding:6px 0;background:none;border:0;cursor:pointer;color:light-dark(var(--cd,var(--btn,var(--accent))),color-mix(in srgb,var(--c,var(--accent)) 55%,#fff));text-align:start;-webkit-tap-highlight-color:transparent}
-.zfh span{flex:1;font:700 24px/1.2 Amiri,serif}
-.zrule .zfh span{font:900 17px Tajawal;color:var(--ink)}
-.zfh svg{width:22px;height:22px;flex:none;transition:transform .3s,opacity .3s}
+.zfsub{margin:-4px 2px 12px;font:700 13px/1.6 Tajawal;color:var(--soft);text-wrap:balance}
+.zfsub .nw{white-space:nowrap}
+.zfg{display:flex;flex-direction:column}
+.zfc{position:relative;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c,var(--accent));border-radius:18px;padding:0 14px;box-shadow:0 -4px 12px rgba(59,36,22,.06),0 4px 14px rgba(59,36,22,.05);transition:transform .24s cubic-bezier(.22,1,.36,1),box-shadow .24s,margin .32s cubic-bezier(.22,1,.36,1)}
+.zfc+.zfc{margin-top:-12px}
+.zfc.open{transform:translateY(-2px);box-shadow:0 10px 26px rgba(59,36,22,.13);z-index:2}
+.zfc.open+.zfc{margin-top:10px}
+.zrule{--c:var(--btn,var(--accent));background:light-dark(#FBF4E8,var(--card))}
+.zfh{display:flex;align-items:center;gap:10px;width:100%;min-height:58px;margin:0;padding:8px 0 10px;background:none;border:0;cursor:pointer;text-align:start;-webkit-tap-highlight-color:transparent}
+.zfn0{flex:1;font:700 24px/1.2 Amiri,serif;color:light-dark(var(--cd,var(--btn,var(--accent))),color-mix(in srgb,var(--c,var(--accent)) 55%,#fff))}
+.zrule .zfn0{font:900 17px Tajawal;color:var(--ink)}
+.zfa{display:inline-flex;align-items:center;gap:5px;flex:none;padding:4px 10px 4px 8px;border-radius:999px;background:var(--bg2);color:var(--soft);font:900 13px Tajawal}
+.zfa em{font-style:normal}
+.zfa svg{width:16px;height:16px}
 .zfh .zc2{display:none}
 .zfc.open .zfh .zc1{display:none}.zfc.open .zfh .zc2{display:block;animation:zspin .3s ease}
 @keyframes zspin{from{transform:rotate(-90deg);opacity:0}}
+.zfc.open .zfa{background:color-mix(in srgb,var(--c,var(--accent)) 14%,var(--card));color:light-dark(var(--cd,var(--btn,var(--accent))),#fff)}
 .zfh:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:10px}
-.zfc>.zr{display:none}
-.zfc.open>.zr{display:grid;animation:zin .38s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*70ms)}
-@keyframes zin{from{opacity:0;transform:translateY(-6px)}}
-.zr{grid-template-columns:6.4em 1fr;gap:10px;align-items:baseline;padding:7px 0;border-top:1px dashed var(--line)}
+.zfp{display:grid;grid-template-rows:0fr;transition:grid-template-rows .36s cubic-bezier(.22,1,.36,1)}
+.zfc.open>.zfp{grid-template-rows:1fr}
+.zfp>div{overflow:hidden;min-height:0}
+.zfp .zr{opacity:0;transform:translateY(6px);transition:opacity .26s ease,transform .26s ease}
+.zfc.open .zr{opacity:1;transform:none;transition-delay:calc(.06s + var(--i)*.05s)}
+.zr{display:grid;grid-template-columns:6.4em 1fr;gap:10px;align-items:baseline;padding:7px 0;border-top:1px dashed var(--line)}
+.zr:last-child{padding-bottom:12px}
 .zr b{font:900 13.5px Tajawal;color:light-dark(var(--cd),color-mix(in srgb,var(--c) 55%,#fff))}
 .zr span{font:700 15.5px/1.6 Tajawal;color:var(--ink);text-wrap:pretty}
 .zfl{grid-template-columns:1fr!important}
 .zfl a{display:inline-flex;align-items:center;gap:4px;font:900 13.5px Tajawal;color:light-dark(var(--cd),color-mix(in srgb,var(--c) 55%,#fff));text-decoration:none}
 .zfl a svg{width:15px;height:15px}
 .zfl .zhere{font:700 13px Tajawal;color:var(--soft)}
-.zrule{margin-top:8px;background:var(--bg2)}
-.zrule>.zr{grid-template-columns:1fr}
+.zrule .zr{grid-template-columns:1fr}
 .zrule p{margin:0;font:700 14px/1.6 Tajawal;color:var(--soft)}
 .zrule q{display:block;font:700 15.5px/1.8 Tajawal;color:var(--ink);quotes:"«" "»";text-wrap:pretty}
 .zrule small{display:block;font:700 12.5px Tajawal;color:var(--soft)}
@@ -520,11 +531,15 @@ header.band>.sxo{font-size:12.5px}
 .zfn b{display:block;font:900 13.5px Tajawal;color:var(--btn,var(--accent))}
 @media(min-width:701px){
  .zfarq{max-width:760px}
- .zfg{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(5,auto);column-gap:10px;row-gap:0}
+ .zfg{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(5,auto);column-gap:10px;row-gap:0}
+ .zfc+.zfc,.zfc.open+.zfc{margin-top:0}
  .zfc:not(.zrule){display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;align-content:start}
- .zfg .zr{grid-template-columns:1fr;gap:2px;align-content:start}
+ .zfc:not(.zrule)>.zfp,.zfc:not(.zrule)>.zfp>div{display:contents}
+ .zfc:not(.zrule):not(.open) .zr{display:none}
+ .zfg .zfc:not(.zrule) .zr{grid-template-columns:1fr;gap:2px;align-content:start}
+ .zrule{grid-column:1/-1;margin-top:10px!important}
 }
-.zfsub .nw{white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.zfc,.zfp,.zfp .zr,.zfh svg{transition:none!important;animation:none!important;transform:none!important}}
 </style><!--/ziyada-->
 </head>
 <body>
@@ -562,7 +577,7 @@ header.band>.sxo{font-size:12.5px}
    <div class="eshare"><button id="shareep" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.7l6.8-4M8.6 13.3l6.8 4" stroke="currentColor" stroke-width="2"/></svg><span>شارك الحلقة</span></button><button id="copyep" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 8V5.5A2.5 2.5 0 0 0 13.5 3h-7A2.5 2.5 0 0 0 4 5.5v9A2.5 2.5 0 0 0 6.5 17H8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>نسخ الرابط</span></button><a id="dlep" href="#" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.5 10L12 15.5 17.5 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 18.5V20a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>تنزيل الحلقة</span></a><a id="waraqa" href="waraqa/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg><span>ورقة عمل للطباعة</span></a></div>
    <details class="pfold"><summary><i></i>ما في هذه الحلقة <small>(ثمانية مبطلات)</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ol><li><b>١</b><span>الكلام عمدًا</span></li><li><b>٢</b><span>الضحك</span></li><li><b>٣</b><span>الأكل</span></li><li><b>٤</b><span>الشرب</span></li><li><b>٥</b><span>انكشاف العورة</span></li><li><b>٦</b><span>الانحراف الكثير عن جهة القبلة</span></li><li><b>٧</b><span>العبث الكثير المتوالي</span></li><li><b>٨</b><span>انتقاض الطهارة</span></li></ol></details>
 <!--ziyada-->
-   <section class="zrel" aria-label="حلقات ذات صلة"><h3 class="zrelh"><i></i>حلقات ذات صلة</h3><div class="zrelg"><a class="zrc" href="../shurut/" style="--c:#E0663A;--i:0" title="صلّيت ثم تذكّرت أنك كنت على غير وضوء، فماذا تفعل؟"><b>١</b><span><strong>شروط الصلاة</strong><small>أحكام الصلاة</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="zrc" href="../akhta/" style="--c:#C27C0E;--i:1" title="ما الذي وصفه النبي ﷺ بأنه اختلاس يختلسه الشيطان من صلاة العبد؟"><b>٧</b><span><strong>أخطاء تقع في الصلاة</strong><small>أحكام الصلاة</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+   <section class="zrel" aria-label="حلقات ذات صلة"><h3 class="zrelh"><i></i>حلقات ذات صلة</h3><div class="zrelg"><a class="zrc" href="../shurut/" style="--c:#E0663A;--i:0" title="صلّيت ثم تذكّرت أنك كنت على غير وضوء، فماذا تفعل؟"><b>١</b><span><strong>شروط الصلاة</strong><small>أحكام الصلاة</small></span><span class="zgo">شاهد<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="zrc" href="../akhta/" style="--c:#C27C0E;--i:1" title="ما الذي وصفه النبي ﷺ بأنه اختلاس يختلسه الشيطان من صلاة العبد؟"><b>٧</b><span><strong>أخطاء تقع في الصلاة</strong><small>أحكام الصلاة</small></span><span class="zgo">شاهد<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
 <script>(function(){var s=document.currentScript.parentNode;try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return}catch(e){return}s.classList.add('zw');new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){s.classList.add('in');o.disconnect()}})},{threshold:.4}).observe(s)})();</script></section>
 <!--/ziyada-->
    <button class="pbrowse" type="button" data-drw aria-controls="drw"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>تصفّح حلقات السلسلة كلها</button>
