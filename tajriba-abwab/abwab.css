@@ -1,0 +1,97 @@
+/* تجربة الأبواب: ثلاثة نماذج فوق التصميم الأصلي، تُفعَّل بصنف على <html> (ab1 / ab2 / ab3) */
+
+/* ===== مشترك بين النماذج الثلاثة ===== */
+.ab1 .arc b,.ab2 .arc b,.ab3 .arc b{text-wrap:balance}
+/* «قريبًا» ينتقل إلى داخل الباب فيقصر العنوان الطويل ولا تتغير كلماته */
+.ab1 .arc.soon .soontag,.ab2 .arc.soon .soontag,.ab3 .arc.soon .soontag{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ab1 .arc.soon b br,.ab2 .arc.soon b br,.ab3 .arc.soon b br{display:none}
+.ab1 .arc svg,.ab2 .arc svg,.ab3 .arc svg{transition:transform .32s cubic-bezier(.34,1.56,.64,1)}
+.ab1 .arc:active svg,.ab2 .arc:active svg,.ab3 .arc:active svg{transform:scale(.955);transition-duration:.12s}
+
+/* ===== النموذج الأول: الهوية الحالية بعمق خفيف ===== */
+.ab1 .arc svg{filter:drop-shadow(0 3px 4px rgba(70,40,10,.16))}
+.ab1 .arc .x-halo{opacity:.55;transition:opacity .3s}
+.ab1 .arc[aria-current=true] .x-halo{opacity:1}
+.ab1 .arc .x-sheen{transform:translateX(-130px);opacity:0}
+.ab1 .arc.flash .x-sheen{animation:abSheen .85s cubic-bezier(.3,.6,.3,1) 1}
+@keyframes abSheen{from{transform:translateX(-60px);opacity:1}to{transform:translateX(130px);opacity:1}}
+.ab1 .arc{--pl:linear-gradient(90deg,var(--stone2),color-mix(in srgb,var(--stone) 70%,#fff) 50%,var(--stone2))}
+.ab1 .arow{background:linear-gradient(var(--stone) 0 11px,color-mix(in srgb,var(--stone2) 60%,transparent) 11px 12px,rgba(70,40,10,.07) 12px,transparent 22px)}
+
+.ab1 .arc,.ab2 .arc,.ab3 .arc{border-inline-start-color:transparent;background:var(--pl) right top/10px 100% no-repeat border-box}
+.ab1 .arc:last-child,.ab2 .arc:last-child,.ab3 .arc:last-child{border-inline-end-color:transparent;background:var(--pl) right top/10px 100% no-repeat border-box,var(--pl) left top/10px 100% no-repeat border-box}
+.ab1 .arc.soon b,.ab2 .arc.soon b,.ab3 .arc.soon b{font-size:13px}
+
+/* ===== النموذجان الثاني والثالث: أبواب معمارية مجسمة ===== */
+.ab2 .arow,.ab3 .arow{
+ 
+ background:linear-gradient(color-mix(in srgb,var(--stone) 85%,#fff) 0 2px,var(--stone) 2px 10px,color-mix(in srgb,var(--stone2) 80%,#000 6%) 10px 12px,rgba(60,35,10,.13) 12px,transparent 26px)}
+.ab2 .arc,.ab3 .arc{--pl:linear-gradient(90deg,color-mix(in srgb,var(--stone2) 88%,#000),color-mix(in srgb,var(--stone) 50%,#fff) 40%,var(--stone) 62%,color-mix(in srgb,var(--stone2) 92%,#000))}
+.ab2 .arc .face,.ab3 .arc .face{fill:none;stroke:none}
+.ab2 .arc[aria-current=true] .face,.ab3 .arc[aria-current=true] .face{fill:none}
+.ab2 .arc .d-glow,.ab3 .arc .d-glow{opacity:calc(.22 + .62 * var(--lit,.6));transition:opacity .5s}
+.ab2 .arc .d-pool,.ab3 .arc .d-pool{opacity:calc(.6 * var(--lit,.6))}
+.ab2 .arc .d-mold,.ab3 .arc .d-mold{stroke-width:1.5;transition:stroke-width .25s}
+.ab2 .arc[aria-current=true] .d-mold,.ab3 .arc[aria-current=true] .d-mold{stroke-width:2.6}
+.ab2 .arc{--lit:.55}
+.ab2 .arc[aria-current=true]{--lit:1}
+.ab2 .arc.flash .d-glow{animation:abLightOn .8s ease-out 1}
+@keyframes abLightOn{0%{opacity:.15}45%{opacity:1}100%{opacity:.84}}
+.ab2 .arc.flash svg,.ab3 .arc.flash svg{animation:abSettle .55s cubic-bezier(.34,1.4,.64,1) 1}
+@keyframes abSettle{0%{transform:translateY(2px) scale(.97)}100%{transform:none}}
+.ab2 .arc:focus-visible .d-mold,.ab3 .arc:focus-visible .d-mold{stroke:var(--ink);stroke-width:3}
+
+/* ===== النموذج الثالث: الإضاءة مرتبطة بالتقدم ===== */
+.ab3 .arc{--lit:.12;--fill:0}
+.ab3 .arc.done{--lit:.75;--fill:1}
+.ab3 .arc[aria-current=true]{--lit:.9}
+.ab3 .arc .d-aura{opacity:0;transition:opacity .5s}
+.ab3 .arc[aria-current=true] .d-aura{opacity:1}
+.ab3 .arc .d-fillr{transform-box:view-box;transform-origin:50px 53px;transform:scaleY(var(--fill));transition:transform .6s ease}
+.ab3 .arc.flash .d-glow{animation:abLightOn .8s ease-out 1}
+/* توهج قصير عند إتمام الحلقة */
+.ab3 .arc.fx-done .d-glow{animation:abDoneGlow 1.3s ease-out 1}
+.ab3 .arc.fx-done .d-pool{animation:abPool 1.3s ease-out 1}
+.ab3 .arc.fx-done .d-mold{animation:abMold 1.3s ease-out 1}
+.ab3 .arc.fx-done .d-aura{animation:abAura 1.3s ease-out 1}
+@keyframes abMold{0%{stroke-width:1.5}35%{stroke-width:3.6}100%{stroke-width:2.6}}
+@keyframes abAura{0%{opacity:0}35%{opacity:1}100%{opacity:var(--aur,0)}}
+.ab3 .arc[aria-current=true]{--aur:1}
+.ab3 .arc.fx-done .chk{animation:abPop .6s cubic-bezier(.34,1.56,.64,1) .35s 1 both;transform-origin:80px 100px;transform-box:view-box}
+@keyframes abDoneGlow{0%{opacity:.3}30%{opacity:1;filter:brightness(1.25)}100%{opacity:calc(.22 + .62 * var(--lit))}}
+@keyframes abPool{0%{transform:scaleX(.5);opacity:.2}40%{transform:scaleX(1.25);opacity:.9}100%{transform:none}}
+.ab3 .arc .d-pool{transform-origin:50px 111px;transform-box:view-box}
+@keyframes abPop{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}
+/* ضوء ذهبي يسري على إطار القوس عند الدرجة الكاملة */
+.ab3 .arc .d-gold{opacity:0;stroke-dasharray:300;stroke-dashoffset:300}
+.ab3 .arc.fx-full .d-gold{animation:abGold 1.9s ease-in-out 1}
+@keyframes abGold{0%{opacity:1;stroke-dashoffset:300}55%{opacity:1;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}
+.ab3 .arc.fx-full .d-glow{animation:abDoneGlow 1.9s ease-out 1}
+/* تموج مائي أزرق قصير في الطهارة */
+.ab3 .arc .d-rip{opacity:0;transform-origin:50px 112px;transform-box:view-box}
+.ab3 .arc.fx-rip .d-rip{animation:abRip .62s ease-out 1 both}
+.ab3 .arc.fx-rip .d-rip.r2{animation-delay:.1s}
+.ab3 .arc.fx-rip .d-rip.r3{animation-delay:.2s}
+@keyframes abRip{0%{opacity:.85;transform:scale(.2)}100%{opacity:0;transform:scale(1.25)}}
+
+/* احترام إعداد تقليل الحركة: تبقى الإضاءة ثابتة بلا حركة */
+@media (prefers-reduced-motion:reduce){
+ .ab1 .arc *,.ab2 .arc *,.ab3 .arc *,.ab1 .arc svg,.ab2 .arc svg,.ab3 .arc svg{animation:none!important;transition:none!important}
+ .ab1 .arc .x-sheen{display:none}
+}
+
+/* ===== شريط المقارنة: في نسخة التجربة فقط ===== */
+.abbar{position:fixed;z-index:60;bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);direction:rtl;
+ display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:rgba(40,26,16,.92);box-shadow:0 8px 24px rgba(0,0,0,.25);
+ font:700 14px Tajawal,sans-serif;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);max-width:calc(100vw - 16px)}
+.abbar button{border:0;background:none;color:#F4E7D4;font:inherit;padding:8px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;min-height:38px}
+.abbar button[aria-pressed=true]{background:#F4E7D4;color:#3B2416;font-weight:900}
+.abbar .abt{color:#CDB79B;font-size:12px;padding:0 6px 0 2px;white-space:nowrap}
+.abbar .abx{font-size:18px;padding:6px 10px;color:#CDB79B}
+.abbar.min>*:not(.abopen){display:none}
+.abbar .abopen{display:none}
+.abbar.min .abopen{display:block}
+.abdemo{position:fixed;z-index:60;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 56px);left:50%;transform:translateX(-50%);direction:rtl;display:flex;gap:6px}
+.abdemo[hidden]{display:none}
+.abdemo button{border:1px solid rgba(255,255,255,.25);background:rgba(40,26,16,.85);color:#F4E7D4;font:700 13px Tajawal,sans-serif;padding:7px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+@media (max-width:370px){.abbar button{padding:8px 8px}.abbar .abt{display:none}}
