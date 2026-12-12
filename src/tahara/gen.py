@@ -8,6 +8,9 @@ STRIP_CSS_OLD = ('.tlink{display:flex;align-items:center;justify-content:center;
                  'border-radius:14px;background:#E6F3FD;color:#0B4F8A;text-decoration:none;font-size:18px;border:1px solid #BFDDF5}'
                  '.tlink b{font-weight:900}.tlink span{font-weight:700;color:#2F6FA3}.tlink svg{width:20px;height:20px;flex:none}')
 src = open(os.path.join(ROOT, 'index.html'), encoding='utf8').read()
+# remove what src/safahat/gen.js injected into the prayer page (search lens, credit ornament, extras); it injects them again after this script
+src = re.sub(r'<!--(bahth|raisiya|ziyada)-->.*?<!--/\1-->\n?', '', src, flags=re.S)
+src = re.sub(r'/\*z\*/.*?/\*/z\*/', '', src, flags=re.S)
 # remove what an earlier run injected into the prayer page (strip, sections card and their styles)
 src = re.sub(r'<a class="tlink" href="tahara/">.*?</a>\n  ', '', src, flags=re.S)
 src = re.sub(r'<!--secs-->.*?<!--/secs-->\n?', '', src, flags=re.S)
