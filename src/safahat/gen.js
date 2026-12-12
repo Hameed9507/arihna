@@ -135,11 +135,12 @@ footer{padding-top:14px;padding-bottom:22px}
 `;
 
 // سؤال الحلقة على الجوال: يُقسم عند الفاصلة الأقرب إلى الوسط، فلا تنقطع عبارة
-function askHtml(a) {
+// وفي «أحكام الطهارة» يُقسم عندها على اللابتوب أيضًا (اعتمده حميد 12 ديسمبر 2026)
+function askHtml(a, always) {
   const cs = [...a.matchAll(/، /g)].map(m => m.index);
   if (!cs.length) return saw(a);
   const c = cs.reduce((b, x) => Math.abs(x - a.length / 2) < Math.abs(b - a.length / 2) ? x : b);
-  return saw(a.slice(0, c + 1)) + '<br class="mbr"> ' + saw(a.slice(c + 2));
+  return saw(a.slice(0, c + 1)) + (always ? '<br> ' : '<br class="mbr"> ') + saw(a.slice(c + 2));
 }
 
 const COUNTS = SECTIONS.map(S => grab(fs.readFileSync(path.join(ROOT, S.src), 'utf8'), 'EPS').filter(e => e.ready).length);
@@ -289,7 +290,7 @@ for (const [si, S] of SECTIONS.entries()) {
       ? `<a class="arrow" href="../${x.id}/" data-l="${label.replace('الحلقة ', '')}" aria-label="${label}: ${esc(x.title)}">${svg}</a>`
       : `<span class="arrow off" aria-hidden="true">${svg}</span>`;
     const top = `<nav class="pbar" aria-label="السلسلة"><a class="pbrand" href="../"><b>أرِحنا بها</b><small>${S.brand}</small></a><span class="pacts">${SXBTN}<button class="pall" type="button" data-drw aria-expanded="false" aria-controls="drw">${GRID}كل الحلقات</button></span></nav>
-<div class="band phead"><div class="wrap"><div class="titlerow">${arrow(prev, '', 'الحلقة السابقة', AR_R)}<div class="tt"><div class="epno"><span>الحلقة ${ORDW[e.n - 1].replace(/ /g, '\u00A0')}</span>${e.count ? ` <span>· ${esc(e.count)}</span>` : ''}</div><h1>${saw(t)}</h1></div>${arrow(next, '', 'الحلقة التالية', AR_L)}</div><div class="marc"><div class="arcade" id="arcade" aria-label="حلقات السلسلة"></div></div>${e.ask ? `<p class="pask">${askHtml(e.ask)}</p>` : ''}</div></div>
+<div class="band phead"><div class="wrap"><div class="titlerow">${arrow(prev, '', 'الحلقة السابقة', AR_R)}<div class="tt"><div class="epno"><span>الحلقة ${ORDW[e.n - 1].replace(/ /g, '\u00A0')}</span>${e.count ? ` <span>· ${esc(e.count)}</span>` : ''}</div><h1>${saw(t)}</h1></div>${arrow(next, '', 'الحلقة التالية', AR_L)}</div><div class="marc"><div class="arcade" id="arcade" aria-label="حلقات السلسلة"></div></div>${e.ask ? `<p class="pask">${askHtml(e.ask, S.sub === 'tahara/')}</p>` : ''}</div></div>
 <script>(function(){var h=document.querySelector('.phead h1');if(!h)return;function fit(){h.style.fontSize='';var s=parseFloat(getComputedStyle(h).fontSize);while(h.scrollWidth>h.clientWidth+1&&s>26){s-=1;h.style.fontSize=s+'px';}}fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('resize',fit);})();</script>
 `;
     const O = OTHER[si];
