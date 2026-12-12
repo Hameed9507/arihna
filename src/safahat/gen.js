@@ -136,11 +136,12 @@ footer{padding-top:14px;padding-bottom:22px}
 
 // سؤال الحلقة على الجوال: يُقسم عند الفاصلة الأقرب إلى الوسط، فلا تنقطع عبارة
 // وفي «أحكام الطهارة» يُقسم عندها على اللابتوب أيضًا (اعتمده حميد 12 ديسمبر 2026)
+// وإن لم تكن فيه فاصلة قُسم قبل «فهل» ونحوها، وبقيت الكلمة في أول السطر الثاني
 function askHtml(a, always) {
-  const cs = [...a.matchAll(/، /g)].map(m => m.index);
+  const cs = [...a.matchAll(/، | (?=ف(?:هل|ما|ماذا|كيف|متى) )/g)].map(m => [m.index, m[0].length]);
   if (!cs.length) return saw(a);
-  const c = cs.reduce((b, x) => Math.abs(x - a.length / 2) < Math.abs(b - a.length / 2) ? x : b);
-  return saw(a.slice(0, c + 1)) + (always ? '<br> ' : '<br class="mbr"> ') + saw(a.slice(c + 2));
+  const [c, n] = cs.reduce((b, x) => Math.abs(x[0] - a.length / 2) < Math.abs(b[0] - a.length / 2) ? x : b);
+  return saw(a.slice(0, c + n - 1)) + (always ? '<br> ' : '<br class="mbr"> ') + saw(a.slice(c + n));
 }
 
 const COUNTS = SECTIONS.map(S => grab(fs.readFileSync(path.join(ROOT, S.src), 'utf8'), 'EPS').filter(e => e.ready).length);
