@@ -113,12 +113,22 @@ function apply(){
   var svg=arc.querySelector('svg');if(!svg)return;
   if(!ORIG.has(arc))ORIG.set(arc,svg.outerHTML);
   else{svg.outerHTML=ORIG.get(arc);svg=arc.querySelector('svg');}
-  if(model===1)model1(arc,svg);
-  else if(model>=2)model23(arc,svg,model);
+  try{
+   if(model===1)model1(arc,svg);
+   else if(model>=2)model23(arc,svg,model);
+  }catch(err){showErr(err);}
  });
  liveFill();
 }
-function setModel(m){
+function showErr(err){
+ var n=document.querySelector('.abbar .aberr');
+ if(n){n.hidden=false;n.textContent='تعذّر رسم النموذج في هذا المتصفح: '+(err&&err.message||err);}
+}
+function setModel(m,fromUser){
+ if(fromUser){
+  var r=arcade.getBoundingClientRect();
+  if(r.top<0||r.bottom>innerHeight){arcade.scrollIntoView({block:'center',behavior:'smooth'});}
+ }
  model=m;
  document.documentElement.classList.remove('ab1','ab2','ab3');
  if(m)document.documentElement.classList.add('ab'+m);
@@ -163,13 +173,13 @@ document.addEventListener('abwab:full',function(e){if(e.detail)queue(e.detail.id
 /* شريط المقارنة */
 var bar=document.createElement('div');bar.className='abbar';bar.setAttribute('role','group');bar.setAttribute('aria-label','نماذج الأبواب');
 bar.innerHTML='<span class="abt">الأبواب</span>'+['الأصلي','النموذج ١','النموذج ٢','النموذج ٣'].map(function(t,k){return '<button type="button" data-m="'+k+'" aria-pressed="false">'+t+'</button>';}).join('')+
- '<button type="button" class="abx" aria-label="تصغير الشريط">×</button><button type="button" class="abopen">النماذج</button>';
+ '<button type="button" class="abx" aria-label="تصغير الشريط">×</button><button type="button" class="abopen">النماذج</button><span class="aberr" hidden></span>';
 var demo=document.createElement('div');demo.className='abdemo';demo.hidden=true;
 demo.innerHTML='<button type="button" data-d="done">معاينة الإتمام</button><button type="button" data-d="full">معاينة الدرجة الكاملة</button>';
 document.body.appendChild(demo);document.body.appendChild(bar);
 bar.addEventListener('click',function(e){
  var b=e.target.closest('button');if(!b)return;
- if(b.dataset.m)setModel(+b.dataset.m);
+ if(b.dataset.m)setModel(+b.dataset.m,true);
  else if(b.classList.contains('abx'))bar.classList.add('min'),demo.hidden=true;
  else if(b.classList.contains('abopen'))bar.classList.remove('min'),demo.hidden=model!==3;
 });

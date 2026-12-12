@@ -95,3 +95,6 @@
 .abdemo[hidden]{display:none}
 .abdemo button{border:1px solid rgba(255,255,255,.25);background:rgba(40,26,16,.85);color:#F4E7D4;font:700 13px Tajawal,sans-serif;padding:7px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
 @media (max-width:370px){.abbar button{padding:8px 8px}.abbar .abt{display:none}}
+
+.abbar .aberr{position:absolute;bottom:100%;margin-bottom:8px;left:0;right:0;background:#B8323F;color:#fff;font:700 12px Tajawal,sans-serif;padding:6px 10px;border-radius:10px;text-align:center}
+.abbar .aberr[hidden]{display:none}
