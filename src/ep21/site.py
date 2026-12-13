@@ -37,7 +37,7 @@ QUIZ = [
 ]
 OLD = " {id:'janaza',n:21,title:'صلاة الجنازة',ready:false},\n];"
 assert H.count(OLD) == 1, 'janaza door not found'
-EP = (" {id:'janaza',n:21,title:'صلاة الجنازة',ask:'ماذا تقول بعد كل تكبيرة من تكبيرات صلاة الجنازة؟',count:'سبعة أحكام',accent:'#9A7CA5',btn:'#7F6680',ready:true,sec:205,edu:'ep21-edu.mp4',poster:'ep21.jpg',\n"
+EP = (" {id:'janaza',n:21,title:'صلاة الجنازة',ask:'ماذا تقول بعد كل تكبيرة من تكبيرات صلاة الجنازة؟',share:'صلاة الجنازة أربع تكبيرات\\n\\nفهل تعرف ماذا تقول بعد كل تكبيرة؟\\nوهل تعرف كيف تقضي ما فاتك منها؟',count:'سبعة أحكام',accent:'#9A7CA5',btn:'#7F6680',ready:true,sec:205,edu:'ep21-edu.mp4',poster:'ep21.jpg',\n"
       "  items:[" + ','.join(js(s) for s in ITEMS) + "],\n"
       "  notes:[" + ','.join(js(s) for s in NOTES) + "],src:'الأحكام من فتاوى الشيخ ابن باز، والأحاديث من صحيحي البخاري ومسلم وسنن النسائي.'},\n"
       " {id:'rawatib',n:22,title:'السنن الرواتب',ready:false},\n];")
@@ -46,6 +46,9 @@ i = H.index('const QUIZ={'); j = H.index('\n};', i)
 Q = ("" if H[:j].rstrip().endswith(',') else ",") + "\n janaza:[\n" + ',\n'.join("  {q:%s,o:[%s],x:%s}" % (js(q), ','.join(js(o) for o in os), js(x)) for q, os, x in QUIZ) + "],"
 assert 'janaza:[' not in H[i:j]
 H = H[:j] + Q + H[j:]
+OM = "const epMsg=e=>e.ask?e.ask+'\\nشاهد"
+assert H.count(OM) == 1, 'epMsg not found'
+H = H.replace(OM, "const epMsg=e=>(e.share||e.ask)?(e.share?e.share+'\\n':e.ask)+'\\nشاهد")
 OW = "'التاسعة عشرة','العشرون'];"
 H = H.replace(OW, "'التاسعة عشرة','العشرون','الحادية والعشرون','الثانية والعشرون','الثالثة والعشرون','الرابعة والعشرون','الخامسة والعشرون'];")
 P.write_text(H, encoding='utf-8'); print('ok', P)
