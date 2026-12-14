@@ -67,6 +67,7 @@ header.band,#list,.howwrap,.info .titlerow{display:none!important}
 .phead h1{font:700 clamp(38px,6vw,58px)/1.2 Amiri,serif;margin:0;text-wrap:balance}
 .pask{margin:14px auto 0;max-width:460px;background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--accent);border-radius:14px;padding:10px 16px;font:700 17px/1.65 Tajawal;text-wrap:balance}
 .pask .kw{font:700 1.8em/1 Amiri,serif;color:#D9541A;background:linear-gradient(transparent 58%,rgba(240,140,60,.28) 58% 90%,transparent 90%);padding:0 5px;margin-inline-end:2px}
+.pask .al{white-space:nowrap}
 button.pall{cursor:pointer}
 .pall.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 .drw{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto;overscroll-behavior:contain}
@@ -142,6 +143,8 @@ footer{padding-top:14px;padding-bottom:22px}
 // وإن لم تكن فيه فاصلة قُسم قبل «فهل» ونحوها، وبقيت الكلمة في أول السطر الثاني
 // كلمة مقتبسة في أول السؤال مثل «دعهما» تبرز بلون وخط مختلفين كما في صورة المشاركة (طلبه حميد 14 ديسمبر 2026)
 const askKw = h => h.replace(/^(«[^»]+»)\s*/, '<span class="kw">$1</span><br>');
+// أسطر السؤال المحددة سلفًا (askLines) حتى لا ينكسر السطر وسط عبارة على أي شاشة (طلبه حميد 14 ديسمبر 2026)
+const askLinesHtml = L => L.map((x, i) => `<span class="al">${i === 0 && /^«[^»]+»$/.test(x) ? `<span class="kw">${x}</span>` : saw(x)}</span>`).join('<br>');
 function askHtml(a, always) { return askKw(askHtml0(a, always)); }
 function askHtml0(a, always) {
   const cs = [...a.matchAll(/، | (?=ف(?:هل|ما|ماذا|كيف|متى) )/g)].map(m => [m.index, m[0].length]);
@@ -297,7 +300,7 @@ for (const [si, S] of SECTIONS.entries()) {
       ? `<a class="arrow" href="../${x.id}/" data-l="${label.replace('الحلقة ', '')}" aria-label="${label}: ${esc(x.title)}">${svg}</a>`
       : `<span class="arrow off" aria-hidden="true">${svg}</span>`;
     const top = `<nav class="pbar" aria-label="السلسلة"><a class="pbrand" href="../"><b>أرِحنا بها</b><small>${S.brand}</small></a><span class="pacts">${SXBTN}<button class="pall" type="button" data-drw aria-expanded="false" aria-controls="drw">${GRID}كل الحلقات</button></span></nav>
-<div class="band phead"><div class="wrap"><div class="titlerow">${arrow(prev, '', 'الحلقة السابقة', AR_R)}<div class="tt"><div class="epno"><span>الحلقة ${ORDW[e.n - 1].replace(/ /g, '\u00A0')}</span>${e.count ? ` <span>· ${esc(e.count)}</span>` : ''}</div><h1>${saw(noLone(t))}</h1></div>${arrow(next, '', 'الحلقة التالية', AR_L)}</div><div class="marc"><div class="arcade" id="arcade" aria-label="حلقات السلسلة"></div></div>${e.ask ? `<p class="pask">${askHtml(e.ask, S.sub === 'tahara/')}</p>` : ''}</div></div>
+<div class="band phead"><div class="wrap"><div class="titlerow">${arrow(prev, '', 'الحلقة السابقة', AR_R)}<div class="tt"><div class="epno"><span>الحلقة ${ORDW[e.n - 1].replace(/ /g, '\u00A0')}</span>${e.count ? ` <span>· ${esc(e.count)}</span>` : ''}</div><h1>${saw(noLone(t))}</h1></div>${arrow(next, '', 'الحلقة التالية', AR_L)}</div><div class="marc"><div class="arcade" id="arcade" aria-label="حلقات السلسلة"></div></div>${e.ask ? `<p class="pask">${e.askLines ? askLinesHtml(e.askLines) : askHtml(e.ask, S.sub === 'tahara/')}</p>` : ''}</div></div>
 <script>(function(){var h=document.querySelector('.phead h1');if(!h)return;function fit(){h.style.fontSize='';var s=parseFloat(getComputedStyle(h).fontSize);while(h.scrollWidth>h.clientWidth+1&&s>26){s-=1;h.style.setProperty('font-size',s+'px','important');}}fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('resize',fit);})();</script>
 `;
     const O = OTHER[si];
@@ -359,7 +362,7 @@ document.querySelectorAll('[data-drw]').forEach(function(b){b.addEventListener('
     }
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'index.html'), h);
-    manifest.push({ id: e.id, n: e.n, title: t, ask: e.ask || '', accent: e.accent, poster: path.join(ROOT, S.sub, e.poster.split('?')[0]), out: path.join(dir, 'og.jpg'), section: S.sub ? 'tahara' : 'salah' });
+    manifest.push({ id: e.id, n: e.n, title: t, ask: e.ask || '', askLines: e.askLines || null, accent: e.accent, poster: path.join(ROOT, S.sub, e.poster.split('?')[0]), out: path.join(dir, 'og.jpg'), section: S.sub ? 'tahara' : 'salah' });
     built++;
   });
   fs.writeFileSync(path.join(__dirname, 'manifest-' + (S.sub ? 'tahara' : 'salah') + '.json'), JSON.stringify(manifest, null, 1));

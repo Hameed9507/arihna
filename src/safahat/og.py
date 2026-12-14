@@ -19,6 +19,9 @@ def glue(t):
 # كلمة مقتبسة في أول السؤال مثل «دعهما» تبرز بلون وخط مختلفين (طلبه حميد 14 ديسمبر 2026)
 def kw(h): return re.sub(r'^(«[^»]+»)\s*', r'<span class="kw">\1</span><br>', h)
 
+# أسطر السؤال المحددة سلفًا (askLines) بلا كسر وسط عبارة
+def lines(L): return '<br>'.join(('<span class="kw">'+html.escape(x)+'</span>') if i==0 and re.fullmatch(r'«[^»]+»',x) else '<span style="white-space:nowrap">'+html.escape(x).replace('ﷺ','<span class="saw">ﷺ</span>')+'</span>' for i,x in enumerate(L))
+
 def page(m):
     sub = 'مفتاح الصلاة · أحكام الطهارة' if m['section'] == 'tahara' else 'سلسلة في أحكام الصلاة'
     f = FONTS.as_uri()
@@ -45,7 +48,7 @@ h1{{font:700 100px/1.3 Amiri,serif;color:var(--a);margin:0 0 8px;white-space:now
 </style></head><body>
 <div class="txt"><div class="ser">أرِحنا بها <small>{sub}</small></div>
 <div class="no">الحلقة {ORDW[m['n']-1]}</div><h1 id="t">{e(m['title'])}</h1>
-<div class="ask" id="q">{kw(e(glue(m['ask'])).replace('ﷺ','<span class="saw">ﷺ</span>'))}</div></div>
+<div class="ask" id="q">{lines(m['askLines']) if m.get('askLines') else kw(e(glue(m['ask'])).replace('ﷺ','<span class="saw">ﷺ</span>'))}</div></div>
 <div class="pos"><img src="{pathlib.Path(m['poster']).as_uri()}"><div class="play"><svg width="38" height="38" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></div></div>
 </body></html>"""
 
