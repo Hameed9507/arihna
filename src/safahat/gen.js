@@ -141,7 +141,7 @@ footer{padding-top:14px;padding-bottom:22px}
 // وفي «أحكام الطهارة» يُقسم عندها على اللابتوب أيضًا (اعتمده حميد 12 ديسمبر 2026)
 // وإن لم تكن فيه فاصلة قُسم قبل «فهل» ونحوها، وبقيت الكلمة في أول السطر الثاني
 // كلمة مقتبسة في أول السؤال مثل «دعهما» تبرز بلون وخط مختلفين كما في صورة المشاركة (طلبه حميد 14 ديسمبر 2026)
-const askKw = h => h.replace(/^(«[^»]+»)/, '<span class="kw">$1</span>');
+const askKw = h => h.replace(/^(«[^»]+»)\s*/, '<span class="kw">$1</span><br>');
 function askHtml(a, always) { return askKw(askHtml0(a, always)); }
 function askHtml0(a, always) {
   const cs = [...a.matchAll(/، | (?=ف(?:هل|ما|ماذا|كيف|متى) )/g)].map(m => [m.index, m[0].length]);
