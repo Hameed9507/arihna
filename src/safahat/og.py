@@ -16,6 +16,9 @@ def glue(t):
     t=re.sub(r'\s+ﷺ','\u00A0ﷺ',t)
     return re.sub(GLUE,lambda m:m.group(1)+'\u00A0',t)
 
+# كلمة مقتبسة في أول السؤال مثل «دعهما» تبرز بلون وخط مختلفين (طلبه حميد 14 ديسمبر 2026)
+def kw(h): return re.sub(r'^(«[^»]+»)', r'<span class="kw">\1</span>', h)
+
 def page(m):
     sub = 'مفتاح الصلاة · أحكام الطهارة' if m['section'] == 'tahara' else 'سلسلة في أحكام الصلاة'
     f = FONTS.as_uri()
@@ -35,13 +38,14 @@ background:radial-gradient(120% 90% at 70% 20%,#FBF4E8,#F1E2C9);--a:{m['accent']
 h1{{font:700 100px/1.3 Amiri,serif;color:var(--a);margin:0 0 8px;white-space:nowrap}}
 .ask{{font:700 31px/1.55 Tajawal;border-inline-start:6px solid var(--a);padding-inline-start:16px;max-width:620px;text-wrap:balance}}
 .saw{{font-family:Amiri,serif}}
+.kw{{font:700 48px/1 Amiri,serif;color:#D9541A;text-shadow:0 2px 0 rgba(255,255,255,.7);background:linear-gradient(transparent 58%,rgba(240,140,60,.28) 58% 90%,transparent 90%);padding:0 6px;margin-inline-end:4px}}
 .pos{{position:absolute;left:92px;top:62px;width:300px;height:500px;border-radius:26px;overflow:hidden;border:7px solid var(--a);box-shadow:0 22px 40px rgba(60,30,10,.28);transform:rotate(-3deg);background:#000}}
 .pos img{{width:100%;height:100%;object-fit:cover;object-position:top;display:block}}
 .play{{position:absolute;left:50%;bottom:34px;width:84px;height:84px;margin-left:-42px;border-radius:50%;background:var(--a);opacity:.93;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.25)}}
 </style></head><body>
 <div class="txt"><div class="ser">أرِحنا بها <small>{sub}</small></div>
 <div class="no">الحلقة {ORDW[m['n']-1]}</div><h1 id="t">{e(m['title'])}</h1>
-<div class="ask" id="q">{e(glue(m['ask'])).replace('ﷺ','<span class="saw">ﷺ</span>')}</div></div>
+<div class="ask" id="q">{kw(e(glue(m['ask'])).replace('ﷺ','<span class="saw">ﷺ</span>'))}</div></div>
 <div class="pos"><img src="{pathlib.Path(m['poster']).as_uri()}"><div class="play"><svg width="38" height="38" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></div></div>
 </body></html>"""
 
