@@ -15,6 +15,8 @@ const GLUE = /(?:(?<=[\s\u00A0])|^)(لا|في|إلى|على|عن|من|حتى|أ�
 const glue = t => KEEP.reduce((s, k) => s.split(k).join(k.replace(/ /g, '\u00A0')), t)
   .replace(/(\S+) (عشر|عشرة) (\S+)/g, '$1\u00A0$2\u00A0$3').replace(/\s+(ﷺ|بن)(?=[\s»،.:]|$)/g, '\u00A0$1').replace(GLUE, '$1\u00A0');
 const saw = s => esc(glue(String(s))).replace(/ﷺ/g, '<span class="saw">ﷺ</span>');
+// عنوان الحلقة: لا تبقى كلمة وحدها في سطر — حتى ثلاث كتل سطر واحد، وأكثر من ذلك تلتصق أول كتلتين وآخر كتلتين
+const noLone = s => { const u = glue(String(s)).split(' '); if (u.length <= 3) return u.join('\u00A0'); const mid = u.slice(2, -2).join(' '); return u.slice(0, 2).join('\u00A0') + ' ' + (mid ? mid + ' ' : '') + u.slice(-2).join('\u00A0'); };
 
 const SECTIONS = [
   { src: 'index.html', sub: '', brand: 'سلسلة في أحكام الصلاة', browse: 'تصفّح حلقات السلسلة كلها', siteLabel: 'أرِحنا بها' },
@@ -59,7 +61,7 @@ header.band,#list,.howwrap,.info .titlerow{display:none!important}
 .pall svg{width:16px;height:16px}
 .phead{text-align:center;padding-bottom:0!important}
 .phead .titlerow{display:flex;align-items:center;gap:12px;max-width:720px;margin:0 auto}
-.phead .tt{flex:1}
+.phead .tt{flex:1;min-width:0}
 .phead a.arrow{text-decoration:none}
 .phead .arrow.off{visibility:hidden}
 .phead h1{font:700 clamp(38px,6vw,58px)/1.2 Amiri,serif;margin:0;text-wrap:balance}
@@ -291,7 +293,7 @@ for (const [si, S] of SECTIONS.entries()) {
       ? `<a class="arrow" href="../${x.id}/" data-l="${label.replace('الحلقة ', '')}" aria-label="${label}: ${esc(x.title)}">${svg}</a>`
       : `<span class="arrow off" aria-hidden="true">${svg}</span>`;
     const top = `<nav class="pbar" aria-label="السلسلة"><a class="pbrand" href="../"><b>أرِحنا بها</b><small>${S.brand}</small></a><span class="pacts">${SXBTN}<button class="pall" type="button" data-drw aria-expanded="false" aria-controls="drw">${GRID}كل الحلقات</button></span></nav>
-<div class="band phead"><div class="wrap"><div class="titlerow">${arrow(prev, '', 'الحلقة السابقة', AR_R)}<div class="tt"><div class="epno"><span>الحلقة ${ORDW[e.n - 1].replace(/ /g, '\u00A0')}</span>${e.count ? ` <span>· ${esc(e.count)}</span>` : ''}</div><h1>${saw(t)}</h1></div>${arrow(next, '', 'الحلقة التالية', AR_L)}</div><div class="marc"><div class="arcade" id="arcade" aria-label="حلقات السلسلة"></div></div>${e.ask ? `<p class="pask">${askHtml(e.ask, S.sub === 'tahara/')}</p>` : ''}</div></div>
+<div class="band phead"><div class="wrap"><div class="titlerow">${arrow(prev, '', 'الحلقة السابقة', AR_R)}<div class="tt"><div class="epno"><span>الحلقة ${ORDW[e.n - 1].replace(/ /g, '\u00A0')}</span>${e.count ? ` <span>· ${esc(e.count)}</span>` : ''}</div><h1>${saw(noLone(t))}</h1></div>${arrow(next, '', 'الحلقة التالية', AR_L)}</div><div class="marc"><div class="arcade" id="arcade" aria-label="حلقات السلسلة"></div></div>${e.ask ? `<p class="pask">${askHtml(e.ask, S.sub === 'tahara/')}</p>` : ''}</div></div>
 <script>(function(){var h=document.querySelector('.phead h1');if(!h)return;function fit(){h.style.fontSize='';var s=parseFloat(getComputedStyle(h).fontSize);while(h.scrollWidth>h.clientWidth+1&&s>26){s-=1;h.style.fontSize=s+'px';}}fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('resize',fit);})();</script>
 `;
     const O = OTHER[si];

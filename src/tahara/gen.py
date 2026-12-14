@@ -124,6 +124,8 @@ def main_page(link, extra_head=''):
 # ---------- purification page ----------
 def tahara_page(back, extra_head=''):
     t = src
+    # اسم مختصر للحلقة في شريط الحلقات إن وُجد (arc) حتى لا يلتف الاسم الطويل على أسطر كثيرة
+    t = sub(t, '${svg}<b>${e.title}</b></button>', '${svg}<b>${e.arc||e.title}</b></button>')
     t = sub(t, '--bg:light-dark(#F7EEDF,#1E1712);--bg2:light-dark(#EFE2CC,#2A2019);--card:light-dark(#FFFBF4,#2B211A);',
                '--bg:light-dark(#EEF7FD,#121B22);--bg2:light-dark(#DDEEFA,#18242E);--card:light-dark(#FFFFFF,#1B2832);')
     t = sub(t, '--soft:light-dark(#7A5A44,#C9B39C);--line:light-dark(#E3D2B6,#3E3127);', '--soft:light-dark(#5E6F7E,#B9C7D3);--line:light-dark(#CFE2F0,#2E3E4B);')
