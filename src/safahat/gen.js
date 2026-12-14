@@ -66,6 +66,7 @@ header.band,#list,.howwrap,.info .titlerow{display:none!important}
 .phead .arrow.off{visibility:hidden}
 .phead h1{font:700 clamp(38px,6vw,58px)/1.2 Amiri,serif;margin:0;text-wrap:balance}
 .pask{margin:14px auto 0;max-width:460px;background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--accent);border-radius:14px;padding:10px 16px;font:700 17px/1.65 Tajawal;text-wrap:balance}
+.pask .kw{font:700 1.45em/1 Amiri,serif;color:#D9541A;background:linear-gradient(transparent 58%,rgba(240,140,60,.28) 58% 90%,transparent 90%);padding:0 5px;margin-inline-end:2px}
 button.pall{cursor:pointer}
 .pall.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 .drw{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto;overscroll-behavior:contain}
@@ -139,7 +140,10 @@ footer{padding-top:14px;padding-bottom:22px}
 // سؤال الحلقة على الجوال: يُقسم عند الفاصلة الأقرب إلى الوسط، فلا تنقطع عبارة
 // وفي «أحكام الطهارة» يُقسم عندها على اللابتوب أيضًا (اعتمده حميد 12 ديسمبر 2026)
 // وإن لم تكن فيه فاصلة قُسم قبل «فهل» ونحوها، وبقيت الكلمة في أول السطر الثاني
-function askHtml(a, always) {
+// كلمة مقتبسة في أول السؤال مثل «دعهما» تبرز بلون وخط مختلفين كما في صورة المشاركة (طلبه حميد 14 ديسمبر 2026)
+const askKw = h => h.replace(/^(«[^»]+»)/, '<span class="kw">$1</span>');
+function askHtml(a, always) { return askKw(askHtml0(a, always)); }
+function askHtml0(a, always) {
   const cs = [...a.matchAll(/، | (?=ف(?:هل|ما|ماذا|كيف|متى) )/g)].map(m => [m.index, m[0].length]);
   if (!cs.length) return saw(a);
   const [c, n] = cs.reduce((b, x) => Math.abs(x[0] - a.length / 2) < Math.abs(b[0] - a.length / 2) ? x : b);
