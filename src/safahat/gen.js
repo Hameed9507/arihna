@@ -59,7 +59,7 @@ header.band,#list,.howwrap,.info .titlerow{display:none!important}
 .pall svg{width:16px;height:16px}
 .phead{text-align:center;padding-bottom:0!important}
 .phead .titlerow{display:flex;align-items:center;gap:12px;max-width:720px;margin:0 auto}
-.phead .tt{flex:1}
+.phead .tt{flex:1;min-width:0}
 .phead a.arrow{text-decoration:none}
 .phead .arrow.off{visibility:hidden}
 .phead h1{font:700 clamp(38px,6vw,58px)/1.2 Amiri,serif;margin:0;text-wrap:balance}
@@ -292,7 +292,7 @@ for (const [si, S] of SECTIONS.entries()) {
       : `<span class="arrow off" aria-hidden="true">${svg}</span>`;
     const top = `<nav class="pbar" aria-label="السلسلة"><a class="pbrand" href="../"><b>أرِحنا بها</b><small>${S.brand}</small></a><span class="pacts">${SXBTN}<button class="pall" type="button" data-drw aria-expanded="false" aria-controls="drw">${GRID}كل الحلقات</button></span></nav>
 <div class="band phead"><div class="wrap"><div class="titlerow">${arrow(prev, '', 'الحلقة السابقة', AR_R)}<div class="tt"><div class="epno"><span>الحلقة ${ORDW[e.n - 1].replace(/ /g, '\u00A0')}</span>${e.count ? ` <span>· ${esc(e.count)}</span>` : ''}</div><h1>${saw(t)}</h1></div>${arrow(next, '', 'الحلقة التالية', AR_L)}</div><div class="marc"><div class="arcade" id="arcade" aria-label="حلقات السلسلة"></div></div>${e.ask ? `<p class="pask">${askHtml(e.ask, S.sub === 'tahara/')}</p>` : ''}</div></div>
-<script>(function(){var h=document.querySelector('.phead h1');if(!h)return;function fit(){h.style.fontSize='';var s=parseFloat(getComputedStyle(h).fontSize);while(h.scrollWidth>h.clientWidth+1&&s>26){s-=1;h.style.fontSize=s+'px';}}fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('resize',fit);})();</script>
+<script>(function(){var h=document.querySelector('.phead h1');if(!h)return;function fit(){h.style.fontSize='';h.style.whiteSpace='';var s=parseFloat(getComputedStyle(h).fontSize);if(innerWidth>700&&h.textContent.trim().split(/\s+/).length<=4){h.style.whiteSpace='nowrap';var w=s;while(h.scrollWidth>h.clientWidth+1&&w>40){w-=1;h.style.fontSize=w+'px';}if(h.scrollWidth>h.clientWidth+1){h.style.whiteSpace='';h.style.fontSize='';}return;}while(h.scrollWidth>h.clientWidth+1&&s>26){s-=1;h.style.fontSize=s+'px';}}fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('resize',fit);})();</script>
 `;
     const O = OTHER[si];
     const cards = ready.map(x => x.id === e.id
