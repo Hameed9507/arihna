@@ -120,6 +120,8 @@ footer{padding-top:14px;padding-bottom:22px}
 @media(max-width:400px){.phead .titlerow{grid-template-columns:38px 1fr 38px;gap:4px 4px}.phead .arrow{width:38px;height:38px}.phead .epno{font-size:13.5px}
 }
 .longt .esteps .btn.rev{font-size:14.5px;padding-inline:10px;gap:8px}
+/* عنوان طويل جدًا: لا يصل نص الزر إلى أيقونته */
+.xlongt .esteps .btn.rev{padding-inline-end:46px;text-wrap:balance}
 @media(min-width:601px){.mbr{display:none}}
 .pfold{margin:22px 0 0;background:var(--card);border:1px solid var(--line);border-radius:18px;text-align:start}
 .pfold summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:12px 16px;min-height:52px;font:900 18px Tajawal}
@@ -138,6 +140,7 @@ footer{padding-top:14px;padding-bottom:22px}
 .scard img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:var(--bg2)}
 .scard figcaption{padding:8px 10px 10px;text-align:start}
 .scard b{display:flex;gap:6px;align-items:flex-start;font:900 15px/1.55 Tajawal;color:var(--btn,var(--accent))}
+.scard b em{font-style:normal}
 .scard b span{flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--btn,var(--accent));color:#fff;display:grid;place-items:center;font:900 12px Tajawal}
 .scard small{display:block;margin-top:3px;font:700 14px/1.6 Tajawal;color:var(--ink)}
 @media(max-width:360px){.pstrip .sgrid{gap:8px;padding-inline:8px}.scard figcaption{padding:7px 8px 9px}.scard b{font-size:14px}.scard small{font-size:13px}}
@@ -297,7 +300,7 @@ for (const [si, S] of SECTIONS.entries()) {
     h = h.replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${url}">`);
     h = h.replace(/<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${url}og.jpg">`);
     h = h.replace(/<meta name="twitter:image" content="[^"]*">/, `<meta name="twitter:image" content="${url}og.jpg">`);
-    h = h.replace('<html lang="ar" dir="rtl">', `<html lang="ar" dir="rtl"${t.length >= 16 ? ' class="longt"' : ''} style="--accent:${e.accent};--btn:${e.btn || e.accent}">`);
+    h = h.replace('<html lang="ar" dir="rtl">', `<html lang="ar" dir="rtl"${t.length >= 16 ? ` class="longt${t.length >= 24 ? ' xlongt' : ''}"` : ''} style="--accent:${e.accent};--btn:${e.btn || e.accent}">`);
     if (MODE === 'trial') { if (!h.includes('name="robots"')) h = h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">'); }
     else h = h.replace('</title>', `</title>\n<link rel="canonical" href="${liveUrlBase + e.id}/">`);
     h = must(h, '</style>', CSS + '</style>');
