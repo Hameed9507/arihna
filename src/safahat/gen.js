@@ -132,6 +132,15 @@ footer{padding-top:14px;padding-bottom:22px}
 .pfold li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line);font:700 15.5px/1.6 Tajawal;text-wrap:pretty}
 .pfold li b{color:var(--accent);font-weight:900;min-width:1.6em;flex:none}
 .pfold:focus-within summary,.pfold summary:focus-visible{outline:none}
+.ppre{margin:0 16px 8px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--accent) 7%,var(--card));font:700 15px/1.7 Tajawal;text-wrap:pretty}
+.pstrip .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:2px 12px 14px}
+.scard{margin:0;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.scard img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:var(--bg2)}
+.scard figcaption{padding:8px 10px 10px;text-align:start}
+.scard b{display:flex;gap:6px;align-items:flex-start;font:900 15px/1.55 Tajawal;color:var(--btn,var(--accent))}
+.scard b span{flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--btn,var(--accent));color:#fff;display:grid;place-items:center;font:900 12px Tajawal}
+.scard small{display:block;margin-top:3px;font:700 14px/1.6 Tajawal;color:var(--ink)}
+@media(max-width:360px){.pstrip .sgrid{gap:8px;padding-inline:8px}.scard figcaption{padding:7px 8px 9px}.scard b{font-size:14px}.scard small{font-size:13px}}
 .pfold summary:focus-visible{box-shadow:inset 0 0 0 3px var(--ink);border-radius:18px}
 .pbrowse{display:flex;align-items:center;justify-content:center;gap:10px;width:min(100%,340px);margin:18px auto 0;min-height:50px;border-radius:14px;font:900 16px Tajawal;text-decoration:none;color:var(--ink);background:var(--bg2);border:1px solid var(--line)}
 .pbrowse svg{width:22px;height:22px}
@@ -330,7 +339,11 @@ document.querySelectorAll('[data-drw]').forEach(function(b){b.addEventListener('
 
     // ===== ما في هذه الحلقة (مطوية) وزر تصفح الحلقات =====
     const items = (e.items || []).map((x, k) => `<li><b>${AD(k + 1)}</b><span>${saw(x)}</span></li>`).join('');
-    const fold = `   <details class="pfold"><summary><i></i>ما في هذه الحلقة${e.count ? ` <small>(${esc(e.count)})</small>` : ''}${CHEV}</summary><ol>${items}</ol></details>
+    // شريط صور اختياري (e.strip) مطوي حتى يُضغط، و| في العنوان أو السطر فاصل سطر بالمعنى
+    const br = x => String(x).split('|').map(saw).join('<br>');
+    const strip = e.strip && e.strip.items && e.strip.items.length ? `   <details class="pfold pstrip"><summary><i></i>${saw(e.strip.title)}${CHEV}</summary><div class="sgrid">${e.strip.items.map((x, k) => `<figure class="scard"><img src="${assetPrefix}${x.img}" alt="${esc(x.t.replace(/\|/g, ' ') + ': ' + x.d.replace(/\|/g, ' '))}" width="600" height="600" loading="lazy" decoding="async"><figcaption><b><span>${AD(k + 1)}</span><em>${br(x.t)}</em></b><small>${br(x.d)}</small></figcaption></figure>`).join('')}</div></details>
+` : '';
+    const fold = strip + `   <details class="pfold"><summary><i></i>ما في هذه الحلقة${e.count ? ` <small>(${esc(e.count)})</small>` : ''}${CHEV}</summary>${e.pre ? `<p class="ppre">${saw(e.pre)}</p>` : ''}<ol>${items}</ol></details>
 ` + '<!--ziyada-->\n' + farqHtml(e.id, si) + relHtml(e.id, si) + '<!--/ziyada-->\n' + `   <button class="pbrowse" type="button" data-drw aria-controls="drw">${GRID}${S.browse}</button>
 `;
     const k1 = h.indexOf('   <div class="eshare">'); if (k1 < 0) throw new Error('eshare');

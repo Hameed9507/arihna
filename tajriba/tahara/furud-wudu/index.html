@@ -392,6 +392,15 @@ footer{padding-top:14px;padding-bottom:22px}
 .pfold li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line);font:700 15.5px/1.6 Tajawal;text-wrap:pretty}
 .pfold li b{color:var(--accent);font-weight:900;min-width:1.6em;flex:none}
 .pfold:focus-within summary,.pfold summary:focus-visible{outline:none}
+.ppre{margin:0 16px 8px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--accent) 7%,var(--card));font:700 15px/1.7 Tajawal;text-wrap:pretty}
+.pstrip .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:2px 12px 14px}
+.scard{margin:0;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.scard img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:var(--bg2)}
+.scard figcaption{padding:8px 10px 10px;text-align:start}
+.scard b{display:flex;gap:6px;align-items:flex-start;font:900 15px/1.55 Tajawal;color:var(--btn,var(--accent))}
+.scard b span{flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--btn,var(--accent));color:#fff;display:grid;place-items:center;font:900 12px Tajawal}
+.scard small{display:block;margin-top:3px;font:700 14px/1.6 Tajawal;color:var(--ink)}
+@media(max-width:360px){.pstrip .sgrid{gap:8px;padding-inline:8px}.scard figcaption{padding:7px 8px 9px}.scard b{font-size:14px}.scard small{font-size:13px}}
 .pfold summary:focus-visible{box-shadow:inset 0 0 0 3px var(--ink);border-radius:18px}
 .pbrowse{display:flex;align-items:center;justify-content:center;gap:10px;width:min(100%,340px);margin:18px auto 0;min-height:50px;border-radius:14px;font:900 16px Tajawal;text-decoration:none;color:var(--ink);background:var(--bg2);border:1px solid var(--line)}
 .pbrowse svg{width:22px;height:22px}
@@ -617,7 +626,7 @@ header.band>.sxo{font-size:12.5px}
 <div class="qz" id="qz" role="dialog" aria-modal="true" aria-labelledby="qtitle"><div class="qbox" id="qbox" tabindex="-1"><div class="qhead"><svg class="qicon" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="5" width="27" height="37" rx="5" fill="var(--card)" stroke="currentColor" stroke-width="3"/><path d="M13 14h15M13 21h10" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M13 31l4.5 4.5 8.5-9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(32 39 28)"><rect x="35" y="11" width="8" height="24" rx="2" fill="currentColor"/><path d="M35 35l4 7 4-7z" fill="currentColor"/><rect x="35" y="11" width="8" height="5" rx="2" fill="currentColor" opacity=".55"/></g></svg><b id="qtitle"></b><button class="qclose" id="qclose" type="button" aria-label="إغلاق الاختبار">×</button></div><div class="qdots" id="qdots"></div><div id="qbody" aria-live="polite"></div></div></div>
 <div class="drw" id="drw" hidden role="dialog" aria-modal="true" aria-label="حلقات السلسلة"><div class="pbar"><span class="pbrand"><b>أرِحنا بها</b><small>مفتاح الصلاة · أحكام الطهارة</small></span><button class="pall on" type="button" data-close><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>عودة للحلقة</button></div>
 <div class="dwrap"><h2>حلقات أحكام الطهارة</h2><p class="dsub">اختر حلقة، أو اضغط «عودة للحلقة» لترجع حيث كنت</p><a class="dhome2" href="../"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>الصفحة الرئيسية لأحكام الطهارة</a><div class="dgrid"><a class="dec" data-id="shurut-wudu" href="../shurut-wudu/" style="--c:#0063E6"><b>١</b><span>شروط الوضوء</span></a><button type="button" class="dec cur" data-id="furud-wudu" data-close style="--c:#0063E6"><b>٢</b><span>فروض الوضوء<small>أنت هنا</small></span></button><a class="dec" data-id="sifat-wudu" href="../sifat-wudu/" style="--c:#0063E6"><b>٣</b><span>صفة الوضوء</span></a><a class="dec" data-id="nawaqid-wudu" href="../nawaqid-wudu/" style="--c:#0063E6"><b>٤</b><span>نواقض الوضوء</span></a><a class="dec" data-id="mash-khuffayn" href="../mash-khuffayn/" style="--c:#0063E6"><b>٥</b><span>المسح على الخفين والجوارب</span></a></div>
-<p class="dsec">أقسام السلسلة</p><div class="dgrid"><a class="dec wide" href="../../" style="--c:#E0663A"><b>٢١</b><span>أحكام الصلاة<small>٢١ حلقة</small></span></a></div>
+<p class="dsec">أقسام السلسلة</p><div class="dgrid"><a class="dec wide" href="../../" style="--c:#E0663A"><b>٢٢</b><span>أحكام الصلاة<small>٢٢ حلقة</small></span></a></div>
 </div></div>
 <script>(function(){var d=document.getElementById('drw'),sy=0;function op(ev){sy=scrollY;var dn=[];try{dn=JSON.parse(localStorage.getItem('tahara:done')||'[]')}catch(_){}d.querySelectorAll('.dec[data-id]').forEach(function(x){x.classList.toggle('done',dn.indexOf(x.dataset.id)>-1)});d.hidden=false;document.body.style.overflow='hidden';document.querySelectorAll('[data-drw]').forEach(function(b){b.setAttribute('aria-expanded','true')});var cu=d.querySelector('.dec.cur');if(cu){var r=cu.getBoundingClientRect();d.scrollTop=Math.max(0,r.top-d.clientHeight/2+r.height/2);}if(ev&&ev.detail===0){var c=d.querySelector('[data-close]');if(c)c.focus({preventScroll:true});}}
 function cl(){d.hidden=true;document.body.style.overflow='';scrollTo(0,sy);document.querySelectorAll('[data-drw]').forEach(function(b){b.setAttribute('aria-expanded','false')});}
@@ -1103,6 +1112,6 @@ fetch('https://hameed9507.goatcounter.com/counter/' + encodeURIComponent('/arihn
  }).catch(() => {});
 </script>
 <script data-goatcounter="https://hameed9507.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<!--bahth--><script src="../../bahth.js?v=cc53e347"></script><!--/bahth-->
+<!--bahth--><script src="../../bahth.js?v=fb443ac9"></script><!--/bahth-->
 </body>
 </html>

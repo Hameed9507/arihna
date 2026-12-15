@@ -22,6 +22,7 @@ module.exports = {
   'eidain':   ['jumuah', 'istisqa'],
   'istisqa':  ['kusuf', 'eidain'],
   'kusuf':    ['istisqa', 'nahy'],
+  'usra':     ['imam'],
   // مفتاح الصلاة: أحكام الطهارة
   'shurut-wudu': ['furud-wudu', 'shurut'],
   'furud-wudu':  ['sifat-wudu', 'shurut-wudu'],
