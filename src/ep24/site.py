@@ -1,11 +1,14 @@
-# يضيف الحلقة ٢٤ «أين يقف أهلك إذا صليت بهم؟» وأسئلتها وباب الحلقة ٢٣ إلى صفحة رئيسية (index.html)
+# يضيف الحلقة ٢٤ «أين يقف أهلك إذا صليت بهم؟» وأسئلتها وباب الحلقة ٢٥ إلى صفحة رئيسية (index.html)
 # ويضيف إلى الصفحة دعمًا عامًا لثلاثة أشياء اختيارية: صورة فوق السؤال (img في QUIZ)،
 # وتمهيد قبل الأحكام (pre في EPS)، وشريط صور (strip في EPS، تعرضه صفحة الحلقة من src/safahat/gen.js).
 # الاستعمال: python3 src/ep24/site.py <مسار index.html>
-# لا يُشغَّل على index.html المنشور إلا بعد «انشر»، وبعد نشر الحلقتين ٢٢ و٢٣.
+# نُشرت بعد «انشر» من حميد 16 ديسمبر 2026 بعد الحلقتين ٢٢ و٢٣.
 import sys, pathlib
 P = pathlib.Path(sys.argv[1]); H = P.read_text(encoding='utf-8')
-def js(s): return "'" + s.replace('\\', '\\\\').replace("'", "\\'") + "'"
+# بلا فواصل (،) في نصوص الحلقة إلا داخل «» من الأحاديث، طلبه حميد 16 ديسمبر 2026
+import re
+def nocomma(s): return ''.join(x if x.startswith('«') else x.replace('، ', ' ').replace('،', '') for x in re.split(r'(«[^»]*»)', s))
+def js(s): s = nocomma(s); return "'" + s.replace('\\', '\\\\').replace("'", "\\'") + "'"
 PRE = 'الواجب على الرجل أن يصلي الفريضة مع الجماعة في المسجد إلا من عذر، كما أفتى الشيخ ابن باز. أما في البيت فتصلي بأهلك النافلة كقيام الليل، والفريضة إذا فاتتك الجماعة لعذر كمرض أو خوف'
 ITEMS = [
  'ابنك وحده: يقف عن يمينك محاذيًا لك، كما أفتى الشيخ ابن باز',
@@ -50,16 +53,15 @@ ASK = 'في ليالي الشتاء الطويلة قد تصلي بأهلك قي
 ASKL = ['في ليالي الشتاء الطويلة', 'قد تصلي بأهلك قيام الليل', 'فأين يقف ابنك؟ وأين تقف زوجتك؟', 'وماذا لو انضم إليكم ابنك الثاني؟']
 SHARE = 'تستعد لقيام الليل بزوجتك وابنك\\nوقبل أن تكبّر ينضم إليكم ابنك الثاني\\nفأين يقف الابنان؟ وأين تقف زوجتك؟'
 
-# ===== الحلقة في EPS، بعد باب الحلقة ٢٢، ومعها باب الحلقة ٢٣ =====
-OLD = " {id:'rawatib',n:22,title:'السنن الرواتب',ready:false},\n];"
-assert H.count(OLD) == 1, 'rawatib door not found'
-EP = (" {id:'rawatib',n:22,title:'السنن الرواتب',ready:false},\n"
-      " {id:'duha',n:23,title:'صلاة الضحى',ready:false},\n"
-      " {id:'usra',n:24,title:'أين يقف أهلك إذا صليت بهم؟',ask:" + js(ASK) + ",askLines:[" + ','.join(js(s) for s in ASKL) + "],share:'" + SHARE + "',count:'سبع حالات',accent:'#8E2A4B',btn:'#74223D',ready:true,sec:138,edu:'ep24-edu.mp4',poster:'ep24.jpg',\n"
+# ===== الحلقة في EPS مكان بابها بعد الحلقة ٢٣، ومعها باب الحلقة ٢٥ =====
+OLD = " {id:'usra',n:24,title:'أين يقف أهلك إذا صليت بهم؟',ready:false},\n];"
+assert H.count(OLD) == 1, 'usra door not found'
+EP = (" {id:'usra',n:24,title:'أين يقف أهلك إذا صليت بهم؟',ask:" + js(ASK) + ",askLines:[" + ','.join(js(s) for s in ASKL) + "],share:'" + SHARE + "',count:'سبع حالات',accent:'#8E2A4B',btn:'#74223D',ready:true,sec:138,edu:'ep24-edu.mp4',poster:'ep24.jpg',\n"
       "  pre:" + js(PRE) + ",\n"
       "  items:[" + ','.join(js(s) for s in ITEMS) + "],\n"
-      "  notes:[" + ','.join(js(s) for s in NOTES) + "],src:'الأحكام من فتاوى الشيخ ابن باز، والحديث الأول رواه مسلم، والثاني رواه البخاري.',\n"
-      "  strip:{title:'رتّب صفوف أسرتك',items:[" + ','.join("{img:%s,t:%s,d:%s}" % (js(i), js(t), js(d)) for i, t, d in STRIP) + "]}},\n];")
+      "  notes:[" + ','.join(js(s) for s in NOTES) + "],src:" + js('الأحكام من فتاوى الشيخ ابن باز، والحديث الأول رواه مسلم، والثاني رواه البخاري.') + ",\n"
+      "  strip:{title:'رتّب صفوف أسرتك',items:[" + ','.join("{img:%s,t:%s,d:%s}" % (js(i), js(t), js(d)) for i, t, d in STRIP) + "]}},\n"
+      " {id:'istikhara',n:25,title:'صلاة الاستخارة',ready:false},\n];")
 H = H.replace(OLD, EP)
 
 # ===== الأسئلة =====
