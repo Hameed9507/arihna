@@ -378,7 +378,7 @@ document.querySelectorAll('[data-drw]').forEach(function(b){b.addEventListener('
     }
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'index.html'), h);
-    manifest.push({ id: e.id, n: e.n, title: t, ask: e.ask || '', askLines: e.askLines || null, accent: e.accent, poster: path.join(ROOT, S.sub, e.poster.split('?')[0]), out: path.join(dir, 'og.jpg'), section: S.sub ? 'tahara' : 'salah' });
+    manifest.push({ id: e.id, n: e.n, title: t, ask: e.ask || '', askLines: e.askLines || null, askHl: !!e.askHl, accent: e.accent, poster: path.join(ROOT, S.sub, e.poster.split('?')[0]), out: path.join(dir, 'og.jpg'), section: S.sub ? 'tahara' : 'salah' });
     built++;
   });
   fs.writeFileSync(path.join(__dirname, 'manifest-' + (S.sub ? 'tahara' : 'salah') + '.json'), JSON.stringify(manifest, null, 1));

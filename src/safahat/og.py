@@ -20,7 +20,12 @@ def glue(t):
 def kw(h): return re.sub(r'^(«[^»]+»)\s*', r'<span class="kw">\1</span><br>', h)
 
 # أسطر السؤال المحددة سلفًا (askLines) بلا كسر وسط عبارة
-def lines(L): return '<br>'.join(('<span class="kw">'+html.escape(x)+'</span>') if i==0 and re.fullmatch(r'«[^»]+»',x) else '<span style="white-space:nowrap">'+html.escape(x).replace('ﷺ','<span class="saw">ﷺ</span>')+'</span>' for i,x in enumerate(L))
+# askHl: السطر الأخير سؤال قصير يبرز بخط أميري ولون الحلقة حتى لا يبدو قصره خللًا (طلبه حميد 16 ديسمبر 2026، الحلقة ٢٣)
+def hl(h): return '<span class="qh">'+h+'</span>'
+def lines(L, last_hl=False):
+    if last_hl: return lines(L[:-1]) + '<br>' + hl(html.escape(L[-1]))
+    return lines0(L)
+def lines0(L): return '<br>'.join(('<span class="kw">'+html.escape(x)+'</span>') if i==0 and re.fullmatch(r'«[^»]+»',x) else '<span style="white-space:nowrap">'+html.escape(x).replace('ﷺ','<span class="saw">ﷺ</span>')+'</span>' for i,x in enumerate(L))
 
 def page(m):
     sub = 'مفتاح الصلاة · أحكام الطهارة' if m['section'] == 'tahara' else 'سلسلة في أحكام الصلاة'
@@ -41,6 +46,7 @@ background:radial-gradient(120% 90% at 70% 20%,#FBF4E8,#F1E2C9);--a:{m['accent']
 h1{{font:700 100px/1.3 Amiri,serif;color:var(--a);margin:0 0 8px;white-space:nowrap}}
 .ask{{font:700 31px/1.55 Tajawal;border-inline-start:6px solid var(--a);padding-inline-start:16px;max-width:620px;text-wrap:balance}}
 .saw{{font-family:Amiri,serif}}
+.qh{{display:inline-block;margin-top:4px;white-space:nowrap;font:700 46px/1.15 Amiri,serif;color:var(--a);background:linear-gradient(transparent 60%,color-mix(in srgb,var(--a) 18%,transparent) 60% 92%,transparent 92%);padding:0 6px}}
 .kw{{display:inline-block;margin-bottom:6px;font:700 52px/1.1 Amiri,serif;color:#D9541A;text-shadow:0 2px 0 rgba(255,255,255,.7);background:linear-gradient(transparent 58%,rgba(240,140,60,.28) 58% 90%,transparent 90%);padding:0 6px;margin-inline-end:4px}}
 .pos{{position:absolute;left:92px;top:62px;width:300px;height:500px;border-radius:26px;overflow:hidden;border:7px solid var(--a);box-shadow:0 22px 40px rgba(60,30,10,.28);transform:rotate(-3deg);background:#000}}
 .pos img{{width:100%;height:100%;object-fit:cover;object-position:top;display:block}}
@@ -48,7 +54,7 @@ h1{{font:700 100px/1.3 Amiri,serif;color:var(--a);margin:0 0 8px;white-space:now
 </style></head><body>
 <div class="txt"><div class="ser">أرِحنا بها <small>{sub}</small></div>
 <div class="no">الحلقة {ORDW[m['n']-1]}</div><h1 id="t">{e(m['title'])}</h1>
-<div class="ask" id="q">{lines(m['askLines']) if m.get('askLines') else kw(e(glue(m['ask'])).replace('ﷺ','<span class="saw">ﷺ</span>'))}</div></div>
+<div class="ask" id="q">{lines(m['askLines'], m.get('askHl')) if m.get('askLines') else kw(e(glue(m['ask'])).replace('ﷺ','<span class="saw">ﷺ</span>'))}</div></div>
 <div class="pos"><img src="{pathlib.Path(m['poster']).as_uri()}"><div class="play"><svg width="38" height="38" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></div></div>
 </body></html>"""
 

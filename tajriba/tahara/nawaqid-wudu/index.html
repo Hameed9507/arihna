@@ -21,10 +21,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@500;700;900&display=swap">
 <style>
 /*
-VOICE: هادئ وقور تعليمي، قريب من الناس
-IDEA: رواق مسجد، كل قوس فيه حلقة من السلسلة
-PICTURE: واجهة رواق بسبعة أقواس، المضيء منها حلقات جاهزة والباقي قريبًا
-COLOUR and TYPE: رملي دافئ وبني حبري، ولكل حلقة لونها؛ أميري للعناوين والحديث وتجوال للنص
+VOICE: هادئ وقور تعليمي قريب من الناس
+IDEA: رواق مسجد كل قوس فيه حلقة من السلسلة
+PICTURE: واجهة رواق بسبعة أقواس المضيء منها حلقات جاهزة والباقي قريبًا
+COLOUR and TYPE: رملي دافئ وبني حبري ولكل حلقة لونها؛ أميري للعناوين والحديث وتجوال للنص
 LAYOUT: عنوان ثم الرواق ثم المشغّل مع ما ستتعلمه ثم قائمة الحلقات ثم كيف تستفيد
 */
 :root{color-scheme:light dark;
@@ -481,7 +481,7 @@ header.band>.sxo{font-size:12.5px}
 /* ٦ اسم الحلقة القادمة إن لم تُنشر بعد */
 .zsoon{margin:0 0 12px!important;font:700 15px/1.6 Tajawal;color:var(--soft)}
 .zsoon b{color:var(--qa);font-weight:900}
-/* ١٣ حلقات ذات صلة: شريط بسطر واحد لكل حلقة، يدخل بحركة خفيفة عند الوصول إليه */
+/* ١٣ حلقات ذات صلة: شريط بسطر واحد لكل حلقة يدخل بحركة خفيفة عند الوصول إليه */
 .zrel{margin:22px 0 0;text-align:start;container:zr/inline-size}
 .zrelh{display:flex;align-items:center;gap:8px;margin:0 2px 10px;font:900 18px Tajawal;color:var(--ink)}
 .zrelh i{width:7px;height:22px;border-radius:4px;background:var(--accent);flex:none}
@@ -505,7 +505,7 @@ header.band>.sxo{font-size:12.5px}
 .sx-i{position:relative}
 .sx-sh{display:inline-flex;align-items:center;gap:6px;margin-top:6px;border:1.5px solid color-mix(in srgb,var(--c) 38%,#d8cbbb);background:transparent;color:var(--cb,var(--c));border-radius:999px;padding:4px 12px 4px 10px;min-height:34px;font:700 13.5px Tajawal;cursor:pointer}
 .sx-sh svg{width:14px;height:14px}
-/* ١١ بطاقة الفرق بين الركن والواجب والسنة: أوراق متراكبة، تنفتح بنعومة وتُغلق بضغطة */
+/* ١١ بطاقة الفرق بين الركن والواجب والسنة: أوراق متراكبة تنفتح بنعومة وتُغلق بضغطة */
 .zfarq{margin:22px 0 0;text-align:start;container:zf/inline-size}
 .zfsub{margin:-4px 2px 12px;font:700 13px/1.6 Tajawal;color:var(--soft);text-wrap:balance}
 .zfsub .nw{white-space:nowrap}
@@ -595,9 +595,9 @@ header.band>.sxo{font-size:12.5px}
    <p class="src" id="src"></p>
    <div class="esteps"><button class="btn rev" id="revbtn" type="button"><span class="num">٢</span><span id="revtxt">راجع الحلقة</span><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/><path d="M8 3.5V2M12 3.5V2M16 3.5V2"/></svg></button><button class="btn quiz" id="quizbtn" type="button"><span class="num">٣</span><span id="quiztxt">اختبر نفسك</span><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H7A2.5 2.5 0 0 0 4.5 6v12A2.5 2.5 0 0 0 7 20.5h7.5"/><path d="M8 9h6M8 12.5h3"/><path d="M7.8 16.2l1.3 1.3 2.4-2.6"/><path d="M19.6 7.4l-6.3 6.3-.6 2.6 2.6-.6 6.3-6.3a1.4 1.4 0 0 0-2-2z"/></svg></button></div>
    <div class="eshare"><button id="shareep" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.7l6.8-4M8.6 13.3l6.8 4" stroke="currentColor" stroke-width="2"/></svg><span>شارك الحلقة</span></button><button id="copyep" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 8V5.5A2.5 2.5 0 0 0 13.5 3h-7A2.5 2.5 0 0 0 4 5.5v9A2.5 2.5 0 0 0 6.5 17H8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>نسخ الرابط</span></button><a id="dlep" href="#" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.5 10L12 15.5 17.5 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 18.5V20a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>تنزيل الحلقة</span></a><a id="waraqa" href="waraqa/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg><span>ورقة عمل للطباعة</span></a></div>
-   <details class="pfold"><summary><i></i>ما في هذه الحلقة <small>(أربعة من النواقض)</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ol><li><b>١</b><span>خروج شيء من السبيلين، وهما القبل والدبر: كالبول والغائط والريح والمذي، والمذي ماء رقيق لزج يخرج عقب الشهوة، وخروجه ينقض الوضوء ولا يوجب الغسل</span></li><li><b>٢</b><span>زوال العقل بنوم مستغرق أو إغماء: فالنوم الذي يزول معه الشعور ينقض الوضوء ولو كنت جالسًا، أما النعاس الذي يبقى معه الشعور فلا ينقض، كما أفتى الشيخ ابن باز</span></li><li><b>٣</b><span>مس الفرج باليد من غير حائل، والمراد القبل وحلقة الدبر: ولو مسست فرج طفلك عند تنظيفه، والحائل ما يمنع ملامسة اليد للفرج مباشرة كالإزار والسراويل، كما أفتى الشيخ ابن باز</span></li><li><b>٤</b><span>أكل لحم الإبل: أما أكل لحم الغنم والبقر وشرب لبن الإبل ومرق لحمها فلا ينقض الوضوء، كما أفتى الشيخ ابن باز</span></li></ol></details>
+   <details class="pfold"><summary><i></i>ما في هذه الحلقة <small>(أربعة من النواقض)</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><ol><li><b>١</b><span>خروج شيء من السبيلين وهما القبل والدبر: كالبول والغائط والريح والمذي، والمذي ماء رقيق لزج يخرج عقب الشهوة وخروجه ينقض الوضوء ولا يوجب الغسل</span></li><li><b>٢</b><span>زوال العقل بنوم مستغرق أو إغماء: فالنوم الذي يزول معه الشعور ينقض الوضوء ولو كنت جالسًا أما النعاس الذي يبقى معه الشعور فلا ينقض كما أفتى الشيخ ابن باز</span></li><li><b>٣</b><span>مس الفرج باليد من غير حائل والمراد القبل وحلقة الدبر: ولو مسست فرج طفلك عند تنظيفه والحائل ما يمنع ملامسة اليد للفرج مباشرة كالإزار والسراويل كما أفتى الشيخ ابن باز</span></li><li><b>٤</b><span>أكل لحم الإبل: أما أكل لحم الغنم والبقر وشرب لبن الإبل ومرق لحمها فلا ينقض الوضوء كما أفتى الشيخ ابن باز</span></li></ol></details>
 <!--ziyada-->
-   <section class="zrel" aria-label="حلقات ذات صلة"><h3 class="zrelh"><i></i>حلقات ذات صلة</h3><div class="zrelg"><a class="zrc" href="../shurut-wudu/" style="--c:#0063E6;--i:0"><b>١</b><span><strong>شروط الوضوء</strong><em class="zask">قد تتوضأ وضوءًا يبدو كاملًا ولا يصح وضوؤك، فما شروط الوضوء؟</em></span><span class="zgo">شاهد<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="zrc" href="../../mubtilat/" style="--c:#B8323F;--i:1"><b>٦</b><span><strong>مبطلات الصلاة</strong><small>أحكام الصلاة</small><em class="zask">تبسّمت وأنت تصلي، فهل بطلت صلاتك؟</em></span><span class="zgo">شاهد<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+   <section class="zrel" aria-label="حلقات ذات صلة"><h3 class="zrelh"><i></i>حلقات ذات صلة</h3><div class="zrelg"><a class="zrc" href="../shurut-wudu/" style="--c:#0063E6;--i:0"><b>١</b><span><strong>شروط الوضوء</strong><em class="zask">قد تتوضأ وضوءًا يبدو كاملًا ولا يصح وضوؤك فما شروط الوضوء؟</em></span><span class="zgo">شاهد<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="zrc" href="../../mubtilat/" style="--c:#B8323F;--i:1"><b>٦</b><span><strong>مبطلات الصلاة</strong><small>أحكام الصلاة</small><em class="zask">تبسّمت وأنت تصلي فهل بطلت صلاتك؟</em></span><span class="zgo">شاهد<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
 <script>(function(){var s=document.currentScript.parentNode;try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return}catch(e){return}s.classList.add('zw');new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){s.classList.add('in');o.disconnect()}})},{threshold:.4}).observe(s)})();</script></section>
 <!--/ziyada-->
    <button class="pbrowse" type="button" data-drw aria-controls="drw"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>تصفّح حلقات أحكام الطهارة كلها</button>
@@ -617,9 +617,9 @@ header.band>.sxo{font-size:12.5px}
  <div class="wrap">
   <details class="howto"><summary><h3>كيف تستفيد منها</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
   <div class="tips">
-   <div class="tip t-school" style="color:var(--tc)"><svg class="ti" viewBox="0 0 80 80" aria-hidden="true"><rect x="34" y="3" width="12" height="12" rx="2" fill="currentColor"/><path d="M37 12a3 3 0 0 1 6 0z" fill="#FFD37A"/><path d="M14 31 40 15l26 16" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="19" y="29" width="42" height="26" rx="3" style="fill:light-dark(#FFFFFF,#3A3049)" stroke="currentColor" stroke-width="3.5"/><rect x="24" y="35" width="7" height="7" rx="1.5" fill="currentColor" opacity=".35"/><rect x="49" y="35" width="7" height="7" rx="1.5" fill="currentColor" opacity=".35"/><rect x="36" y="40" width="8" height="15" rx="2" fill="currentColor" opacity=".85"/><ellipse cx="40" cy="78" rx="34" ry="2" fill="currentColor" opacity=".18"/><circle cx="23" cy="55" r="8" fill="#4A2814"/><rect x="14.5" y="63.5" width="17" height="15" rx="8" fill="#4A2814"/><circle cx="57" cy="57" r="7.2" fill="#7A4626"/><rect x="49.5" y="65" width="15" height="13.5" rx="7.5" fill="#7A4626"/></svg><div><b>للطلاب والمدارس</b><p style="color:var(--ink)">كل حلقة هادئة فيها وقفة بعد كل عنصر، ثم مراجعة مختصرة لما فيها، ثم اختبار يثبّت ما تعلّمه الطالب.</p></div></div>
-   <div class="tip t-quiz" style="color:var(--tc)"><svg class="ti" viewBox="-1 0 51 48" aria-hidden="true"><rect x="7" y="5" width="27" height="37" rx="5" style="fill:light-dark(#FFFFFF,#4A3C22)" stroke="currentColor" stroke-width="3"/><path d="M13 14h15M13 21h10" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M13 31l4.5 4.5 8.5-9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(32 39 28)"><rect x="35" y="11" width="8" height="24" rx="2" fill="currentColor"/><path d="M35 35l4 7 4-7z" fill="currentColor"/><rect x="35" y="11" width="8" height="5" rx="2" fill="currentColor" opacity=".55"/></g></svg><div><b>اختبر نفسك</b><p style="color:var(--ink)">بعد كل حلقة عشرة أسئلة قصيرة، تعرف بها ما حفظت وما يحتاج إلى مراجعة.</p></div></div>
-   <div class="tip t-order"><svg class="ti" viewBox="0 0 80 80" aria-hidden="true"><path d="M12 66h18V50h18V34h18V18" fill="none" stroke="var(--soft)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="21" cy="58" r="6" fill="#E0663A"/><circle cx="39" cy="42" r="6" fill="#0F7C78"/><circle cx="57" cy="26" r="6" fill="#2C6E9E"/></svg><div><b>بالترتيب</b><p>كل حلقة تبني على التي قبلها، فابدأ بالأولى.</p></div></div>
+   <div class="tip t-school" style="color:var(--tc)"><svg class="ti" viewBox="0 0 80 80" aria-hidden="true"><rect x="34" y="3" width="12" height="12" rx="2" fill="currentColor"/><path d="M37 12a3 3 0 0 1 6 0z" fill="#FFD37A"/><path d="M14 31 40 15l26 16" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="19" y="29" width="42" height="26" rx="3" style="fill:light-dark(#FFFFFF,#3A3049)" stroke="currentColor" stroke-width="3.5"/><rect x="24" y="35" width="7" height="7" rx="1.5" fill="currentColor" opacity=".35"/><rect x="49" y="35" width="7" height="7" rx="1.5" fill="currentColor" opacity=".35"/><rect x="36" y="40" width="8" height="15" rx="2" fill="currentColor" opacity=".85"/><ellipse cx="40" cy="78" rx="34" ry="2" fill="currentColor" opacity=".18"/><circle cx="23" cy="55" r="8" fill="#4A2814"/><rect x="14.5" y="63.5" width="17" height="15" rx="8" fill="#4A2814"/><circle cx="57" cy="57" r="7.2" fill="#7A4626"/><rect x="49.5" y="65" width="15" height="13.5" rx="7.5" fill="#7A4626"/></svg><div><b>للطلاب والمدارس</b><p style="color:var(--ink)">كل حلقة هادئة فيها وقفة بعد كل عنصر ثم مراجعة مختصرة لما فيها ثم اختبار يثبّت ما تعلّمه الطالب.</p></div></div>
+   <div class="tip t-quiz" style="color:var(--tc)"><svg class="ti" viewBox="-1 0 51 48" aria-hidden="true"><rect x="7" y="5" width="27" height="37" rx="5" style="fill:light-dark(#FFFFFF,#4A3C22)" stroke="currentColor" stroke-width="3"/><path d="M13 14h15M13 21h10" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M13 31l4.5 4.5 8.5-9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(32 39 28)"><rect x="35" y="11" width="8" height="24" rx="2" fill="currentColor"/><path d="M35 35l4 7 4-7z" fill="currentColor"/><rect x="35" y="11" width="8" height="5" rx="2" fill="currentColor" opacity=".55"/></g></svg><div><b>اختبر نفسك</b><p style="color:var(--ink)">بعد كل حلقة عشرة أسئلة قصيرة تعرف بها ما حفظت وما يحتاج إلى مراجعة.</p></div></div>
+   <div class="tip t-order"><svg class="ti" viewBox="0 0 80 80" aria-hidden="true"><path d="M12 66h18V50h18V34h18V18" fill="none" stroke="var(--soft)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="21" cy="58" r="6" fill="#E0663A"/><circle cx="39" cy="42" r="6" fill="#0F7C78"/><circle cx="57" cy="26" r="6" fill="#2C6E9E"/></svg><div><b>بالترتيب</b><p>كل حلقة تبني على التي قبلها فابدأ بالأولى.</p></div></div>
   </div>
   </details>
  </div>
@@ -628,8 +628,8 @@ header.band>.sxo{font-size:12.5px}
 <div class="qz" id="rv" role="dialog" aria-modal="true" aria-labelledby="rvtitle"><div class="qbox" id="rvbox" tabindex="-1"><div class="qhead"><svg class="ricon" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="6" width="38" height="36" rx="7" fill="var(--card)" stroke="currentColor" stroke-width="3"/><circle cx="14" cy="17" r="3.2" fill="currentColor"/><circle cx="14" cy="26" r="3.2" fill="currentColor"/><circle cx="14" cy="35" r="3.2" fill="currentColor" opacity=".55"/><path d="M21 17h15M21 26h12M21 35h9" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".55"/></svg><b id="rvtitle"></b><button class="qclose" id="rvclose" type="button" aria-label="إغلاق المراجعة">×</button></div><div id="rvbody"></div></div></div>
 <div class="qz" id="qz" role="dialog" aria-modal="true" aria-labelledby="qtitle"><div class="qbox" id="qbox" tabindex="-1"><div class="qhead"><svg class="qicon" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="5" width="27" height="37" rx="5" fill="var(--card)" stroke="currentColor" stroke-width="3"/><path d="M13 14h15M13 21h10" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M13 31l4.5 4.5 8.5-9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(32 39 28)"><rect x="35" y="11" width="8" height="24" rx="2" fill="currentColor"/><path d="M35 35l4 7 4-7z" fill="currentColor"/><rect x="35" y="11" width="8" height="5" rx="2" fill="currentColor" opacity=".55"/></g></svg><b id="qtitle"></b><button class="qclose" id="qclose" type="button" aria-label="إغلاق الاختبار">×</button></div><div class="qdots" id="qdots"></div><div id="qbody" aria-live="polite"></div></div></div>
 <div class="drw" id="drw" hidden role="dialog" aria-modal="true" aria-label="حلقات السلسلة"><div class="pbar"><span class="pbrand"><b>أرِحنا بها</b><small>مفتاح الصلاة · أحكام الطهارة</small></span><button class="pall on" type="button" data-close><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>عودة للحلقة</button></div>
-<div class="dwrap"><h2>حلقات أحكام الطهارة</h2><p class="dsub">اختر حلقة، أو اضغط «عودة للحلقة» لترجع حيث كنت</p><a class="dhome2" href="../"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>الصفحة الرئيسية لأحكام الطهارة</a><div class="dgrid"><a class="dec" data-id="shurut-wudu" href="../shurut-wudu/" style="--c:#0063E6"><b>١</b><span>شروط الوضوء</span></a><a class="dec" data-id="furud-wudu" href="../furud-wudu/" style="--c:#0063E6"><b>٢</b><span>فروض الوضوء</span></a><a class="dec" data-id="sifat-wudu" href="../sifat-wudu/" style="--c:#0063E6"><b>٣</b><span>صفة الوضوء</span></a><button type="button" class="dec cur" data-id="nawaqid-wudu" data-close style="--c:#0063E6"><b>٤</b><span>نواقض الوضوء<small>أنت هنا</small></span></button><a class="dec" data-id="mash-khuffayn" href="../mash-khuffayn/" style="--c:#0063E6"><b>٥</b><span>المسح على الخفين والجوارب</span></a></div>
-<p class="dsec">أقسام السلسلة</p><div class="dgrid"><a class="dec wide" href="../../" style="--c:#E0663A"><b>٢٢</b><span>أحكام الصلاة<small>٢٢ حلقة</small></span></a></div>
+<div class="dwrap"><h2>حلقات أحكام الطهارة</h2><p class="dsub">اختر حلقة أو اضغط «عودة للحلقة» لترجع حيث كنت</p><a class="dhome2" href="../"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>الصفحة الرئيسية لأحكام الطهارة</a><div class="dgrid"><a class="dec" data-id="shurut-wudu" href="../shurut-wudu/" style="--c:#0063E6"><b>١</b><span>شروط الوضوء</span></a><a class="dec" data-id="furud-wudu" href="../furud-wudu/" style="--c:#0063E6"><b>٢</b><span>فروض الوضوء</span></a><a class="dec" data-id="sifat-wudu" href="../sifat-wudu/" style="--c:#0063E6"><b>٣</b><span>صفة الوضوء</span></a><button type="button" class="dec cur" data-id="nawaqid-wudu" data-close style="--c:#0063E6"><b>٤</b><span>نواقض الوضوء<small>أنت هنا</small></span></button><a class="dec" data-id="mash-khuffayn" href="../mash-khuffayn/" style="--c:#0063E6"><b>٥</b><span>المسح على الخفين والجوارب</span></a></div>
+<p class="dsec">أقسام السلسلة</p><div class="dgrid"><a class="dec wide" href="../../" style="--c:#E0663A"><b>٢٣</b><span>أحكام الصلاة<small>٢٣ حلقة</small></span></a></div>
 </div></div>
 <script>(function(){var d=document.getElementById('drw'),sy=0;function op(ev){sy=scrollY;var dn=[];try{dn=JSON.parse(localStorage.getItem('tahara:done')||'[]')}catch(_){}d.querySelectorAll('.dec[data-id]').forEach(function(x){x.classList.toggle('done',dn.indexOf(x.dataset.id)>-1)});d.hidden=false;document.body.style.overflow='hidden';document.querySelectorAll('[data-drw]').forEach(function(b){b.setAttribute('aria-expanded','true')});var cu=d.querySelector('.dec.cur');if(cu){var r=cu.getBoundingClientRect();d.scrollTop=Math.max(0,r.top-d.clientHeight/2+r.height/2);}if(ev&&ev.detail===0){var c=d.querySelector('[data-close]');if(c)c.focus({preventScroll:true});}}
 function cl(){d.hidden=true;document.body.style.overflow='';scrollTo(0,sy);document.querySelectorAll('[data-drw]').forEach(function(b){b.setAttribute('aria-expanded','false')});}
@@ -640,90 +640,90 @@ document.querySelectorAll('[data-drw]').forEach(function(b){b.addEventListener('
 {
 const ICON='<svg class="qicon" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="5" width="27" height="37" rx="5" fill="var(--card)" stroke="currentColor" stroke-width="3"/><path d="M13 14h15M13 21h10" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M13 31l4.5 4.5 8.5-9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(32 39 28)"><rect x="35" y="11" width="8" height="24" rx="2" fill="currentColor"/><path d="M35 35l4 7 4-7z" fill="currentColor"/><rect x="35" y="11" width="8" height="5" rx="2" fill="currentColor" opacity=".55"/></g></svg>';
 const EPS=[
- {id:'shurut-wudu',n:1,title:'شروط الوضوء',ask:'قد تتوضأ وضوءًا يبدو كاملًا ولا يصح وضوؤك، فما شروط الوضوء؟',count:'عشرة شروط',accent:'#0063E6',btn:'#0058CC',ready:true,sec:120,edu:'ep1-edu.mp4',poster:'ep1.jpg',
+ {id:'shurut-wudu',n:1,title:'شروط الوضوء',ask:'قد تتوضأ وضوءًا يبدو كاملًا ولا يصح وضوؤك فما شروط الوضوء؟',count:'عشرة شروط',accent:'#0063E6',btn:'#0058CC',ready:true,sec:120,edu:'ep1-edu.mp4',poster:'ep1.jpg',
   head:'ذكر الشيخ ابن باز في «الدروس المهمة» عشرة شروط للوضوء',
-  items:['الإسلام','العقل','التمييز','النية: ومحلها القلب، والتلفظ بها بدعة، كما أفتى الشيخ ابن باز','استصحاب حكم النية: ألا تنوي قطع الوضوء حتى تتمه','انقطاع موجب الوضوء: فمن كان بوله ينقطع انتظر انقطاعه ثم توضأ، وصاحب الحدث الدائم له حكمه في الشرط العاشر','الاستنجاء أو الاستجمار قبله: إذا قضيت حاجتك من بول أو غائط، أما الريح فليس لها استنجاء، كما أفتى الشيخ ابن باز','أن يكون الماء طهورًا، ويحرم استعمال الماء المغصوب','إزالة ما يمنع وصول الماء إلى البشرة: وهو ما يكوّن طبقة تحجب الماء، كطلاء الأظافر، كما أفتى الشيخ ابن باز','دخول الوقت لمن به حدث دائم: كمن يشتكي من سلس البول أو الريح الدائمة، فيتوضأ بعد دخول وقت الصلاة، ويصلي بهذا الوضوء الفرض والنوافل في الوقت، كما أفتى الشيخ ابن باز'],
-  notes:['قال النبي ﷺ: «مفتاح الصلاة الطهور، وتحريمها التكبير، وتحليلها التسليم» رواه أبو داود','وقال ﷺ: «لا يقبل الله صلاة أحدكم إذا أحدث حتى يتوضأ» رواه البخاري','وقال ﷺ: «إنما الأعمال بالنيات» رواه البخاري','الاستجمار: مسح موضع الخارج بحجارة أو مناديل طاهرة، ثلاث مسحات فأكثر حتى ينقى المحل، أفتى بذلك الشيخ ابن باز'],
-  src:'الشروط من «الدروس المهمة لعامة الأمة» للشيخ ابن باز، والتفصيل من فتاواه. حديث «مفتاح الصلاة الطهور» قال فيه الألباني في صحيح أبي داود (61): حسن صحيح، وحديثا النية والحدث واللفظ للبخاري (1، 6954).'},
- {id:'furud-wudu',n:2,title:'فروض الوضوء',ask:'غسلت قدميك وبقي عقبك جافًا، فهل صح وضوؤك؟',count:'ستة فروض',accent:'#0063E6',btn:'#0058CC',ready:true,sec:109,edu:'ep2-edu.mp4',poster:'ep2.jpg',
+  items:['الإسلام','العقل','التمييز','النية: ومحلها القلب والتلفظ بها بدعة كما أفتى الشيخ ابن باز','استصحاب حكم النية: ألا تنوي قطع الوضوء حتى تتمه','انقطاع موجب الوضوء: فمن كان بوله ينقطع انتظر انقطاعه ثم توضأ وصاحب الحدث الدائم له حكمه في الشرط العاشر','الاستنجاء أو الاستجمار قبله: إذا قضيت حاجتك من بول أو غائط أما الريح فليس لها استنجاء كما أفتى الشيخ ابن باز','أن يكون الماء طهورًا ويحرم استعمال الماء المغصوب','إزالة ما يمنع وصول الماء إلى البشرة: وهو ما يكوّن طبقة تحجب الماء كطلاء الأظافر كما أفتى الشيخ ابن باز','دخول الوقت لمن به حدث دائم: كمن يشتكي من سلس البول أو الريح الدائمة فيتوضأ بعد دخول وقت الصلاة ويصلي بهذا الوضوء الفرض والنوافل في الوقت كما أفتى الشيخ ابن باز'],
+  notes:['قال النبي ﷺ: «مفتاح الصلاة الطهور، وتحريمها التكبير، وتحليلها التسليم» رواه أبو داود','وقال ﷺ: «لا يقبل الله صلاة أحدكم إذا أحدث حتى يتوضأ» رواه البخاري','وقال ﷺ: «إنما الأعمال بالنيات» رواه البخاري','الاستجمار: مسح موضع الخارج بحجارة أو مناديل طاهرة ثلاث مسحات فأكثر حتى ينقى المحل أفتى بذلك الشيخ ابن باز'],
+  src:'الشروط من «الدروس المهمة لعامة الأمة» للشيخ ابن باز والتفصيل من فتاواه. حديث «مفتاح الصلاة الطهور» قال فيه الألباني في صحيح أبي داود (61): حسن صحيح وحديثا النية والحدث واللفظ للبخاري (1 و6954).'},
+ {id:'furud-wudu',n:2,title:'فروض الوضوء',ask:'غسلت قدميك وبقي عقبك جافًا فهل صح وضوؤك؟',count:'ستة فروض',accent:'#0063E6',btn:'#0058CC',ready:true,sec:109,edu:'ep2-edu.mp4',poster:'ep2.jpg',
   head:'ذكر الشيخ ابن باز في «الدروس المهمة» ستة فروض للوضوء',
-  items:['غسل الوجه، ومنه المضمضة والاستنشاق. قال الشيخ ابن باز: «فلا يصح غسل الوجه إلا بالمضمضة والاستنشاق ولو مرة واحدة»','غسل اليدين مع المرفقين','مسح الرأس كله، ومنه الأذنان، مرة واحدة، كما أفتى الشيخ ابن باز','غسل الرجلين مع الكعبين','الترتيب: الوجه، ثم اليدان، ثم الرأس، ثم الرجلان، كما في الآية','الموالاة: أن تتابع بين أعضاء الوضوء دون فاصل طويل'],
-  notes:['قال الله تعالى: ﴿يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓاْ إِذَا قُمۡتُمۡ إِلَى ٱلصَّلَوٰةِ فَٱغۡسِلُواْ وُجُوهَكُمۡ وَأَيۡدِيَكُمۡ إِلَى ٱلۡمَرَافِقِ وَٱمۡسَحُواْ بِرُءُوسِكُمۡ وَأَرۡجُلَكُمۡ إِلَى ٱلۡكَعۡبَيۡنِۚ﴾ [المائدة: ٦]','قال النبي ﷺ: «ويل للأعقاب من النار، أسبغوا الوضوء» رواه مسلم','الأعقاب جمع عَقِب، وهو مؤخر القدم','رأى النبي ﷺ رجلًا توضأ فترك موضع ظفر على قدمه فقال: «ارجع فأحسن وضوءك» رواه مسلم','تكفي غسلة واحدة تعم العضو المغسول، والأكمل ثلاث غسلات، أما الرأس فيُمسح مرة واحدة، أفتى بذلك الشيخ ابن باز','من نسي مسح رأسه فتذكّر قبل طول الفصل مسح رأسه وأذنيه ثم غسل رجليه، وإن طال الفصل أعاد الوضوء، أفتى بذلك الشيخ ابن باز'],
-  src:'الفروض من «الدروس المهمة لعامة الأمة» للشيخ ابن باز، والتفصيل من فتاواه (مجموع الفتاوى 10/101)، والحديثان من صحيح مسلم (241، 243).'},
- {id:'sifat-wudu',n:3,title:'صفة الوضوء',ask:'تتوضأ على عجل قبل الإقامة، فهل وضوؤك مثل وضوء النبي ﷺ؟',count:'ثماني خطوات',accent:'#0063E6',btn:'#0058CC',ready:true,sec:178,edu:'ep3-edu.mp4',poster:'ep3.jpg',
-  head:'صفة الوضوء والذكر بعده كما بيّنهما الشيخ ابن باز، مرتّبة في ثماني خطوات',
-  items:['تنوي بقلبك، ثم تقول: «بسم الله»، ومن نسي التسمية فوضوؤه صحيح، كما أفتى الشيخ ابن باز','تغسل كفيك ثلاثًا','تتمضمض وتستنشق من كف واحدة، ثم تستنثر، وتكرر ذلك ثلاثًا، وموضع السواك عندما تتمضمض، كما أفتى الشيخ ابن باز','تغسل وجهك ثلاثًا، من منابت شعر الرأس المعتادة إلى أسفل الذقن، ومن الأذن إلى الأذن، ومن كانت له لحية غسلها مع وجهه، كما أفتى الشيخ ابن باز','تغسل يديك مع المرفقين ثلاثًا من أطراف الأصابع، وتبدأ باليمنى، ولا تكتفِ بغسل كفيك في أول الوضوء، كما نبّه عليه الشيخ ابن عثيمين','تبل يديك بماء جديد، ثم تمسح رأسك مرة واحدة: تبدأ بمقدم رأسك، وتذهب بيديك إلى قفاك، ثم تردهما إلى حيث بدأت، ثم تمسح أذنيك بالماء نفسه: داخلهما بسبّابتيك، وظاهرهما بالإبهامين','تغسل رجليك مع الكعبين ثلاثًا، وتبدأ باليمنى، وتخلل بين الأصابع','تقول بعد الفراغ: «أشهد أن لا إله إلا الله وحده لا شريك له، وأشهد أن محمدًا عبده ورسوله، اللهم اجعلني من التوابين، واجعلني من المتطهرين»'],
-  notes:['عن عثمان رضي الله عنه أن النبي ﷺ قال: «من توضأ نحو وضوئي هذا، ثم صلى ركعتين لا يحدث فيهما نفسه، غفر له ما تقدم من ذنبه» رواه البخاري','«لا يحدث فيهما نفسه»: أي لا يسترسل باختياره مع الخواطر، وما عرض له وتعذّر دفعه فهو معفو عنه، بمعناه من فتح الباري لابن حجر','إذا استيقظت من نومك فاغسل كفيك ثلاثًا قبل أن تدخلهما في الإناء، بمعناه في صحيح مسلم','قال النبي ﷺ: «أسبغ الوضوء، وخلل بين الأصابع، وبالغ في الاستنشاق إلا أن تكون صائمًا» رواه أبو داود','إذا مسحت رأسك كله صح المسح ولو لم ترجع يديك، والمرأة كالرجل تمسح رأسها كله، ولا يلزمها مسح ما تدلى من شعرها، أفتى بذلك الشيخ ابن باز','عند غسل الوجه واليدين والرجلين، تكفي غسلة واحدة تعم العضو، والثلاث أكمل، ولا تزد على ثلاث، أفتى بذلك الشيخ ابن باز','من أسبغ وضوءه ثم قال الشهادتين فُتحت له أبواب الجنة الثمانية يدخل من أيها شاء، بمعناه في صحيح مسلم','يُستحب أن تصلي بعد الوضوء ركعتين، وهما سنة الوضوء، أفتى بذلك الشيخ ابن باز'],
-  src:'الصفة من فتاوى الشيخ ابن باز، والتنبيه على غسل الكفين مع اليدين من كلام الشيخ ابن عثيمين. حديث عثمان في صحيح البخاري (159)، وصفة مسح الرأس فيه (185)، وحديث الاستيقاظ في صحيح مسلم (278)، وفضل الذكر بعد الوضوء في صحيح مسلم (234)، وزيادة «اللهم اجعلني من التوابين…» عند الترمذي (55) وحسّن الشيخ ابن باز إسنادها، وحديث لقيط بن صبرة رواه أبو داود (142) وصححه النووي في المجموع (1/351).'},
+  items:['غسل الوجه ومنه المضمضة والاستنشاق. قال الشيخ ابن باز: «فلا يصح غسل الوجه إلا بالمضمضة والاستنشاق ولو مرة واحدة»','غسل اليدين مع المرفقين','مسح الرأس كله ومنه الأذنان مرة واحدة كما أفتى الشيخ ابن باز','غسل الرجلين مع الكعبين','الترتيب: الوجه ثم اليدان ثم الرأس ثم الرجلان كما في الآية','الموالاة: أن تتابع بين أعضاء الوضوء دون فاصل طويل'],
+  notes:['قال الله تعالى: ﴿يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓاْ إِذَا قُمۡتُمۡ إِلَى ٱلصَّلَوٰةِ فَٱغۡسِلُواْ وُجُوهَكُمۡ وَأَيۡدِيَكُمۡ إِلَى ٱلۡمَرَافِقِ وَٱمۡسَحُواْ بِرُءُوسِكُمۡ وَأَرۡجُلَكُمۡ إِلَى ٱلۡكَعۡبَيۡنِۚ﴾ [المائدة: ٦]','قال النبي ﷺ: «ويل للأعقاب من النار، أسبغوا الوضوء» رواه مسلم','الأعقاب جمع عَقِب وهو مؤخر القدم','رأى النبي ﷺ رجلًا توضأ فترك موضع ظفر على قدمه فقال: «ارجع فأحسن وضوءك» رواه مسلم','تكفي غسلة واحدة تعم العضو المغسول والأكمل ثلاث غسلات أما الرأس فيُمسح مرة واحدة أفتى بذلك الشيخ ابن باز','من نسي مسح رأسه فتذكّر قبل طول الفصل مسح رأسه وأذنيه ثم غسل رجليه وإن طال الفصل أعاد الوضوء أفتى بذلك الشيخ ابن باز'],
+  src:'الفروض من «الدروس المهمة لعامة الأمة» للشيخ ابن باز والتفصيل من فتاواه (مجموع الفتاوى 10/101) والحديثان من صحيح مسلم (241 و243).'},
+ {id:'sifat-wudu',n:3,title:'صفة الوضوء',ask:'تتوضأ على عجل قبل الإقامة فهل وضوؤك مثل وضوء النبي ﷺ؟',count:'ثماني خطوات',accent:'#0063E6',btn:'#0058CC',ready:true,sec:178,edu:'ep3-edu.mp4',poster:'ep3.jpg',
+  head:'صفة الوضوء والذكر بعده كما بيّنهما الشيخ ابن باز مرتّبة في ثماني خطوات',
+  items:['تنوي بقلبك ثم تقول: «بسم الله» ومن نسي التسمية فوضوؤه صحيح كما أفتى الشيخ ابن باز','تغسل كفيك ثلاثًا','تتمضمض وتستنشق من كف واحدة ثم تستنثر وتكرر ذلك ثلاثًا وموضع السواك عندما تتمضمض كما أفتى الشيخ ابن باز','تغسل وجهك ثلاثًا من منابت شعر الرأس المعتادة إلى أسفل الذقن ومن الأذن إلى الأذن ومن كانت له لحية غسلها مع وجهه كما أفتى الشيخ ابن باز','تغسل يديك مع المرفقين ثلاثًا من أطراف الأصابع وتبدأ باليمنى ولا تكتفِ بغسل كفيك في أول الوضوء كما نبّه عليه الشيخ ابن عثيمين','تبل يديك بماء جديد ثم تمسح رأسك مرة واحدة: تبدأ بمقدم رأسك وتذهب بيديك إلى قفاك ثم تردهما إلى حيث بدأت ثم تمسح أذنيك بالماء نفسه: داخلهما بسبّابتيك وظاهرهما بالإبهامين','تغسل رجليك مع الكعبين ثلاثًا وتبدأ باليمنى وتخلل بين الأصابع','تقول بعد الفراغ: «أشهد أن لا إله إلا الله وحده لا شريك له، وأشهد أن محمدًا عبده ورسوله، اللهم اجعلني من التوابين، واجعلني من المتطهرين»'],
+  notes:['عن عثمان رضي الله عنه أن النبي ﷺ قال: «من توضأ نحو وضوئي هذا، ثم صلى ركعتين لا يحدث فيهما نفسه، غفر له ما تقدم من ذنبه» رواه البخاري','«لا يحدث فيهما نفسه»: أي لا يسترسل باختياره مع الخواطر وما عرض له وتعذّر دفعه فهو معفو عنه بمعناه من فتح الباري لابن حجر','إذا استيقظت من نومك فاغسل كفيك ثلاثًا قبل أن تدخلهما في الإناء بمعناه في صحيح مسلم','قال النبي ﷺ: «أسبغ الوضوء، وخلل بين الأصابع، وبالغ في الاستنشاق إلا أن تكون صائمًا» رواه أبو داود','إذا مسحت رأسك كله صح المسح ولو لم ترجع يديك والمرأة كالرجل تمسح رأسها كله ولا يلزمها مسح ما تدلى من شعرها أفتى بذلك الشيخ ابن باز','عند غسل الوجه واليدين والرجلين تكفي غسلة واحدة تعم العضو والثلاث أكمل ولا تزد على ثلاث أفتى بذلك الشيخ ابن باز','من أسبغ وضوءه ثم قال الشهادتين فُتحت له أبواب الجنة الثمانية يدخل من أيها شاء بمعناه في صحيح مسلم','يُستحب أن تصلي بعد الوضوء ركعتين وهما سنة الوضوء أفتى بذلك الشيخ ابن باز'],
+  src:'الصفة من فتاوى الشيخ ابن باز والتنبيه على غسل الكفين مع اليدين من كلام الشيخ ابن عثيمين. حديث عثمان في صحيح البخاري (159) وصفة مسح الرأس فيه (185) وحديث الاستيقاظ في صحيح مسلم (278) وفضل الذكر بعد الوضوء في صحيح مسلم (234) وزيادة «اللهم اجعلني من التوابين…» عند الترمذي (55) وحسّن الشيخ ابن باز إسنادها وحديث لقيط بن صبرة رواه أبو داود (142) وصححه النووي في المجموع (1/351).'},
  {id:'nawaqid-wudu',n:4,title:'نواقض الوضوء',ask:'توضأت ثم شككت هل خرجت منك ريح فهل يلزمك أن تعيد وضوءك؟',count:'أربعة من النواقض',accent:'#0063E6',btn:'#0058CC',ready:true,sec:125,edu:'ep4-edu.mp4',poster:'ep4.jpg',
   head:'أربعة من أهم نواقض الوضوء التي ذكرها الشيخ ابن باز في «الدروس المهمة لعامة الأمة»',
-  items:['خروج شيء من السبيلين، وهما القبل والدبر: كالبول والغائط والريح والمذي، والمذي ماء رقيق لزج يخرج عقب الشهوة، وخروجه ينقض الوضوء ولا يوجب الغسل','زوال العقل بنوم مستغرق أو إغماء: فالنوم الذي يزول معه الشعور ينقض الوضوء ولو كنت جالسًا، أما النعاس الذي يبقى معه الشعور فلا ينقض، كما أفتى الشيخ ابن باز','مس الفرج باليد من غير حائل، والمراد القبل وحلقة الدبر: ولو مسست فرج طفلك عند تنظيفه، والحائل ما يمنع ملامسة اليد للفرج مباشرة كالإزار والسراويل، كما أفتى الشيخ ابن باز','أكل لحم الإبل: أما أكل لحم الغنم والبقر وشرب لبن الإبل ومرق لحمها فلا ينقض الوضوء، كما أفتى الشيخ ابن باز'],
-  notes:['عن جابر بن سمرة رضي الله عنه أن رجلًا سأل رسول الله ﷺ: أأتوضأ من لحوم الغنم؟ قال: «إن شئت فتوضأ، وإن شئت فلا توضأ»، قال: أتوضأ من لحوم الإبل؟ قال: «نعم، فتوضأ من لحوم الإبل» رواه مسلم','«فلا توضأ» أي فلا تتوضأ','مجرد لمس أحد الزوجين الآخر لا ينقض الوضوء ولو بشهوة، ما لم يخرج منه شيء أو يمس الفرج من غير حائل، أفتى بذلك الشيخ ابن باز','لمس النجاسة كالبول لا ينقض الوضوء، وإنما تغسل ما أصابك منها، أفتى بذلك الشيخ ابن باز','خروج دم يسير من جرح أو من الأنف لا ينقض الوضوء، أفتى بذلك الشيخ ابن باز','الرجل إذا خرج منه مذي غسل ذكره وأنثييه ثم توضأ، أفتى بذلك الشيخ ابن باز','بعد خروج الريح أو النوم المستغرق يكفيك الوضوء، ولا يلزمك الاستنجاء، أفتى بذلك الشيخ ابن باز','عن أبي هريرة رضي الله عنه قال: قال رسول الله ﷺ: «إذا وجد أحدكم في بطنه شيئًا، فأشكل عليه: أخرج منه شيء أم لا؟ فلا يخرجن من المسجد حتى يسمع صوتًا أو يجد ريحًا» رواه مسلم، و«فأشكل عليه» أي التبس عليه','إذا شككت في خروج الريح فطهارتك باقية حتى تتيقن خروجها، ولو غلب على ظنك أنها خرجت، وكذلك الشك في سائر النواقض، أفتى بذلك الشيخ ابن باز','«حتى يسمع صوتًا أو يجد ريحًا» أي حتى يتيقن خروج الريح، ولا يشترط أن يسمع صوتًا أو يشم رائحة، بمعناه من شرح النووي على صحيح مسلم'],
-  src:'النواقض من «الدروس المهمة لعامة الأمة» للشيخ ابن باز، والتفصيل من فتاواه، وبيان السبيلين من كلام الشيخ ابن عثيمين. حديث جابر بن سمرة رضي الله عنه في صحيح مسلم (360)، وحديث أبي هريرة رضي الله عنه في صحيح مسلم (362)، وبيان معناه من شرح النووي على صحيح مسلم.'},
+  items:['خروج شيء من السبيلين وهما القبل والدبر: كالبول والغائط والريح والمذي، والمذي ماء رقيق لزج يخرج عقب الشهوة وخروجه ينقض الوضوء ولا يوجب الغسل','زوال العقل بنوم مستغرق أو إغماء: فالنوم الذي يزول معه الشعور ينقض الوضوء ولو كنت جالسًا أما النعاس الذي يبقى معه الشعور فلا ينقض كما أفتى الشيخ ابن باز','مس الفرج باليد من غير حائل والمراد القبل وحلقة الدبر: ولو مسست فرج طفلك عند تنظيفه والحائل ما يمنع ملامسة اليد للفرج مباشرة كالإزار والسراويل كما أفتى الشيخ ابن باز','أكل لحم الإبل: أما أكل لحم الغنم والبقر وشرب لبن الإبل ومرق لحمها فلا ينقض الوضوء كما أفتى الشيخ ابن باز'],
+  notes:['عن جابر بن سمرة رضي الله عنه أن رجلًا سأل رسول الله ﷺ: أأتوضأ من لحوم الغنم؟ قال: «إن شئت فتوضأ، وإن شئت فلا توضأ» قال: أتوضأ من لحوم الإبل؟ قال: «نعم، فتوضأ من لحوم الإبل» رواه مسلم','«فلا توضأ» أي فلا تتوضأ','مجرد لمس أحد الزوجين الآخر لا ينقض الوضوء ولو بشهوة ما لم يخرج منه شيء أو يمس الفرج من غير حائل أفتى بذلك الشيخ ابن باز','لمس النجاسة كالبول لا ينقض الوضوء وإنما تغسل ما أصابك منها أفتى بذلك الشيخ ابن باز','خروج دم يسير من جرح أو من الأنف لا ينقض الوضوء أفتى بذلك الشيخ ابن باز','الرجل إذا خرج منه مذي غسل ذكره وأنثييه ثم توضأ أفتى بذلك الشيخ ابن باز','بعد خروج الريح أو النوم المستغرق يكفيك الوضوء ولا يلزمك الاستنجاء أفتى بذلك الشيخ ابن باز','عن أبي هريرة رضي الله عنه قال: قال رسول الله ﷺ: «إذا وجد أحدكم في بطنه شيئًا، فأشكل عليه: أخرج منه شيء أم لا؟ فلا يخرجن من المسجد حتى يسمع صوتًا أو يجد ريحًا» رواه مسلم و«فأشكل عليه» أي التبس عليه','إذا شككت في خروج الريح فطهارتك باقية حتى تتيقن خروجها ولو غلب على ظنك أنها خرجت وكذلك الشك في سائر النواقض أفتى بذلك الشيخ ابن باز','«حتى يسمع صوتًا أو يجد ريحًا» أي حتى يتيقن خروج الريح ولا يشترط أن يسمع صوتًا أو يشم رائحة بمعناه من شرح النووي على صحيح مسلم'],
+  src:'النواقض من «الدروس المهمة لعامة الأمة» للشيخ ابن باز والتفصيل من فتاواه وبيان السبيلين من كلام الشيخ ابن عثيمين. حديث جابر بن سمرة رضي الله عنه في صحيح مسلم (360) وحديث أبي هريرة رضي الله عنه في صحيح مسلم (362) وبيان معناه من شرح النووي على صحيح مسلم.'},
  {id:'mash-khuffayn',n:5,title:'المسح على الخفين والجوارب',arc:'مسح الخفين',ask:'«دعهما» لماذا قالها النبي ﷺ للمغيرة رضي الله عنه عندما مدّ يده لينزع خفّيه؟',askLines:['«دعهما»','لماذا قالها النبي ﷺ','للمغيرة رضي الله عنه','عندما مدّ يده لينزع خفّيه؟'],count:'خمسة من الأحكام',accent:'#0063E6',btn:'#0058CC',ready:true,sec:128,edu:'ep5-edu.mp4',poster:'ep5.jpg',
   head:'من أهم أحكام المسح على الخفين والجوارب كما بيّنها الشيخ ابن باز رحمه الله',
-  items:['جواز المسح: يجوز المسح على الجوارب الساترة للقدمين والكعبين كالمسح على الخفين، في الشتاء والصيف','متى يكون المسح: في الحدث الأصغر كالبول والغائط والريح والنوم المستغرق، أما إذا وجب الغسل من الجنابة أو الحيض أو النفاس فيجب خلع الجوربين وغسل القدمين مع سائر البدن','مدة المسح: يوم وليلة للمقيم، وثلاثة أيام بلياليها للمسافر، وتبدأ المدة من أول مسح بعد الحدث','صفة المسح: تبلّ يدك بالماء وتمسح ظاهر الجورب، أي أعلاه، ولا تمسح أسفله ولا عقبه، والسنة أن تبدأ بالرجل اليمنى ثم اليسرى','اللبس على طهارة: من شروط المسح أن تلبس الجوربين وأنت على طهارة، فلا تمسح عليهما إذا لبستهما على غير طهارة'],
-  notes:['عن المغيرة رضي الله عنه قال: كنت مع النبي ﷺ في سفر، فأهويت لأنزع خفيه، فقال: «دعهما فإني أدخلتهما طاهرتين» فمسح عليهما. رواه البخاري','«فأهويت» أي مددت يدي','عن علي رضي الله عنه قال: «جعل رسول الله ﷺ ثلاثة أيام ولياليهن للمسافر، ويومًا وليلة للمقيم» رواه مسلم','عن علي رضي الله عنه قال: «لو كان الدين بالرأي لكان أسفل الخف أولى بالمسح من أعلاه، وقد رأيت رسول الله ﷺ يمسح على ظاهر خفيه» رواه أبو داود','عن صفوان بن عسال رضي الله عنه قال: «كان رسول الله ﷺ يأمرنا إذا كنا سفرًا ألا ننزع خفافنا ثلاثة أيام ولياليهن إلا من جنابة، ولكن من غائط وبول ونوم» رواه الترمذي','«سَفْرًا» أي مسافرين، والمعنى: لا ننزع الخفاف من الغائط والبول والنوم، وننزعها للجنابة','يُشترط أن يستر الجوربان القدمين والكعبين، وألا يظهر من خلالهما لون البشرة، أفتى بذلك الشيخ ابن باز رحمه الله','لا يلزمك أن تبقي الجوربين طوال مدة المسح، فلك أن تخلعهما ولو بعد صلاة واحدة، أفتى بذلك الشيخ ابن باز رحمه الله','إذا مسحت على الجوربين بعد الحدث ثم خلعتهما، فلا تمسح عليهما مرة أخرى حتى تتوضأ وضوءًا كاملًا تغسل فيه قدميك ثم تلبسهما، أفتى بذلك الشيخ ابن باز رحمه الله','إذا انتهت مدة المسح خلعت الجوربين وتوضأت وضوءًا كاملًا تغسل فيه قدميك، ثم لك أن تلبسهما على هذه الطهارة، وتبدأ المدة الجديدة من أول مسح بعد الحدث، أفتى بذلك الشيخ ابن باز رحمه الله'],
-  src:'الأحكام من فتاوى الشيخ ابن باز رحمه الله. حديث المغيرة بن شعبة رضي الله عنه رواه البخاري (206)، وبيان «فأهويت» من فتح الباري لابن حجر (1/309). وحديث علي رضي الله عنه في مدة المسح رواه مسلم (276)، وحديثه في المسح على ظاهر الخف رواه أبو داود (162) وجوّد إسناده الشيخ ابن باز وصححه الألباني. وحديث صفوان بن عسال رضي الله عنه رواه الترمذي (96) وقال: حديث حسن صحيح، وبيان «سَفْرًا» من النهاية لابن الأثير.'},
+  items:['جواز المسح: يجوز المسح على الجوارب الساترة للقدمين والكعبين كالمسح على الخفين في الشتاء والصيف','متى يكون المسح: في الحدث الأصغر كالبول والغائط والريح والنوم المستغرق أما إذا وجب الغسل من الجنابة أو الحيض أو النفاس فيجب خلع الجوربين وغسل القدمين مع سائر البدن','مدة المسح: يوم وليلة للمقيم وثلاثة أيام بلياليها للمسافر وتبدأ المدة من أول مسح بعد الحدث','صفة المسح: تبلّ يدك بالماء وتمسح ظاهر الجورب أي أعلاه ولا تمسح أسفله ولا عقبه والسنة أن تبدأ بالرجل اليمنى ثم اليسرى','اللبس على طهارة: من شروط المسح أن تلبس الجوربين وأنت على طهارة فلا تمسح عليهما إذا لبستهما على غير طهارة'],
+  notes:['عن المغيرة رضي الله عنه قال: كنت مع النبي ﷺ في سفر فأهويت لأنزع خفيه فقال: «دعهما فإني أدخلتهما طاهرتين» فمسح عليهما. رواه البخاري','«فأهويت» أي مددت يدي','عن علي رضي الله عنه قال: «جعل رسول الله ﷺ ثلاثة أيام ولياليهن للمسافر، ويومًا وليلة للمقيم» رواه مسلم','عن علي رضي الله عنه قال: «لو كان الدين بالرأي لكان أسفل الخف أولى بالمسح من أعلاه، وقد رأيت رسول الله ﷺ يمسح على ظاهر خفيه» رواه أبو داود','عن صفوان بن عسال رضي الله عنه قال: «كان رسول الله ﷺ يأمرنا إذا كنا سفرًا ألا ننزع خفافنا ثلاثة أيام ولياليهن إلا من جنابة، ولكن من غائط وبول ونوم» رواه الترمذي','«سَفْرًا» أي مسافرين والمعنى: لا ننزع الخفاف من الغائط والبول والنوم وننزعها للجنابة','يُشترط أن يستر الجوربان القدمين والكعبين وألا يظهر من خلالهما لون البشرة أفتى بذلك الشيخ ابن باز رحمه الله','لا يلزمك أن تبقي الجوربين طوال مدة المسح فلك أن تخلعهما ولو بعد صلاة واحدة أفتى بذلك الشيخ ابن باز رحمه الله','إذا مسحت على الجوربين بعد الحدث ثم خلعتهما فلا تمسح عليهما مرة أخرى حتى تتوضأ وضوءًا كاملًا تغسل فيه قدميك ثم تلبسهما أفتى بذلك الشيخ ابن باز رحمه الله','إذا انتهت مدة المسح خلعت الجوربين وتوضأت وضوءًا كاملًا تغسل فيه قدميك ثم لك أن تلبسهما على هذه الطهارة وتبدأ المدة الجديدة من أول مسح بعد الحدث أفتى بذلك الشيخ ابن باز رحمه الله'],
+  src:'الأحكام من فتاوى الشيخ ابن باز رحمه الله. حديث المغيرة بن شعبة رضي الله عنه رواه البخاري (206) وبيان «فأهويت» من فتح الباري لابن حجر (1/309). وحديث علي رضي الله عنه في مدة المسح رواه مسلم (276) وحديثه في المسح على ظاهر الخف رواه أبو داود (162) وجوّد إسناده الشيخ ابن باز وصححه الألباني. وحديث صفوان بن عسال رضي الله عنه رواه الترمذي (96) وقال: حديث حسن صحيح وبيان «سَفْرًا» من النهاية لابن الأثير.'},
  {id:'ghusl',n:6,title:'الغسل',ready:false},
 ];
 
-// أسئلة الاختبار: الخيار الأول في كل سؤال هو الصحيح، وتُخلط الخيارات عند العرض
+// أسئلة الاختبار: الخيار الأول في كل سؤال هو الصحيح وتُخلط الخيارات عند العرض
 const QUIZ={
  'shurut-wudu':[
-  {q:'أيّ هذه يمنع وصول الماء إلى الظفر؟',o:['طبقة طلاء الأظافر','العرق','أثر الماء من وضوء سابق'],x:'ما يكوّن طبقة تحجب الماء عن البشرة تجب إزالته قبل الوضوء، كطلاء الأظافر.'},
+  {q:'أيّ هذه يمنع وصول الماء إلى الظفر؟',o:['طبقة طلاء الأظافر','العرق','أثر الماء من وضوء سابق'],x:'ما يكوّن طبقة تحجب الماء عن البشرة تجب إزالته قبل الوضوء كطلاء الأظافر.'},
   {q:'ما مفتاح الصلاة كما في الحديث؟',o:['الطهور','التكبير','التسليم'],x:'«مفتاح الصلاة الطهور، وتحريمها التكبير، وتحليلها التسليم» رواه أبو داود.'},
   {q:'أكمل الحديث: «إنما الأعمال …»',o:['بالنيات','بالكثرة','بالمشقة'],x:'«إنما الأعمال بالنيات» رواه البخاري.'},
   {q:'ما معنى استصحاب حكم النية؟',o:['ألا تنوي قطع الوضوء حتى تتمه','أن تتلفظ بالنية قبل كل عضو','أن تعدّ الغسلات في نفسك'],x:'استصحاب حكم النية ألا تنوي قطع الوضوء حتى تتمه.'},
-  {q:'من ينقطع بوله عادةً، ماذا يفعل إذا بقي منه قطرات بعد التبول؟',o:['ينتظر انقطاعها ثم يتوضأ','يبدأ الوضوء مع استمرار القطرات','يكتفي بالاستنجاء ويصلي من غير وضوء'],x:'من شروط الوضوء انقطاع موجبه، فلا تتوضأ حتى ينقطع البول ونحوه.'},
-  {q:'خرجت منك ريح وحدها وأردت الصلاة، فماذا يلزمك؟',o:['الوضوء دون استنجاء','الاستنجاء ثم الصلاة','الصلاة بوضوئك السابق'],x:'الريح تنقض الوضوء، وليس لها استنجاء، كما أفتى الشيخ ابن باز.'},
+  {q:'من ينقطع بوله عادةً ماذا يفعل إذا بقي منه قطرات بعد التبول؟',o:['ينتظر انقطاعها ثم يتوضأ','يبدأ الوضوء مع استمرار القطرات','يكتفي بالاستنجاء ويصلي من غير وضوء'],x:'من شروط الوضوء انقطاع موجبه فلا تتوضأ حتى ينقطع البول ونحوه.'},
+  {q:'خرجت منك ريح وحدها وأردت الصلاة فماذا يلزمك؟',o:['الوضوء دون استنجاء','الاستنجاء ثم الصلاة','الصلاة بوضوئك السابق'],x:'الريح تنقض الوضوء وليس لها استنجاء كما أفتى الشيخ ابن باز.'},
   {q:'ما الاستجمار؟',o:['مسح موضع الخارج بحجارة أو مناديل طاهرة حتى ينقى المحل','غسل موضع الخارج بالماء','مسح أعضاء الوضوء بالماء قبل غسلها'],x:'الاستجمار مسح موضع الخارج بحجارة أو مناديل طاهرة حتى ينقى المحل.'},
   {q:'ما حكم استعمال الماء المغصوب؟',o:['يحرم','يجوز بلا حرج','يُكره فقط'],x:'يحرم استعمال الماء المغصوب لأنه مال غيرك أُخذ بغير حق.'},
   {q:'أيّ ماء يُشترط للوضوء؟',o:['الماء الطهور','أي سائل نظيف','الماء المغلي فقط'],x:'من شروط الوضوء أن يكون الماء طهورًا.'},
-  {q:'لماذا قد يبدو الوضوء كاملًا ولا يصح؟',o:['لأنه فقد شرطًا من شروطه','لأنه لم يغسل كل عضو ثلاثًا','لأن الماء كان باردًا'],x:'إذا فُقد شرط من شروط الوضوء لم يصح ولو بدا كاملًا، أما الغسل ثلاثًا فهو الأكمل، والواحدة التي تعم العضو تكفي.'}],
+  {q:'لماذا قد يبدو الوضوء كاملًا ولا يصح؟',o:['لأنه فقد شرطًا من شروطه','لأنه لم يغسل كل عضو ثلاثًا','لأن الماء كان باردًا'],x:'إذا فُقد شرط من شروط الوضوء لم يصح ولو بدا كاملًا أما الغسل ثلاثًا فهو الأكمل والواحدة التي تعم العضو تكفي.'}],
  'furud-wudu':[
   {q:'أيّ عضو ذُكر أولًا في آية الوضوء؟',o:['الوجه','الرأس','القدمان'],x:'﴿فاغسلوا وجوهكم وأيديكم إلى المرافق وامسحوا برءوسكم وأرجلكم إلى الكعبين﴾ [المائدة: ٦].'},
   {q:'في أي سورة آية الوضوء التي ذُكرت في الحلقة؟',o:['المائدة','البقرة','النساء'],x:'آية الوضوء هي الآية السادسة من سورة المائدة.'},
   {q:'إلى أين تُغسل اليدان؟',o:['إلى المرفقين مع غسلهما','إلى الرسغين فقط','إلى منتصف الساعد'],x:'من فروض الوضوء غسل اليدين مع المرفقين.'},
   {q:'أيّ عضو جاء الأمر بمسحه في آية الوضوء؟',o:['الرأس','الوجه','اليدان إلى المرفقين'],x:'﴿وامسحوا برءوسكم﴾ [المائدة: ٦].'},
   {q:'إلى أين تُغسل الرجلان؟',o:['إلى الكعبين مع غسلهما','إلى الأصابع فقط','إلى نصف القدم'],x:'من فروض الوضوء غسل الرجلين مع الكعبين.'},
-  {q:'ما معنى «الأعقاب» في الحديث؟',o:['جمع عَقِب، وهو مؤخر القدم','أصابع القدمين','باطن القدم'],x:'الأعقاب جمع عَقِب، وهو مؤخر القدم.'},
+  {q:'ما معنى «الأعقاب» في الحديث؟',o:['جمع عَقِب وهو مؤخر القدم','أصابع القدمين','باطن القدم'],x:'الأعقاب جمع عَقِب وهو مؤخر القدم.'},
   {q:'على أي شيء توعّد النبي ﷺ في حديث «ويل للأعقاب من النار»؟',o:['ترك شيء من العقب لم يصله الماء','تأخير الوضوء عن أول الوقت','الوضوء بالماء البارد'],x:'«ويل للأعقاب من النار، أسبغوا الوضوء» رواه مسلم.'},
   {q:'ما ترتيب أعضاء الوضوء كما في الآية؟',o:['الوجه ثم اليدان ثم الرأس ثم الرجلان','اليدان ثم الوجه ثم الرأس ثم الرجلان','الوجه ثم الرأس ثم اليدان ثم الرجلان'],x:'هذا ترتيبها في آية المائدة.'},
   {q:'ما الموالاة؟',o:['أن تتابع بين أعضاء الوضوء دون فاصل طويل','أن تغسل كل عضو ثلاثًا','أن تبدأ باليمين قبل اليسار'],x:'الموالاة أن تتابع بين أعضاء الوضوء دون فاصل طويل.'},
-  {q:'ما أقل عدد من الغسلات إذا عمّ الماء العضو المغسول؟',o:['واحدة','اثنتان','ثلاث'],x:'تكفي غسلة واحدة تعم العضو المغسول، والأكمل ثلاث غسلات.'}],
+  {q:'ما أقل عدد من الغسلات إذا عمّ الماء العضو المغسول؟',o:['واحدة','اثنتان','ثلاث'],x:'تكفي غسلة واحدة تعم العضو المغسول والأكمل ثلاث غسلات.'}],
  'sifat-wudu':[
-  {q:'بأي شيء يبدأ الوضوء كما في الحلقة؟',o:['النية بالقلب ثم قول «بسم الله»','المضمضة والاستنشاق','غسل الوجه'],x:'تنوي بقلبك، ثم تقول: «بسم الله».'},
-  {q:'متى تستعمل السواك في صفة الوضوء كما في الحلقة؟',o:['عند المضمضة','عند مسح الرأس','عند غسل الرجلين'],x:'موضع السواك عندما تتمضمض، أفتى بذلك الشيخ ابن باز.'},
-  {q:'استيقظت من نومك، فكم مرة تغسل كفيك قبل أن تدخلهما في الإناء؟',o:['ثلاث مرات','مرتين','مرة واحدة'],x:'إذا استيقظت من نومك فاغسل كفيك ثلاثًا قبل أن تدخلهما في الإناء، بمعناه في صحيح مسلم.'},
-  {q:'في حديث لقيط بن صبرة، متى لا يبالغ المتوضئ في الاستنشاق؟',o:['إذا كان صائمًا','إذا كان الماء باردًا','إذا كان مسافرًا'],x:'«أسبغ الوضوء، وخلل بين الأصابع، وبالغ في الاستنشاق إلا أن تكون صائمًا» رواه أبو داود.'},
-  {q:'ما حد الوجه في الطول؟',o:['من منابت شعر الرأس المعتادة إلى أسفل الذقن','من الحاجبين إلى أسفل الذقن','من منابت شعر الرأس إلى الفم'],x:'حد الوجه طولًا من منابت شعر الرأس المعتادة إلى أسفل الذقن، وعرضًا من الأذن إلى الأذن.'},
-  {q:'بعد غسل وجهك، ما حد ما تغسله من يدك؟',o:['من أطراف الأصابع إلى المرفق، والمرفق داخل في الغسل','من أطراف الأصابع إلى الرسغ فقط','من الرسغ إلى ما قبل المرفق'],x:'تغسل يديك مع المرفقين من أطراف الأصابع، ولا تكتفِ بغسل كفيك في أول الوضوء، نبّه عليه الشيخ ابن عثيمين.'},
-  {q:'في صفة مسح الرأس في صحيح البخاري، بعد أن بلغ النبي ﷺ بيديه قفاه، إلى أين ردّهما؟',o:['إلى مقدم رأسه حيث بدأ','إلى وسط رأسه','إلى جانبي عنقه'],x:'تبدأ بمقدم رأسك، وتذهب بيديك إلى قفاك، ثم تردهما إلى حيث بدأت، وصفة مسح الرأس هذه في صحيح البخاري.'},
-  {q:'في صفة مسح الأذنين كما في الحلقة، بأي إصبع تمسح ظاهر كل أذن؟',o:['الإبهام','السبابة','الخنصر'],x:'تمسح أذنيك بالماء نفسه: داخلهما بسبّابتيك، وظاهرهما بالإبهامين.'},
-  {q:'ما أكثر عدد للغسلات في العضو الذي يُغسل في الوضوء؟',o:['ثلاث غسلات','غسلتان','أربع غسلات'],x:'عند غسل الوجه واليدين والرجلين، تكفي غسلة واحدة تعم العضو، والثلاث أكمل، ولا تزد على ثلاث، أفتى بذلك الشيخ ابن باز.'},
-  {q:'أي عمل ورد في الحلقة أن من فعله فُتحت له أبواب الجنة الثمانية؟',o:['إسباغ الوضوء ثم قول الشهادتين','غسل الكفين ثلاثًا قبل إدخالهما في الإناء','استعمال السواك عند المضمضة'],x:'من أسبغ وضوءه ثم قال الشهادتين فُتحت له أبواب الجنة الثمانية يدخل من أيها شاء، بمعناه في صحيح مسلم.'}],
+  {q:'بأي شيء يبدأ الوضوء كما في الحلقة؟',o:['النية بالقلب ثم قول «بسم الله»','المضمضة والاستنشاق','غسل الوجه'],x:'تنوي بقلبك ثم تقول: «بسم الله».'},
+  {q:'متى تستعمل السواك في صفة الوضوء كما في الحلقة؟',o:['عند المضمضة','عند مسح الرأس','عند غسل الرجلين'],x:'موضع السواك عندما تتمضمض أفتى بذلك الشيخ ابن باز.'},
+  {q:'استيقظت من نومك فكم مرة تغسل كفيك قبل أن تدخلهما في الإناء؟',o:['ثلاث مرات','مرتين','مرة واحدة'],x:'إذا استيقظت من نومك فاغسل كفيك ثلاثًا قبل أن تدخلهما في الإناء بمعناه في صحيح مسلم.'},
+  {q:'في حديث لقيط بن صبرة متى لا يبالغ المتوضئ في الاستنشاق؟',o:['إذا كان صائمًا','إذا كان الماء باردًا','إذا كان مسافرًا'],x:'«أسبغ الوضوء، وخلل بين الأصابع، وبالغ في الاستنشاق إلا أن تكون صائمًا» رواه أبو داود.'},
+  {q:'ما حد الوجه في الطول؟',o:['من منابت شعر الرأس المعتادة إلى أسفل الذقن','من الحاجبين إلى أسفل الذقن','من منابت شعر الرأس إلى الفم'],x:'حد الوجه طولًا من منابت شعر الرأس المعتادة إلى أسفل الذقن وعرضًا من الأذن إلى الأذن.'},
+  {q:'بعد غسل وجهك ما حد ما تغسله من يدك؟',o:['من أطراف الأصابع إلى المرفق والمرفق داخل في الغسل','من أطراف الأصابع إلى الرسغ فقط','من الرسغ إلى ما قبل المرفق'],x:'تغسل يديك مع المرفقين من أطراف الأصابع ولا تكتفِ بغسل كفيك في أول الوضوء نبّه عليه الشيخ ابن عثيمين.'},
+  {q:'في صفة مسح الرأس في صحيح البخاري بعد أن بلغ النبي ﷺ بيديه قفاه إلى أين ردّهما؟',o:['إلى مقدم رأسه حيث بدأ','إلى وسط رأسه','إلى جانبي عنقه'],x:'تبدأ بمقدم رأسك وتذهب بيديك إلى قفاك ثم تردهما إلى حيث بدأت وصفة مسح الرأس هذه في صحيح البخاري.'},
+  {q:'في صفة مسح الأذنين كما في الحلقة بأي إصبع تمسح ظاهر كل أذن؟',o:['الإبهام','السبابة','الخنصر'],x:'تمسح أذنيك بالماء نفسه: داخلهما بسبّابتيك وظاهرهما بالإبهامين.'},
+  {q:'ما أكثر عدد للغسلات في العضو الذي يُغسل في الوضوء؟',o:['ثلاث غسلات','غسلتان','أربع غسلات'],x:'عند غسل الوجه واليدين والرجلين تكفي غسلة واحدة تعم العضو والثلاث أكمل ولا تزد على ثلاث أفتى بذلك الشيخ ابن باز.'},
+  {q:'أي عمل ورد في الحلقة أن من فعله فُتحت له أبواب الجنة الثمانية؟',o:['إسباغ الوضوء ثم قول الشهادتين','غسل الكفين ثلاثًا قبل إدخالهما في الإناء','استعمال السواك عند المضمضة'],x:'من أسبغ وضوءه ثم قال الشهادتين فُتحت له أبواب الجنة الثمانية يدخل من أيها شاء بمعناه في صحيح مسلم.'}],
  'nawaqid-wudu':[
-  {q:'ما المراد بالسبيلين في نواقض الوضوء؟',o:['القبل والدبر','الدبر وحده','كل مخرج في البدن'],x:'السبيلان هما القبل والدبر، كما بيّنه الشيخ ابن عثيمين.'},
-  {q:'خرج منك مذي بعد الوضوء، فما حكمه؟',o:['ينقض الوضوء','يوجب الغسل','لا ينقض الوضوء'],x:'المذي من الخارج من السبيلين فينقض الوضوء، ولا يوجب الغسل، أفتى بذلك الشيخ ابن باز.'},
-  {q:'أغمي على رجل بعد وضوئه ثم أفاق، فما حكم وضوئه؟',o:['انتقض وضوؤه','باقٍ إن كان الإغماء قصيرًا','باقٍ إن كان جالسًا'],x:'الإغماء يزيل العقل فينقض الوضوء، أفتى بذلك الشيخ ابن باز، وليس كالنعاس الذي يبقى معه الشعور.'},
-  {q:'عن أي نوعين من اللحوم سأل الرجل رسول الله ﷺ في حديث جابر بن سمرة رضي الله عنه؟',o:['لحوم الغنم والإبل','لحوم البقر والإبل','لحوم الغنم والبقر'],x:'سأله عن لحوم الغنم ثم عن لحوم الإبل، رواه مسلم.'},
-  {q:'أكلت لحم غنم بعد وضوئك، فما حكم وضوئك؟',o:['باقٍ لم ينتقض','انتقض كما ينتقض بلحم الإبل','انتقض إذا أكلت منه كثيرًا'],x:'لحم الغنم لا ينقض الوضوء، وفيه قال النبي ﷺ: «إن شئت فتوضأ، وإن شئت فلا توضأ» رواه مسلم.'},
-  {q:'أصاب يدك شيء من البول بعد وضوئك، فماذا يلزمك قبل الصلاة؟',o:['أغسل ما أصاب يدي ووضوئي صحيح','أغسل يدي ثم أعيد الوضوء','لا يلزمني شيء لأني على وضوء'],x:'لمس النجاسة لا ينقض الوضوء، فتغسل ما أصابك منها ويكفي، أفتى بذلك الشيخ ابن باز.'},
-  {q:'أي الأمور الآتية ينقض الوضوء؟',o:['خروج البول','لمس النجاسة','أكل لحم البقر'],x:'خروج البول من السبيلين فينقض الوضوء، أما لمس النجاسة فتغسل ما أصابك منها، ولحم البقر لا ينقض.'},
-  {q:'خرجت منك ريح بعد الوضوء، فما الذي يلزمك قبل الصلاة؟',o:['الوضوء فقط ولا يلزمك الاستنجاء','الاستنجاء ثم الوضوء','الاستنجاء فقط'],x:'الريح ليس لها استنجاء، فيكفيك الوضوء، أفتى بذلك الشيخ ابن باز.'},
+  {q:'ما المراد بالسبيلين في نواقض الوضوء؟',o:['القبل والدبر','الدبر وحده','كل مخرج في البدن'],x:'السبيلان هما القبل والدبر كما بيّنه الشيخ ابن عثيمين.'},
+  {q:'خرج منك مذي بعد الوضوء فما حكمه؟',o:['ينقض الوضوء','يوجب الغسل','لا ينقض الوضوء'],x:'المذي من الخارج من السبيلين فينقض الوضوء ولا يوجب الغسل أفتى بذلك الشيخ ابن باز.'},
+  {q:'أغمي على رجل بعد وضوئه ثم أفاق فما حكم وضوئه؟',o:['انتقض وضوؤه','باقٍ إن كان الإغماء قصيرًا','باقٍ إن كان جالسًا'],x:'الإغماء يزيل العقل فينقض الوضوء أفتى بذلك الشيخ ابن باز وليس كالنعاس الذي يبقى معه الشعور.'},
+  {q:'عن أي نوعين من اللحوم سأل الرجل رسول الله ﷺ في حديث جابر بن سمرة رضي الله عنه؟',o:['لحوم الغنم والإبل','لحوم البقر والإبل','لحوم الغنم والبقر'],x:'سأله عن لحوم الغنم ثم عن لحوم الإبل رواه مسلم.'},
+  {q:'أكلت لحم غنم بعد وضوئك فما حكم وضوئك؟',o:['باقٍ لم ينتقض','انتقض كما ينتقض بلحم الإبل','انتقض إذا أكلت منه كثيرًا'],x:'لحم الغنم لا ينقض الوضوء وفيه قال النبي ﷺ: «إن شئت فتوضأ، وإن شئت فلا توضأ» رواه مسلم.'},
+  {q:'أصاب يدك شيء من البول بعد وضوئك فماذا يلزمك قبل الصلاة؟',o:['أغسل ما أصاب يدي ووضوئي صحيح','أغسل يدي ثم أعيد الوضوء','لا يلزمني شيء لأني على وضوء'],x:'لمس النجاسة لا ينقض الوضوء فتغسل ما أصابك منها ويكفي أفتى بذلك الشيخ ابن باز.'},
+  {q:'أي الأمور الآتية ينقض الوضوء؟',o:['خروج البول','لمس النجاسة','أكل لحم البقر'],x:'خروج البول من السبيلين فينقض الوضوء أما لمس النجاسة فتغسل ما أصابك منها ولحم البقر لا ينقض.'},
+  {q:'خرجت منك ريح بعد الوضوء فما الذي يلزمك قبل الصلاة؟',o:['الوضوء فقط ولا يلزمك الاستنجاء','الاستنجاء ثم الوضوء','الاستنجاء فقط'],x:'الريح ليس لها استنجاء فيكفيك الوضوء أفتى بذلك الشيخ ابن باز.'},
   {q:'ما معنى قول النبي ﷺ «فأشكل عليه»؟',o:['التبس عليه الأمر','شعر بألم في بطنه','تيقن خروج الريح'],x:'«فأشكل عليه» أي التبس عليه: أخرج منه شيء أم لا.'},
-  {q:'ما المقصود بقول النبي ﷺ «حتى يسمع صوتًا أو يجد ريحًا»؟',o:['أن يتيقن خروج الريح','أن يسمع الصوت ويشم الرائحة معًا','أن يشعر بحركة في بطنه'],x:'المراد أن يتيقن خروج الريح، ولا يشترط السماع والشم، بمعناه من شرح النووي على صحيح مسلم.'}],
+  {q:'ما المقصود بقول النبي ﷺ «حتى يسمع صوتًا أو يجد ريحًا»؟',o:['أن يتيقن خروج الريح','أن يسمع الصوت ويشم الرائحة معًا','أن يشعر بحركة في بطنه'],x:'المراد أن يتيقن خروج الريح ولا يشترط السماع والشم بمعناه من شرح النووي على صحيح مسلم.'}],
  'mash-khuffayn':[
-  {q:'ما شرط لبس الجوربين لتمسح عليهما بعد ذلك؟',o:['أن تلبسهما وأنت على طهارة','أن تلبسهما بعد دخول وقت الصلاة','أن يكون الجوربان من جلد'],x:'قال النبي ﷺ للمغيرة رضي الله عنه: «دعهما فإني أدخلتهما طاهرتين» رواه البخاري، ويجوز المسح على الجوارب الساترة كالخفين، أفتى بذلك الشيخ ابن باز.'},
-  {q:'كم جعل النبي ﷺ مدة المسح للمقيم والمسافر في حديث علي رضي الله عنه؟',o:['يومًا وليلة للمقيم، وثلاثة أيام بلياليها للمسافر','يومًا وليلة للمقيم، ويومين بليلتيهما للمسافر','يومين بليلتيهما للمقيم، وثلاثة أيام بلياليها للمسافر'],x:'«جعل رسول الله ﷺ ثلاثة أيام ولياليهن للمسافر، ويومًا وليلة للمقيم» رواه مسلم.'},
-  {q:'ما معنى قول المغيرة رضي الله عنه «فأهويت لأنزع خفيه»؟',o:['مددت يدي لأنزع خفيه','طلبت منه أن ينزع خفيه','نزعت خفيه ثم ناولته إياهما'],x:'«فأهويت» أي مددت يدي، كما بيّن ابن حجر في فتح الباري.'},
+  {q:'ما شرط لبس الجوربين لتمسح عليهما بعد ذلك؟',o:['أن تلبسهما وأنت على طهارة','أن تلبسهما بعد دخول وقت الصلاة','أن يكون الجوربان من جلد'],x:'قال النبي ﷺ للمغيرة رضي الله عنه: «دعهما فإني أدخلتهما طاهرتين» رواه البخاري ويجوز المسح على الجوارب الساترة كالخفين أفتى بذلك الشيخ ابن باز.'},
+  {q:'كم جعل النبي ﷺ مدة المسح للمقيم والمسافر في حديث علي رضي الله عنه؟',o:['يومًا وليلة للمقيم وثلاثة أيام بلياليها للمسافر','يومًا وليلة للمقيم ويومين بليلتيهما للمسافر','يومين بليلتيهما للمقيم وثلاثة أيام بلياليها للمسافر'],x:'«جعل رسول الله ﷺ ثلاثة أيام ولياليهن للمسافر، ويومًا وليلة للمقيم» رواه مسلم.'},
+  {q:'ما معنى قول المغيرة رضي الله عنه «فأهويت لأنزع خفيه»؟',o:['مددت يدي لأنزع خفيه','طلبت منه أن ينزع خفيه','نزعت خفيه ثم ناولته إياهما'],x:'«فأهويت» أي مددت يدي كما بيّن ابن حجر في فتح الباري.'},
   {q:'على أي موضع من الخف رأى علي رضي الله عنه النبيَّ ﷺ يمسح؟',o:['على ظاهر خفيه','على أسفل خفيه','على عقب خفيه'],x:'«وقد رأيت رسول الله ﷺ يمسح على ظاهر خفيه» رواه أبو داود.'},
-  {q:'هل يلزمك أن تبقي الجوربين طوال مدة المسح؟',o:['لا، لك أن تخلعهما ولو بعد صلاة واحدة','نعم، حتى تنتهي مدة المسح','نعم، حتى تصلي فيهما خمس صلوات'],x:'لا يلزمك إبقاء الجوربين طوال المدة، فلك أن تخلعهما متى شئت، أفتى بذلك الشيخ ابن باز.'},
+  {q:'هل يلزمك أن تبقي الجوربين طوال مدة المسح؟',o:['لا لك أن تخلعهما ولو بعد صلاة واحدة','نعم حتى تنتهي مدة المسح','نعم حتى تصلي فيهما خمس صلوات'],x:'لا يلزمك إبقاء الجوربين طوال المدة فلك أن تخلعهما متى شئت أفتى بذلك الشيخ ابن باز.'},
   {q:'لماذا قال النبي ﷺ للمغيرة «دعهما»؟',o:['لأنه أدخل قدميه في الخفين وهما طاهرتان','لأن الماء كان قليلًا','لأن الوقت كان ضيقًا'],x:'«دعهما فإني أدخلتهما طاهرتين» رواه البخاري.'},
-  {q:'هل يجوز المسح على الجوربين في الصيف؟',o:['نعم، يجوز في الصيف والشتاء','لا، يختص المسح بفصل الشتاء','يجوز في الصيف للمسافر فقط'],x:'عموم الأحاديث يدل على جواز المسح في الشتاء والصيف، أفتى بذلك الشيخ ابن باز.'},
-  {q:'وجب عليك الغسل من الجنابة وعليك جوربان، فماذا تفعل؟',o:['أخلع الجوربين وأغسل قدميَّ مع سائر بدني','أمسح عليهما وأغسل سائر بدني','أغسل بدني دون قدميَّ'],x:'لا يجوز المسح على الجوربين عند الغسل من الجنابة، بل يجب خلعهما وغسل القدمين مع سائر البدن، كما في حديث صفوان بن عسال رضي الله عنه رواه الترمذي.'},
-  {q:'انتهت مدة المسح على الجوربين وأردت أن تتوضأ، فماذا تفعل؟',o:['أغسل قدميَّ','أمسح عليهما مرة أخيرة','أمسح عليهما وأبدأ مدة جديدة'],x:'إذا انتهت المدة فلا مسح، بل تغسل قدميك في وضوئك، أفتى بذلك الشيخ ابن باز.'},
+  {q:'هل يجوز المسح على الجوربين في الصيف؟',o:['نعم يجوز في الصيف والشتاء','لا يختص المسح بفصل الشتاء','يجوز في الصيف للمسافر فقط'],x:'عموم الأحاديث يدل على جواز المسح في الشتاء والصيف أفتى بذلك الشيخ ابن باز.'},
+  {q:'وجب عليك الغسل من الجنابة وعليك جوربان فماذا تفعل؟',o:['أخلع الجوربين وأغسل قدميَّ مع سائر بدني','أمسح عليهما وأغسل سائر بدني','أغسل بدني دون قدميَّ'],x:'لا يجوز المسح على الجوربين عند الغسل من الجنابة بل يجب خلعهما وغسل القدمين مع سائر البدن كما في حديث صفوان بن عسال رضي الله عنه رواه الترمذي.'},
+  {q:'انتهت مدة المسح على الجوربين وأردت أن تتوضأ فماذا تفعل؟',o:['أغسل قدميَّ','أمسح عليهما مرة أخيرة','أمسح عليهما وأبدأ مدة جديدة'],x:'إذا انتهت المدة فلا مسح بل تغسل قدميك في وضوئك أفتى بذلك الشيخ ابن باز.'},
   {q:'ماذا فعل النبي ﷺ بعد أن قال للمغيرة رضي الله عنه «دعهما»؟',o:['مسح على خفيه','نزع خفيه وغسل قدميه','غسل خفيه بالماء'],x:'قال المغيرة رضي الله عنه: «فمسح عليهما» رواه البخاري.'}
  ],
 };
@@ -736,7 +736,7 @@ const done=new Set(LS.get('done',[]).filter(id=>ready.some(e=>e.id===id)));
 // ===== عدّ المشاهدات في لوحة GoatCounter (لا يظهر للزوار ولا يجمع بيانات شخصية) =====
 const GC=(path,title)=>{if(location.protocol==='file:'||/\/tajriba\//.test(location.pathname))return;try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path,title,event:true});}catch(_){}};
 const counted=new Set();
-// ASSET: مسار ملفات المقاطع والصور (فارغ في الموقع، و../ في النسخة التجريبية)
+// ASSET: مسار ملفات المقاطع والصور (فارغ في الموقع و../ في النسخة التجريبية)
 const ASSET='../../../tahara/';const PAGE='nawaqid-wudu';const DLN='مفتاح الصلاة';
 const AD=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 function fmtDur(t){
@@ -750,7 +750,7 @@ const $=id=>document.getElementById(id);
 const vid=$('vid');
 let cur=ready[0], routed=null, ovPushed=false, ovFrom=null;
 
-// الأبواب: صف يُسحب، لكل باب اسم حلقته
+// الأبواب: صف يُسحب لكل باب اسم حلقته
 function drawArcade(){
  const last=ready[ready.length-1];
  $('arcade').innerHTML='<div class="arow">'+EPS.map(e=>{
@@ -771,7 +771,7 @@ function markArcade(flash){
  centerArc(flash);
 }
 function centerArc(smooth){
- // يُظهر الحلقة المختارة إن كانت خارج الرواق، دون أن يترك فراغًا قبل الأولى
+ // يُظهر الحلقة المختارة إن كانت خارج الرواق دون أن يترك فراغًا قبل الأولى
  const c=$('arcade'),el=c.querySelector('.arc[aria-current=true]');if(!el)return;
  const cr=c.getBoundingClientRect(),er=el.getBoundingClientRect();
  if(el!==c.querySelector('.arc')&&er.left>=cr.left-1&&er.right<=cr.right+1)return;
@@ -829,7 +829,7 @@ $('dlep').addEventListener('click',()=>GC('tahara/tanzil/'+cur.id,'تنزيل '+
 $('shareall').addEventListener('click',()=>doShare(allMsg()));
 $('prev').addEventListener('click',()=>{const i=ready.indexOf(cur);if(i>0)select(ready[i-1].id,true);});
 $('next').addEventListener('click',()=>{const i=ready.indexOf(cur);if(i<ready.length-1)select(ready[i+1].id,true);});
-// تشغيل آمن للحلقات: الخروج من ملء الشاشة عند النهاية، ورسالة تحميل عربية، وإعادة المحاولة عند الخطأ
+// تشغيل آمن للحلقات: الخروج من ملء الشاشة عند النهاية ورسالة تحميل عربية وإعادة المحاولة عند الخطأ
 var VTRY=0,VTMR=0;
 function vShow(t,retry){var o=document.getElementById('vload');if(!o)return;document.getElementById('vloadtxt').textContent=t;document.getElementById('vretry').style.display=retry?'':'none';document.getElementById('vspin').style.display=retry?'none':'';o.classList.add('on');}
 function vHide(){clearTimeout(VTMR);var o=document.getElementById('vload');if(o)o.classList.remove('on');}
@@ -843,13 +843,13 @@ vid.addEventListener('error',function(){if(!vid.error||!vid.getAttribute('src'))
 document.getElementById('vretry').addEventListener('click',function(){vHide();VTRY=0;vReload();});
 vid.addEventListener('ended',()=>{
  const i=ready.indexOf(cur), nx=ready[i+1];
- $('endtxt').textContent=nx?'أحسنت، انتهت حلقة '+cur.title:'انتهت الحلقات المنشورة حتى الآن';
+ $('endtxt').textContent=nx?'أحسنت انتهت حلقة '+cur.title:'انتهت الحلقات المنشورة حتى الآن';
  $('endnext').style.display=nx?'':'none'; if(nx)$('endnext').textContent='شاهد الحلقة التالية · '+nx.title;
  $('endcard').classList.add('on');
 });
 $('endnext').addEventListener('click',()=>{const i=ready.indexOf(cur);if(ready[i+1])select(ready[i+1].id,true);});
 $('replay').addEventListener('click',()=>{$('endcard').classList.remove('on');vid.currentTime=0;const p=vid.play();if(p&&p.catch)p.catch(()=>{});});
-var INIT=null; // الحلقة التي فُتح عليها الموقع، يرجع إليها زر الرجوع
+var INIT=null; // الحلقة التي فُتح عليها الموقع يرجع إليها زر الرجوع
 function route(){
  if(location.hash===routed)return; routed=location.hash;
  const id=location.hash.slice(1);
@@ -874,7 +874,7 @@ function ovLeave(){
  routed=location.hash;
 }
 document.addEventListener('touchstart',()=>{},{passive:true});
-// زر البداية في أول الصفحة: الحلقة الأولى، أو «تابع» لمن رجع
+// زر البداية في أول الصفحة: الحلقة الأولى أو «تابع» لمن رجع
 let ctaEp=ready[0];
 function paintCta(){
  const f=ready[0], last=ready.find(e=>e.id===LS.get('last',null));
@@ -891,7 +891,7 @@ function paintProgress(){
  const n=done.size, N=ready.length, p=$('prog');
  if(!n){p.hidden=true;return;}
  p.hidden=false;
- p.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#2E9E5B" stroke="#fff" stroke-width="2"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'+(n>=N?'ما شاء الله، شاهدت حلقات السلسلة كلها':'شاهدت '+numW(n)+' من '+AD(N));
+ p.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#2E9E5B" stroke="#fff" stroke-width="2"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'+(n>=N?'ما شاء الله شاهدت حلقات السلسلة كلها':'شاهدت '+numW(n)+' من '+AD(N));
  $('arcade').querySelectorAll('button.arc').forEach(b=>b.classList.toggle('done',done.has(b.dataset.id)));
  document.querySelectorAll('#eps .ep[data-id]').forEach(b=>b.classList.toggle('done',done.has(b.dataset.id)));
 }
@@ -919,7 +919,7 @@ INIT=cur.id;
 const LET=['أ','ب','ج','د'];
 const fmt=t=>t.replace(/ﷺ/g,'<span class="saw">ﷺ</span>');
 const KEEP=['فتاوى اللجنة الدائمة','رضي الله عنهما','رضي الله عنها','رضي الله عنه','رسول الله','الشيخ ابن باز','ابن عمر','عبد الله','الثالث عشر','اللجنة الدائمة','أول ذي الحجة','ذي الحجة'];
-const keep=t=>KEEP.reduce((s,p)=>s.split(p).join(p.replace(/ /g,'\u00A0')),t).replace(/\s+(بن|ﷺ)(?=[\s\u00A0»،.:]|$)/g,'\u00A0$1').replace(/(\sبن)\s/g,'$1\u00A0');
+const keep=t=>KEEP.reduce((s,p)=>s.split(p).join(p.replace(/ /g,'\u00A0')),t).replace(/\s+(بن|ﷺ)(?=[\s\u00A0».:]|$)/g,'\u00A0$1').replace(/(\sبن)\s/g,'$1\u00A0');
 const glue=t=>keep(t).replace(/(?<=^|[\s\u00A0])(لا|في|إلى|على|عن|من|حتى|أن|أو|ثم|قبل|بعد|حين|عند|التي|الذين|ولا|ولو|وفي|وإلى|ومن|وعلى|وأن|وحتى|إن|وإن|فإن|إذا|وإذا|مع|أي|كما|أما|وأما|يوم|قال|غير)\s/g,'$1\u00A0');
 const noteLi=t=>{t=glue(t);const m=t.match(/^([^«]*)(«[^»]+»)\s*((?:رواه|متفق).*)$/);return m?`<li class="hd"><i></i><span>${m[1]?`<em class="by">${fmt(m[1])}</em>`:''}${fmt(m[2])}<small>${m[3]}</small></span></li>`:`<li><i></i><span>${fmt(t)}</span></li>`};
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
@@ -984,9 +984,9 @@ function answer(k,btn,bs){
 function result(){/*z*/if(QS.sub){zSubRes();return;}/*/z*/
  const n=QS.qs.length, s=QS.score, C=2*Math.PI*78;
  QS.i=n; dots();
- const msg=s===n?['ما شاء الله، أحسنت','أجبت عن الأسئلة كلها إجابة صحيحة، فثبّت ما تعلّمته بالعمل في صلاتك']
-  :s>=7?['أحسنت','راجع الأسئلة التي فاتتك، ثم أعد الاختبار']
-  :['بداية طيبة','شاهد الحلقة مرة أخرى، ثم أعد الاختبار'];
+ const msg=s===n?['ما شاء الله أحسنت','أجبت عن الأسئلة كلها إجابة صحيحة فثبّت ما تعلّمته بالعمل في صلاتك']
+  :s>=7?['أحسنت','راجع الأسئلة التي فاتتك ثم أعد الاختبار']
+  :['بداية طيبة','شاهد الحلقة مرة أخرى ثم أعد الاختبار'];
  const i=ready.indexOf(QS.e), nx=ready[i+1];
  $('qbody').innerHTML=`<div class="qres"><div class="ring"><svg viewBox="0 0 180 180"><circle class="bgc" cx="90" cy="90" r="78"/><circle class="fg" id="qring" cx="90" cy="90" r="78" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><div class="sc"><span id="qcount">${AD(0)}</span><small>من ${AD(n)}</small></div></div><h4>${msg[0]}</h4><p>${msg[1]}</p><div class="nav">${s<n?'<button class="btn" type="button" id="qmiss">راجع أخطاءك</button>':''}${nx?`<button class="btn${s<n?' outline':''}" type="button" id="qgo">شاهد الحلقة التالية · ${nx.title}</button>`:''}<button class="btn${s<n||nx?' ghost':''}" type="button" id="qagain">أعد الاختبار</button><button class="btn ghost" type="button" id="qwatch">${nx?'أعد مشاهدة الحلقة':'شاهد الحلقة'}</button></div></div>`;
  /*z*/zSoon(nx);/*/z*/requestAnimationFrame(()=>requestAnimationFrame(()=>{$('qring').style.strokeDashoffset=C*(1-s/n);}));
@@ -1049,10 +1049,10 @@ $('rv').addEventListener('click',ev=>{if(ev.target===$('rv'))closeReview();});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('rv').classList.contains('on'))closeReview();});
 if(H0.endsWith('-review'))openReview(H0.slice(0,-7));/*z*/
 // ===== إضافات النقاط ٤ و٥ و٦ (src/ziyada) =====
-// يُدرج المولّد هذا داخل سكربت الصفحة نفسه، فيستعمل دوالها (doShare وrenderQ وshowMisses…) دون تغييرها.
+// يُدرج المولّد هذا داخل سكربت الصفحة نفسه فيستعمل دوالها (doShare وrenderQ وshowMisses…) دون تغييرها.
 const ZSH='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.7l6.8-4M8.6 13.3l6.8 4" stroke="currentColor" stroke-width="2"/></svg>';
 const zQW=n=>n===1?'سؤال واحد':n===2?'سؤالان':n<=10?AD(n)+' أسئلة':AD(n)+' سؤالًا';
-// ٤ شارك هذه المسألة: النص المعتمد كما هو، ثم رابط الحلقة إلى موضع البند
+// ٤ شارك هذه المسألة: النص المعتمد كما هو ثم رابط الحلقة إلى موضع البند
 const zMsg=(e,t,key)=>'من حلقة «'+e.title+'» في سلسلة «أرِحنا بها»:\n\n'+t+'\n\nالتفصيل ومصدره في الحلقة:\n'+epUrl(e)+'#'+key;
 function zRev(e){
  const add=(li,t,key)=>{if(!li||!t||li.querySelector('.zsh'))return;const b=document.createElement('button');b.type='button';b.className='zsh';b.setAttribute('aria-label','شارك هذه المسألة');b.innerHTML=ZSH;
@@ -1060,7 +1060,7 @@ function zRev(e){
  $('rvbody').querySelectorAll('.rvlist>li').forEach((li,i)=>add(li,e.items[i],'b'+(i+1)));
  $('rvbody').querySelectorAll('.rvnotes li').forEach((li,i)=>add(li,(e.notes||[])[i],'t'+(i+1)));
 }
-// فتح الحلقة على بند بعينه (#b3 بند، #t2 تذكّر): تُفتح المراجعة ويُبرز البند
+// فتح الحلقة على بند بعينه (#b3 بند #t2 تذكّر): تُفتح المراجعة ويُبرز البند
 function zHit(kind,i){
  const li=$('rvbody').querySelectorAll(kind==='b'?'.rvlist>li':'.rvnotes li')[i-1];if(!li)return;
  li.classList.add('zhit');setTimeout(()=>li.scrollIntoView({block:'center',behavior:'smooth'}),350);
@@ -1083,7 +1083,7 @@ function zRetry(m){
 function zSubRes(){
  const n=QS.qs.length,s=QS.score,C=2*Math.PI*78;QS.i=n;dots();
  const nx=ready[ready.indexOf(QS.e)+1];
- const msg=s===n?['ما شاء الله، أحسنت','أجبت الآن عن الأسئلة التي فاتتك كلها إجابة صحيحة']:['أحسنت المحاولة','راجع ما بقي، ثم أعده'];
+ const msg=s===n?['ما شاء الله أحسنت','أجبت الآن عن الأسئلة التي فاتتك كلها إجابة صحيحة']:['أحسنت المحاولة','راجع ما بقي ثم أعده'];
  $('qbody').innerHTML=`<div class="qres"><div class="ring"><svg viewBox="0 0 180 180"><circle class="bgc" cx="90" cy="90" r="78"/><circle class="fg" id="qring" cx="90" cy="90" r="78" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><div class="sc"><span id="qcount">${AD(0)}</span><small>من ${AD(n)}</small></div></div><h4>${msg[0]}</h4><p>${msg[1]}</p><div class="nav">${s<n?'<button class="btn" type="button" id="qmiss">راجع أخطاءك</button>':''}${nx?`<button class="btn${s<n?' outline':''}" type="button" id="qgo">شاهد الحلقة التالية · ${nx.title}</button>`:''}<button class="btn${s<n||nx?' ghost':''}" type="button" id="qagain">أعد الاختبار كاملًا</button><button class="btn ghost" type="button" id="qwatch">${nx?'أعد مشاهدة الحلقة':'شاهد الحلقة'}</button></div></div>`;
  zSoon(nx);
  requestAnimationFrame(()=>requestAnimationFrame(()=>{$('qring').style.strokeDashoffset=C*(1-s/n);}));
@@ -1095,7 +1095,7 @@ function zSubRes(){
  if($('qgo'))$('qgo').addEventListener('click',()=>watchNext(nx));
  setTimeout(()=>{const f=$('qmiss')||$('qgo')||$('qagain');f.focus({preventScroll:true});},100);
 }
-// ٦ الحلقة التالية: إن لم تُنشر بعد، يُذكر اسمها تحت النتيجة
+// ٦ الحلقة التالية: إن لم تُنشر بعد يُذكر اسمها تحت النتيجة
 function zSoon(nx){
  if(nx)return;const up=EPS.find(x=>x.n===QS.e.n+1&&!x.ready);if(!up)return;
  const nav=$('qbody').querySelector('.qres .nav');if(!nav)return;
@@ -1115,6 +1115,6 @@ fetch('https://hameed9507.goatcounter.com/counter/' + encodeURIComponent('/arihn
  }).catch(() => {});
 </script>
 <script data-goatcounter="https://hameed9507.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<!--bahth--><script src="../../bahth.js?v=fb443ac9"></script><!--/bahth-->
+<!--bahth--><script src="../../bahth.js?v=5102ad1e"></script><!--/bahth-->
 </body>
 </html>
