@@ -298,8 +298,8 @@ for (const [si, S] of SECTIONS.entries()) {
     h = h.replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(t)} | ${esc(S.siteLabel)}">`);
     h = h.replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(e.ask || desc)}">`);
     h = h.replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${url}">`);
-    h = h.replace(/<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${url}og.jpg">`);
-    h = h.replace(/<meta name="twitter:image" content="[^"]*">/, `<meta name="twitter:image" content="${url}og.jpg">`);
+    h = h.replace(/<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${url}og.jpg${e.ogv ? "?v=" + e.ogv : ""}">`);
+    h = h.replace(/<meta name="twitter:image" content="[^"]*">/, `<meta name="twitter:image" content="${url}og.jpg${e.ogv ? "?v=" + e.ogv : ""}">`);
     h = h.replace('<html lang="ar" dir="rtl">', `<html lang="ar" dir="rtl"${t.length >= 16 ? ` class="longt${t.length >= 24 ? ' xlongt' : ''}"` : ''} style="--accent:${e.accent};--btn:${e.btn || e.accent}">`);
     if (MODE === 'trial') { if (!h.includes('name="robots"')) h = h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">'); }
     else h = h.replace('</title>', `</title>\n<link rel="canonical" href="${liveUrlBase + e.id}/">`);
