@@ -55,7 +55,7 @@ OLD = " {id:'rawatib',n:22,title:'السنن الرواتب',ready:false},\n];"
 assert H.count(OLD) == 1, 'rawatib door not found'
 EP = (" {id:'rawatib',n:22,title:'السنن الرواتب',ready:false},\n"
       " {id:'duha',n:23,title:'صلاة الضحى',ready:false},\n"
-      " {id:'usra',n:24,title:'أين يقف أهلك إذا صليت بهم؟',ask:" + js(ASK) + ",askLines:[" + ','.join(js(s) for s in ASKL) + "],share:'" + SHARE + "',count:'سبع حالات',accent:'#8E2A4B',btn:'#74223D',ready:true,sec:136,edu:'ep24-edu.mp4',poster:'ep24.jpg',\n"
+      " {id:'usra',n:24,title:'أين يقف أهلك إذا صليت بهم؟',ask:" + js(ASK) + ",askLines:[" + ','.join(js(s) for s in ASKL) + "],share:'" + SHARE + "',count:'سبع حالات',accent:'#8E2A4B',btn:'#74223D',ready:true,sec:138,edu:'ep24-edu.mp4',poster:'ep24.jpg',\n"
       "  pre:" + js(PRE) + ",\n"
       "  items:[" + ','.join(js(s) for s in ITEMS) + "],\n"
       "  notes:[" + ','.join(js(s) for s in NOTES) + "],src:'الأحكام من فتاوى الشيخ ابن باز، والحديث الأول رواه مسلم، والثاني رواه البخاري.',\n"
