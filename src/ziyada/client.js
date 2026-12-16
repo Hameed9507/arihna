@@ -1,8 +1,8 @@
 // ===== إضافات النقاط ٤ و٥ و٦ (src/ziyada) =====
-// يُدرج المولّد هذا داخل سكربت الصفحة نفسه، فيستعمل دوالها (doShare وrenderQ وshowMisses…) دون تغييرها.
+// يُدرج المولّد هذا داخل سكربت الصفحة نفسه فيستعمل دوالها (doShare وrenderQ وshowMisses…) دون تغييرها.
 const ZSH='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.7l6.8-4M8.6 13.3l6.8 4" stroke="currentColor" stroke-width="2"/></svg>';
 const zQW=n=>n===1?'سؤال واحد':n===2?'سؤالان':n<=10?AD(n)+' أسئلة':AD(n)+' سؤالًا';
-// ٤ شارك هذه المسألة: النص المعتمد كما هو، ثم رابط الحلقة إلى موضع البند
+// ٤ شارك هذه المسألة: النص المعتمد كما هو ثم رابط الحلقة إلى موضع البند
 const zMsg=(e,t,key)=>'من حلقة «'+e.title+'» في سلسلة «أرِحنا بها»:\n\n'+t+'\n\nالتفصيل ومصدره في الحلقة:\n'+epUrl(e)+'#'+key;
 function zRev(e){
  const add=(li,t,key)=>{if(!li||!t||li.querySelector('.zsh'))return;const b=document.createElement('button');b.type='button';b.className='zsh';b.setAttribute('aria-label','شارك هذه المسألة');b.innerHTML=ZSH;
@@ -10,7 +10,7 @@ function zRev(e){
  $('rvbody').querySelectorAll('.rvlist>li').forEach((li,i)=>add(li,e.items[i],'b'+(i+1)));
  $('rvbody').querySelectorAll('.rvnotes li').forEach((li,i)=>add(li,(e.notes||[])[i],'t'+(i+1)));
 }
-// فتح الحلقة على بند بعينه (#b3 بند، #t2 تذكّر): تُفتح المراجعة ويُبرز البند
+// فتح الحلقة على بند بعينه (#b3 بند #t2 تذكّر): تُفتح المراجعة ويُبرز البند
 function zHit(kind,i){
  const li=$('rvbody').querySelectorAll(kind==='b'?'.rvlist>li':'.rvnotes li')[i-1];if(!li)return;
  li.classList.add('zhit');setTimeout(()=>li.scrollIntoView({block:'center',behavior:'smooth'}),350);
@@ -33,7 +33,7 @@ function zRetry(m){
 function zSubRes(){
  const n=QS.qs.length,s=QS.score,C=2*Math.PI*78;QS.i=n;dots();
  const nx=ready[ready.indexOf(QS.e)+1];
- const msg=s===n?['ما شاء الله، أحسنت','أجبت الآن عن الأسئلة التي فاتتك كلها إجابة صحيحة']:['أحسنت المحاولة','راجع ما بقي، ثم أعده'];
+ const msg=s===n?['ما شاء الله أحسنت','أجبت الآن عن الأسئلة التي فاتتك كلها إجابة صحيحة']:['أحسنت المحاولة','راجع ما بقي ثم أعده'];
  $('qbody').innerHTML=`<div class="qres"><div class="ring"><svg viewBox="0 0 180 180"><circle class="bgc" cx="90" cy="90" r="78"/><circle class="fg" id="qring" cx="90" cy="90" r="78" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><div class="sc"><span id="qcount">${AD(0)}</span><small>من ${AD(n)}</small></div></div><h4>${msg[0]}</h4><p>${msg[1]}</p><div class="nav">${s<n?'<button class="btn" type="button" id="qmiss">راجع أخطاءك</button>':''}${nx?`<button class="btn${s<n?' outline':''}" type="button" id="qgo">شاهد الحلقة التالية · ${nx.title}</button>`:''}<button class="btn${s<n||nx?' ghost':''}" type="button" id="qagain">أعد الاختبار كاملًا</button><button class="btn ghost" type="button" id="qwatch">${nx?'أعد مشاهدة الحلقة':'شاهد الحلقة'}</button></div></div>`;
  zSoon(nx);
  requestAnimationFrame(()=>requestAnimationFrame(()=>{$('qring').style.strokeDashoffset=C*(1-s/n);}));
@@ -45,7 +45,7 @@ function zSubRes(){
  if($('qgo'))$('qgo').addEventListener('click',()=>watchNext(nx));
  setTimeout(()=>{const f=$('qmiss')||$('qgo')||$('qagain');f.focus({preventScroll:true});},100);
 }
-// ٦ الحلقة التالية: إن لم تُنشر بعد، يُذكر اسمها تحت النتيجة
+// ٦ الحلقة التالية: إن لم تُنشر بعد يُذكر اسمها تحت النتيجة
 function zSoon(nx){
  if(nx)return;const up=EPS.find(x=>x.n===QS.e.n+1&&!x.ready);if(!up)return;
  const nav=$('qbody').querySelector('.qres .nav');if(!nav)return;

@@ -159,7 +159,7 @@ const askKw = h => h.replace(/^(«[^»]+»)\s*/, '<span class="kw">$1</span><br>
 const askLinesHtml = L => L.map((x, i) => `<span class="al">${i === 0 && /^«[^»]+»$/.test(x) ? `<span class="kw">${x}</span>` : saw(x)}</span>`).join('<br>');
 function askHtml(a, always) { return askKw(askHtml0(a, always)); }
 function askHtml0(a, always) {
-  const cs = [...a.matchAll(/، | (?=ف(?:هل|ما|ماذا|كيف|متى) )/g)].map(m => [m.index, m[0].length]);
+  const cs = [...a.matchAll(/، | (?=ف(?:هل|ما|ماذا|كيف|متى|كم) )/g)].map(m => [m.index, m[0].length]);
   if (!cs.length) return saw(a);
   const [c, n] = cs.reduce((b, x) => Math.abs(x[0] - a.length / 2) < Math.abs(b[0] - a.length / 2) ? x : b);
   return saw(a.slice(0, c + n - 1)) + (always ? '<br> ' : '<br class="mbr"> ') + saw(a.slice(c + n));
@@ -320,7 +320,7 @@ for (const [si, S] of SECTIONS.entries()) {
       ? `<button type="button" class="dec cur" data-id="${x.id}" data-close style="--c:${x.accent}"><b>${AD(x.n)}</b><span>${saw(x.title)}<small>أنت هنا</small></span></button>`
       : `<a class="dec" data-id="${x.id}" href="../${x.id}/" style="--c:${x.accent}"><b>${AD(x.n)}</b><span>${saw(x.title)}</span></a>`).join('');
     const drw = `<div class="drw" id="drw" hidden role="dialog" aria-modal="true" aria-label="حلقات السلسلة"><div class="pbar"><span class="pbrand"><b>أرِحنا بها</b><small>${S.brand}</small></span><button class="pall on" type="button" data-close>${X}عودة للحلقة</button></div>
-<div class="dwrap"><h2>${si ? 'حلقات أحكام الطهارة' : 'حلقات السلسلة'}</h2><p class="dsub">اختر حلقة، أو اضغط «عودة للحلقة» لترجع حيث كنت</p><a class="dhome2" href="../">${HOME}${si ? 'الصفحة الرئيسية لأحكام الطهارة' : 'الصفحة الرئيسية للسلسلة'}</a><div class="dgrid">${cards}</div>
+<div class="dwrap"><h2>${si ? 'حلقات أحكام الطهارة' : 'حلقات السلسلة'}</h2><p class="dsub">اختر حلقة أو اضغط «عودة للحلقة» لترجع حيث كنت</p><a class="dhome2" href="../">${HOME}${si ? 'الصفحة الرئيسية لأحكام الطهارة' : 'الصفحة الرئيسية للسلسلة'}</a><div class="dgrid">${cards}</div>
 <p class="dsec">أقسام السلسلة</p><div class="dgrid"><a class="dec wide" href="${O.href}" style="--c:${O.color}"><b>${AD(COUNTS[O.idx])}</b><span>${O.name}<small>${AWORD(COUNTS[O.idx])}</small></span></a></div>
 </div></div>
 <script>(function(){var d=document.getElementById('drw'),sy=0;function op(ev){sy=scrollY;var dn=[];try{dn=JSON.parse(localStorage.getItem('${si ? 'tahara' : 'arihna'}:done')||'[]')}catch(_){}d.querySelectorAll('.dec[data-id]').forEach(function(x){x.classList.toggle('done',dn.indexOf(x.dataset.id)>-1)});d.hidden=false;document.body.style.overflow='hidden';document.querySelectorAll('[data-drw]').forEach(function(b){b.setAttribute('aria-expanded','true')});var cu=d.querySelector('.dec.cur');if(cu){var r=cu.getBoundingClientRect();d.scrollTop=Math.max(0,r.top-d.clientHeight/2+r.height/2);}if(ev&&ev.detail===0){var c=d.querySelector('[data-close]');if(c)c.focus({preventScroll:true});}}
@@ -336,7 +336,7 @@ document.querySelectorAll('[data-drw]').forEach(function(b){b.addEventListener('
     h = must(h, '<section class="band">\n <div class="wrap">\n  <details class="howto">', '<section class="band howwrap" hidden>\n <div class="wrap">\n  <details class="howto">');
 
     // سطر «تُضاف الحلقات الجديدة…» يخص الصفحة الرئيسية، فلا يظهر في صفحة الحلقة
-    h = must(h, 'تُضاف الحلقات الجديدة إلى هذه الصفحة تباعًا، والرابط لا يتغير.</footer>', '</footer>');
+    h = must(h, 'تُضاف الحلقات الجديدة إلى هذه الصفحة تباعًا والرابط لا يتغير.</footer>', '</footer>');
     // زخرفة القوس تحت الاسم، بلون الحلقة
     h = must(h, '<div class="credit">إعداد: حميد بن علي هزازي</div>', '<div class="credit">إعداد: حميد بن علي هزازي</div>' + ORN);
 

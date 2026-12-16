@@ -1,8 +1,8 @@
-// النقطة ١٢: ورقة عمل A4 لكل حلقة، تُبنى من النص المعتمد نفسه (أسئلة الاختبار، وبنود المراجعة و«تذكّر»).
-// ملونة بلون الحلقة الداكن وخطوط الموقع، وتبقى واضحة إذا طُبعت أو صُوّرت بالأبيض والأسود:
-// الخلفية بيضاء، واللون في اللمسات فقط، ولا يعتمد ظهور شيء على طباعة الخلفيات.
-// ورقة الطالب: الأسئلة، ثم ملخص الحلقة (يمكن إلغاؤه عند الطباعة فيختفي معه رمز QR). نموذج الإجابة للمعلم.
-// ترتيب الخيارات ثابت لكل سؤال، ونموذج الإجابة يُستخرج من الترتيب المطبوع نفسه.
+// النقطة ١٢: ورقة عمل A4 لكل حلقة تُبنى من النص المعتمد نفسه (أسئلة الاختبار وبنود المراجعة و«تذكّر»).
+// ملونة بلون الحلقة الداكن وخطوط الموقع وتبقى واضحة إذا طُبعت أو صُوّرت بالأبيض والأسود:
+// الخلفية بيضاء واللون في اللمسات فقط ولا يعتمد ظهور شيء على طباعة الخلفيات.
+// ورقة الطالب: الأسئلة ثم ملخص الحلقة (يمكن إلغاؤه عند الطباعة فيختفي معه رمز QR). نموذج الإجابة للمعلم.
+// ترتيب الخيارات ثابت لكل سؤال ونموذج الإجابة يُستخرج من الترتيب المطبوع نفسه.
 const AD = s => String(s).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const LET = ['أ', 'ب', 'ج', 'د', 'هـ'];
@@ -129,7 +129,7 @@ body.nosum .stu .sum,body.nosum .stu .qr,body.nosum .stu .n1{display:none}.stu .
 ${stu}
 ${key}
 <script>(function(){var s=document.getElementById('sum'),st=document.querySelector('.stu'),PH=273*96/25.4-16;
-/* تملأ كل صفحة نفسها: يكبر خط الأسئلة ثم خط الملخص حتى تمتلئ الصفحة، ولا يتجاوزها */
+/* تملأ كل صفحة نفسها: يكبر خط الأسئلة ثم خط الملخص حتى تمتلئ الصفحة ولا يتجاوزها */
 function fit(){var b=document.body;b.classList.add('mz');var t=st.getBoundingClientRect().top,q=st.querySelector('.qs'),sm=st.querySelector('.sum'),ft=st.querySelector('.ft');
 function h1(){return (b.classList.contains('nosum')?ft.getBoundingClientRect().bottom:q.getBoundingClientRect().bottom)-t}function h2(){return sm.getBoundingClientRect().height+ft.getBoundingClientRect().height+16}
 var f=13.5;st.style.setProperty('--qf',f);if(h1()<=PH){while(f<16){st.style.setProperty('--qf',f+.25);if(h1()>PH)break;f+=.25}}st.style.setProperty('--qf',f);

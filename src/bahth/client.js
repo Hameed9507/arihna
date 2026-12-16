@@ -1,6 +1,6 @@
 /* البحث عن الأحكام في «أرِحنا بها»
-   النتائج من نص المراجعة المعتمد فقط (البنود و«تذكّر»)، والحكم يُعرض كاملًا بقيوده.
-   البيانات D يكتبها المولّد src/safahat/gen.js من الصفحتين الأم، فلا يتكرر نص معتمد. */
+   النتائج من نص المراجعة المعتمد فقط (البنود و«تذكّر») والحكم يُعرض كاملًا بقيوده.
+   البيانات D يكتبها المولّد src/safahat/gen.js من الصفحتين الأم فلا يتكرر نص معتمد. */
 (function () {
   var D = __DATA__;
   var me = document.currentScript, BASE = new URL('./', me.src).href;
@@ -49,7 +49,7 @@
     });
   });
 
-  // العبارة تُطابق بكلماتها نفسها، فلا تُحمل «نسيت في الصلاة» على «نسيت صلاة»
+  // العبارة تُطابق بكلماتها نفسها فلا تُحمل «نسيت في الصلاة» على «نسيت صلاة»
   var SAME = { 'اصلي': { 'اصلي': 1, 'الصلاه': 1, 'صلاتي': 1 } };
   var COMMON = { 'صلاه': 1, 'الصلاه': 1, 'اصلي': 1, 'صليت': 1 };
   function phraseHits(qw) {
@@ -65,7 +65,7 @@
     });
     return best ? best.tg : [];
   }
-  // الكلمة تُطابق من أولها بعد «ال» أو «و» ونحوهما، فلا تُطابق «نية» ما في وسط «الثانية»
+  // الكلمة تُطابق من أولها بعد «ال» أو «و» ونحوهما فلا تُطابق «نية» ما في وسط «الثانية»
   var PRE = ['', 'ال', 'و', 'ف', 'ب', 'ل', 'وال', 'بال', 'فال', 'كال', 'لل'];
   function starts(t, c) {
     return PRE.some(function (p) { return t.slice(0, p.length) === p && t.slice(p.length, p.length + c.length) === c && t.length - p.length >= c.length; });
@@ -100,7 +100,7 @@
       if (sc) res.push({ r: r, sc: sc / Math.sqrt(r.w.length + 6), hit: hit });
     });
     var mx = res.reduce(function (a, x) { return Math.max(a, x.hit); }, 0);
-    // الكلمة المطابقة تمامًا مقدَّمة، والتقريب من الفعل (صليت ← يصلي) لا يُعرض إلا إذا لم يوجد غيره
+    // الكلمة المطابقة تمامًا مقدَّمة والتقريب من الفعل (صليت ← يصلي) لا يُعرض إلا إذا لم يوجد غيره
     if (mx >= 1) res = res.filter(function (x) { return x.hit === mx; });
     res.sort(function (a, b) { return b.sc - a.sc || a.r.ei - b.r.ei; });
     // لا تتكرر في الحلقة الواحدة نتيجتان متقاربتا اللفظ (كبند و«تذكّر» بالمعنى نفسه)
@@ -154,7 +154,7 @@
     return '<p class="sx-tag">' + (isN ? 'تذكّر' : (e.c ? 'من «' + esc(e.c) + '»' : 'من بنود الحلقة')) + '</p><p class="sx-t">' + hl(t, qs) + '</p>' +
       '<button class="sx-sh" type="button" data-sh="' + e.id + ':' + k + '">' + SH + 'شارك هذه المسألة</button>';
   }
-  // بطاقة لكل حلقة، وفيها ما وُجد من بنودها مرتبًا
+  // بطاقة لكل حلقة وفيها ما وُجد من بنودها مرتبًا
   function cards(list, qs) {
     var G = [], at = {};
     list.forEach(function (x) { var g = at[x[0]]; if (!g) { g = at[x[0]] = { ei: x[0], ks: [] }; G.push(g); } g.ks.push(x[1]); });
@@ -177,7 +177,7 @@
   box.className = 'sx'; box.id = 'sx'; box.hidden = true;
   box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'ابحث عن حكم');
   box.innerHTML = '<div class="sx-bar"><label class="sx-f">' + LENS + '<input id="sxq" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="اكتب مسألتك بكلماتك" aria-label="اكتب مسألتك"><button class="sx-clr" type="button" aria-label="امسح ما كتبت" hidden>' + X + '</button></label><button class="sx-x" type="button" data-sxclose>' + X + 'إغلاق</button></div>' +
-    '<div class="sx-body"><p class="sx-hint" id="sxhint">اكتب ما يشغلك كما تقوله، مثل: سهيت في الصلاة، أو نمت عن الفجر</p><p class="sx-n" id="sxn" aria-live="polite"></p><div id="sxr"></div></div>';
+    '<div class="sx-body"><p class="sx-hint" id="sxhint">اكتب ما يشغلك كما تقوله مثل: سهيت في الصلاة أو نمت عن الفجر</p><p class="sx-n" id="sxn" aria-live="polite"></p><div id="sxr"></div></div>';
   document.body.appendChild(box);
   var clr = box.querySelector('.sx-clr');
   var inp = box.querySelector('#sxq'), out = box.querySelector('#sxr'), cnt = box.querySelector('#sxn'), hint = box.querySelector('#sxhint');
@@ -194,9 +194,9 @@
       if (r.pinned.length) h += '<p class="sx-lab">نتائج أخرى فيها كلماتك</p>';
       h += cards(rows.map(function (x) { return [x.ei, x.k]; }), r.qs);
     }
-    if (!n) h = '<p class="sx-none">لم نجد هذه الكلمات في نص الحلقات المنشورة.<br>جرّب كلمة أخرى، أو اكتب المسألة باختصار</p>';
+    if (!n) h = '<p class="sx-none">لم نجد هذه الكلمات في نص الحلقات المنشورة.<br>جرّب كلمة أخرى أو اكتب المسألة باختصار</p>';
     out.innerHTML = h;
-    cnt.textContent = n ? words(n) + (r.rows.length > 30 ? '، زد كلمة لتضييق البحث' : '') : '';
+    cnt.textContent = n ? words(n) + (r.rows.length > 30 ? ' زد كلمة لتضييق البحث' : '') : '';
   }
   // معرّفات الحلقات في البيانات تُحوَّل إلى أرقامها
   D.p.forEach(function (p) { p[1].forEach(function (tg) { if (typeof tg[0] === 'string') tg[0] = IDX[tg[0]]; }); });
@@ -220,7 +220,7 @@
   inp.addEventListener('input', function () { clearTimeout(tm); tm = setTimeout(run, 120); });
   inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { clearTimeout(tm); run(); inp.blur(); } });
   // الحلقة نفسها: تُغلق النافذة ويُنتقل إلى المقطع أو المراجعة في الصفحة دون إعادة تحميل
-  // شارك هذه المسألة: النص المعتمد كما هو، ورابط الحلقة إلى موضع البند
+  // شارك هذه المسألة: النص المعتمد كما هو ورابط الحلقة إلى موضع البند
   function share(id, k) {
     var e = D.e[IDX[id]], isN = k[0] === 'n', i = +k.slice(1), t = (isN ? e.N : e.I)[i];
     var msg = 'من حلقة «' + e.t + '» في سلسلة «أرِحنا بها»:\n\n' + t + '\n\nالتفصيل ومصدره في الحلقة:\n' + BASE + e.u + '#' + (isN ? 't' : 'b') + (i + 1);

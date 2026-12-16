@@ -11,7 +11,7 @@
 /* ٦ اسم الحلقة القادمة إن لم تُنشر بعد */
 .zsoon{margin:0 0 12px!important;font:700 15px/1.6 Tajawal;color:var(--soft)}
 .zsoon b{color:var(--qa);font-weight:900}
-/* ١٣ حلقات ذات صلة: شريط بسطر واحد لكل حلقة، يدخل بحركة خفيفة عند الوصول إليه */
+/* ١٣ حلقات ذات صلة: شريط بسطر واحد لكل حلقة يدخل بحركة خفيفة عند الوصول إليه */
 .zrel{margin:22px 0 0;text-align:start;container:zr/inline-size}
 .zrelh{display:flex;align-items:center;gap:8px;margin:0 2px 10px;font:900 18px Tajawal;color:var(--ink)}
 .zrelh i{width:7px;height:22px;border-radius:4px;background:var(--accent);flex:none}
@@ -35,7 +35,7 @@
 .sx-i{position:relative}
 .sx-sh{display:inline-flex;align-items:center;gap:6px;margin-top:6px;border:1.5px solid color-mix(in srgb,var(--c) 38%,#d8cbbb);background:transparent;color:var(--cb,var(--c));border-radius:999px;padding:4px 12px 4px 10px;min-height:34px;font:700 13.5px Tajawal;cursor:pointer}
 .sx-sh svg{width:14px;height:14px}
-/* ١١ بطاقة الفرق بين الركن والواجب والسنة: أوراق متراكبة، تنفتح بنعومة وتُغلق بضغطة */
+/* ١١ بطاقة الفرق بين الركن والواجب والسنة: أوراق متراكبة تنفتح بنعومة وتُغلق بضغطة */
 .zfarq{margin:22px 0 0;text-align:start;container:zf/inline-size}
 .zfsub{margin:-4px 2px 12px;font:700 13px/1.6 Tajawal;color:var(--soft);text-wrap:balance}
 .zfsub .nw{white-space:nowrap}
