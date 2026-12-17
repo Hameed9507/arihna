@@ -47,8 +47,18 @@ function zSubRes(){
 }
 // ٦ الحلقة التالية: إن لم تُنشر بعد يُذكر اسمها تحت النتيجة
 function zSoon(nx){
+ zQanat();
  if(nx)return;const up=EPS.find(x=>x.n===QS.e.n+1&&!x.ready);if(!up)return;
  const nav=$('qbody').querySelector('.qres .nav');if(!nav)return;
  const p=document.createElement('p');p.className='zsoon';p.innerHTML='الحلقة القادمة بإذن الله <b>'+up.title+'</b>';nav.before(p);
 }
 if(typeof PAGE==='string'){const m=H0.match(/^(b|t)(\d+)$/);if(m&&cur.notes){try{history.replaceState(null,'',location.pathname+location.search);}catch(_){}routed=location.hash;openReview(cur.id);zHit(m[1],+m[2]);}}
+
+// قناة «مفاتيح السعادة» على الواتساب: سطر هادئ تحت نتيجة الاختبار
+function zQanat(){
+ const r=$('qbody').querySelector('.qres');if(!r||r.querySelector('.zqanat'))return;
+ const a=document.createElement('a');a.className='zqanat';a.href='https://whatsapp.com/channel/0029VbBbxweBFLgVYGaeFb2l';a.target='_blank';a.rel='noopener';
+ a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c-4.9 0-8.8 3.6-8.8 8.1 0 1.7.6 3.3 1.6 4.6L4 20.6l4.9-1.5c.9.3 2 .5 3.1.5 4.9 0 8.8-3.6 8.8-8.2S16.9 3.2 12 3.2z" fill="currentColor"/><path d="M8.2 10.4h7.6M8.2 13.4h5" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg><span><b>قناة مفاتيح السعادة على الواتساب</b><small>تصلك فيها الحلقات الجديدة أولًا بأول</small></span>';
+ a.addEventListener('click',()=>GC('qanat/'+QS.e.id,'قناة الواتساب: '+QS.e.title));
+ r.appendChild(a);
+}

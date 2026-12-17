@@ -89,3 +89,11 @@
 @media(prefers-reduced-motion:reduce){.zfc,.zfp,.zfp .zr,.zfh svg{transition:none!important;animation:none!important;transform:none!important}}
 @container zf (max-width:330px){.zfg .zr:not(.zfl){grid-template-columns:1fr;gap:1px}}
 .zrelh{text-wrap:balance}
+
+.zqanat{display:flex;align-items:center;gap:12px;width:fit-content;max-width:100%;margin:18px auto 0;padding:10px 16px;border-radius:16px;text-decoration:none;color:var(--ink);background:color-mix(in srgb,#1E9E58 8%,var(--card));border:1px solid color-mix(in srgb,#1E9E58 30%,var(--line));text-align:right}
+.zqanat svg{flex:none;width:30px;height:30px;color:light-dark(#178A4A,#4CC383)}
+.zqanat span{display:flex;flex-direction:column;line-height:1.5}
+.zqanat b{font:900 15px/1.5 Tajawal;color:light-dark(#157A43,#6BD49A)}
+.zqanat small{font:700 14px/1.5 Tajawal;color:var(--soft)}
+.zqanat:focus-visible{outline:3px solid #1E9E58;outline-offset:3px}
+@media(hover:hover){.zqanat:hover{background:color-mix(in srgb,#1E9E58 14%,var(--card))}}

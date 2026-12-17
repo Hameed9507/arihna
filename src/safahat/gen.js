@@ -230,6 +230,11 @@ function ziyada(h) {
   h = must(h, '</head>', `<!--ziyada--><style>\n${ZCSS}</style><!--/ziyada-->\n</head>`);
   return h;
 }
+// عدد الحلقات في بطاقة «أقسام السلسلة» يُحسب من الحلقات الجاهزة عند كل توليد حتى لا يبقى عدد قديم
+const TWN = {3:'ثلاث',4:'أربع',5:'خمس',6:'ست',7:'سبع',8:'ثماني',9:'تسع',10:'عشر'};
+const tahLine = n => n === 1 ? 'حلقة واحدة من عشر' : n === 2 ? 'حلقتان من عشر' : (TWN[n] || AD(n)) + ' حلقات من عشر';
+const secsFix = h => h.replace(/(<b>أحكام الصلاة<\/b><small>)[^<]*(<\/small>)/g, (m, a, b) => a + AWORD(COUNTS[0]) + b)
+  .replace(/(<b>أحكام الطهارة<\/b><small>)[^<]*(<\/small>)/g, (m, a, b) => a + tahLine(COUNTS[1]) + b);
 const SILA = require(path.join(ROOT, 'src/ziyada/sila.js'));
 const ALL = {};
 SECTIONS.forEach((S, si) => grab(unB(fs.readFileSync(path.join(ROOT, S.src), 'utf8')), 'EPS').forEach(e => { ALL[e.id] = { e, si }; }));
@@ -377,7 +382,7 @@ document.querySelectorAll('[data-drw]').forEach(function(b){b.addEventListener('
       fs.writeFileSync(path.join(dir, 'waraqa', 'index.html'), WARAQA({ e, quiz: QZ[e.id], brand: S.brand, epLabel: (si ? 'أحكام الطهارة' : 'أحكام الصلاة') + ' · الحلقة ' + ORDW[e.n - 1], url: liveUrlBase + e.id + '/', back: '../', qr: fs.readFileSync(qf, 'utf8'), glue: t => glue(nbp(t)), dark: DARK(e.accent, 6.2), orn: ORN.replace(/var\(--accent\)/g, 'var(--a)').replace('#FFE7A8', '#fff') }));
     }
     fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, 'index.html'), h);
+    fs.writeFileSync(path.join(dir, 'index.html'), secsFix(h));
     manifest.push({ id: e.id, n: e.n, title: t, ask: e.ask || '', askLines: e.askLines || null, askHl: !!e.askHl, accent: e.accent, poster: path.join(ROOT, S.sub, e.poster.split('?')[0]), out: path.join(dir, 'og.jpg'), section: S.sub ? 'tahara' : 'salah' });
     built++;
   });
@@ -395,6 +400,17 @@ for (const S of SECTIONS) {
   h = must(h, '<div class="credit">إعداد: حميد بن علي هزازي</div>', '<div class="credit">إعداد: حميد بن علي هزازي</div><!--raisiya-->' + ORN + '<!--/raisiya-->');
   h = must(h, '</body>', sxTail(S.sub ? '../' : '') + '</body>');
   h = ziyada(h);
-  fs.writeFileSync(f, h);
+  fs.writeFileSync(f, secsFix(h));
+}
+// نسخة التجربة تحفظ التقدّم بمفاتيح خاصة بها حتى لا تختلط بتقدّم الموقع المنشور على الجهاز نفسه
+if (MODE === 'trial') {
+  const walk = d => fs.readdirSync(d, { withFileTypes: true }).forEach(x => {
+    const f = path.join(d, x.name);
+    if (x.isDirectory()) return walk(f);
+    if (!/\.(html|js)$/.test(x.name)) return;
+    const t = fs.readFileSync(f, 'utf8'), u = t.replace(/'(arihna|tahara):/g, "'$1-t:");
+    if (u !== t) fs.writeFileSync(f, u);
+  });
+  walk(path.join(ROOT, 'tajriba'));
 }
 console.log('pages:', built, 'mode:', MODE);
