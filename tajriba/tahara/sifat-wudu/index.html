@@ -360,7 +360,7 @@ button.pall{cursor:pointer}
 .phead .titlerow>a.arrow{position:relative;margin-bottom:16px}
 .phead .titlerow>a.arrow::after{content:attr(data-l);position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;font:900 11.5px Tajawal;color:var(--accent);white-space:nowrap}
 .phead .titlerow>.arrow.off{margin-bottom:16px}
-.stepchip small{font:700 14px Tajawal;color:var(--soft);margin-inline-start:4px}
+.stepchip small{font:700 14px Tajawal;color:var(--soft);margin-inline-start:8px}
 .drw [data-close]:focus:not(:focus-visible){outline:none}
 .dhome{display:block;text-align:center;margin:20px 0 0;font:700 14.5px Tajawal;color:var(--soft);text-decoration:none}
 @media(max-width:400px){.dgrid{grid-template-columns:1fr 1fr}}
@@ -384,10 +384,11 @@ footer{padding-top:14px;padding-bottom:22px}
 .xlongt .esteps .btn.rev{padding-inline-end:46px;text-wrap:balance}
 @media(min-width:601px){.mbr{display:none}}
 .pfold{margin:22px 0 0;background:var(--card);border:1px solid var(--line);border-radius:18px;text-align:start}
-.pfold summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:12px 16px;min-height:52px;font:900 18px Tajawal}
+.pfold summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;white-space:nowrap;padding:12px 16px;min-height:52px;font:900 18px Tajawal}
 .pfold summary::-webkit-details-marker{display:none}
 .pfold summary i{width:7px;height:22px;border-radius:4px;background:var(--accent);flex:none}
 .pfold summary small{font:700 15px Tajawal;color:var(--soft)}
+@media(max-width:900px) and (min-width:700px){.pfold summary{font-size:17px;gap:6px;padding:12px 12px}.pfold summary small{font-size:13px}}
 .pfold summary svg{width:20px;height:20px;margin-inline-start:auto;color:var(--accent);flex:none;transition:transform .25s}
 .pfold[open] summary svg{transform:rotate(180deg)}
 .pfold ol{list-style:none;margin:0;padding:0 16px 12px;counter-reset:p}
@@ -590,7 +591,7 @@ header.band>.sxo{font-size:12.5px}
 <main>
 <section class="band" id="watch">
  <div class="wrap player">
-  <div class="shot"><div class="stepchip"><span>١</span>شاهد الحلقة<small>· دقيقتان و٥٨ ثانية</small></div><div class="screen" id="screen">
+  <div class="shot"><div class="stepchip"><span>١</span>شاهد الحلقة<small>دقيقتان و٥٨ ثانية</small></div><div class="screen" id="screen">
    <video id="vid" controls playsinline preload="metadata"></video>
    <div class="vload" id="vload" aria-live="polite"><span class="vspin" id="vspin"></span><b id="vloadtxt">جارٍ تحميل الحلقة…</b><button class="btn" id="vretry" type="button">أعد المحاولة</button></div><div class="endcard" id="endcard"><b id="endtxt"></b><button class="btn" id="endnext" type="button"></button><button class="btn rev" id="endrev" type="button"><svg class="ricon" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="6" width="38" height="36" rx="7" fill="var(--card)" stroke="currentColor" stroke-width="3"/><circle cx="14" cy="17" r="3.2" fill="currentColor"/><circle cx="14" cy="26" r="3.2" fill="currentColor"/><circle cx="14" cy="35" r="3.2" fill="currentColor" opacity=".55"/><path d="M21 17h15M21 26h12M21 35h9" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".55"/></svg>مراجعة ما قبل الاختبار</button><button class="btn quiz" id="endquiz" type="button"><svg class="qicon" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="5" width="27" height="37" rx="5" fill="var(--card)" stroke="currentColor" stroke-width="3"/><path d="M13 14h15M13 21h10" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M13 31l4.5 4.5 8.5-9.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(32 39 28)"><rect x="35" y="11" width="8" height="24" rx="2" fill="currentColor"/><path d="M35 35l4 7 4-7z" fill="currentColor"/><rect x="35" y="11" width="8" height="5" rx="2" fill="currentColor" opacity=".55"/></g></svg>اختبر نفسك</button><button class="btn ghost" id="replay" type="button">إعادة الحلقة</button></div>
   </div></div>
