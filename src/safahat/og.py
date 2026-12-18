@@ -25,7 +25,7 @@ def hl(h): return '<span class="qh">'+h+'</span>'
 def lines(L, last_hl=False):
     if last_hl: return lines(L[:-1]) + '<br>' + hl(html.escape(L[-1]))
     return lines0(L)
-def lines0(L): return '<br>'.join(('<span class="kw">'+html.escape(x)+'</span>') if i==0 and re.fullmatch(r'«[^»]+»',x) else '<span style="white-space:nowrap">'+html.escape(x).replace('ﷺ','<span class="saw">ﷺ</span>')+'</span>' for i,x in enumerate(L))
+def lines0(L): L=[re.sub(r'\{\{(.+?)\}\}',r'\1',x) for x in L]; return '<br>'.join(('<span class="kw">'+html.escape(x)+'</span>') if i==0 and re.fullmatch(r'«[^»]+»',x) else '<span style="white-space:nowrap">'+html.escape(x).replace('ﷺ','<span class="saw">ﷺ</span>')+'</span>' for i,x in enumerate(L))
 
 def page(m):
     sub = 'مفتاح الصلاة · أحكام الطهارة' if m['section'] == 'tahara' else 'سلسلة في أحكام الصلاة'

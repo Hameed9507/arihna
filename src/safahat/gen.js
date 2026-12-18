@@ -68,6 +68,7 @@ header.band,#list,.howwrap,.info .titlerow{display:none!important}
 .pask{margin:14px auto 0;max-width:460px;background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--accent);border-radius:14px;padding:10px 16px;font:700 17px/1.65 Tajawal;text-wrap:balance}
 .pask .kw{font:700 1.8em/1 Amiri,serif;color:#D9541A;background:linear-gradient(transparent 58%,rgba(240,140,60,.28) 58% 90%,transparent 90%);padding:0 5px;margin-inline-end:2px}
 .pask .al{white-space:nowrap}
+.pask .aw{color:var(--accent)}
 button.pall{cursor:pointer}
 .pall.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 .drw{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto;overscroll-behavior:contain}
@@ -100,7 +101,7 @@ button.pall{cursor:pointer}
 .phead .titlerow>a.arrow{position:relative;margin-bottom:16px}
 .phead .titlerow>a.arrow::after{content:attr(data-l);position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;font:900 11.5px Tajawal;color:var(--accent);white-space:nowrap}
 .phead .titlerow>.arrow.off{margin-bottom:16px}
-.stepchip small{font:700 14px Tajawal;color:var(--soft);margin-inline-start:4px}
+.stepchip small{font:700 14px Tajawal;color:var(--soft);margin-inline-start:8px}
 .drw [data-close]:focus:not(:focus-visible){outline:none}
 .dhome{display:block;text-align:center;margin:20px 0 0;font:700 14.5px Tajawal;color:var(--soft);text-decoration:none}
 @media(max-width:400px){.dgrid{grid-template-columns:1fr 1fr}}
@@ -124,10 +125,11 @@ footer{padding-top:14px;padding-bottom:22px}
 .xlongt .esteps .btn.rev{padding-inline-end:46px;text-wrap:balance}
 @media(min-width:601px){.mbr{display:none}}
 .pfold{margin:22px 0 0;background:var(--card);border:1px solid var(--line);border-radius:18px;text-align:start}
-.pfold summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:12px 16px;min-height:52px;font:900 18px Tajawal}
+.pfold summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;white-space:nowrap;padding:12px 16px;min-height:52px;font:900 18px Tajawal}
 .pfold summary::-webkit-details-marker{display:none}
 .pfold summary i{width:7px;height:22px;border-radius:4px;background:var(--accent);flex:none}
 .pfold summary small{font:700 15px Tajawal;color:var(--soft)}
+@media(max-width:900px) and (min-width:700px){.pfold summary{font-size:17px;gap:6px;padding:12px 12px}.pfold summary small{font-size:13px}}
 .pfold summary svg{width:20px;height:20px;margin-inline-start:auto;color:var(--accent);flex:none;transition:transform .25s}
 .pfold[open] summary svg{transform:rotate(180deg)}
 .pfold ol{list-style:none;margin:0;padding:0 16px 12px;counter-reset:p}
@@ -156,7 +158,9 @@ footer{padding-top:14px;padding-bottom:22px}
 // كلمة مقتبسة في أول السؤال مثل «دعهما» تبرز بلون وخط مختلفين كما في صورة المشاركة (طلبه حميد 14 ديسمبر 2026)
 const askKw = h => h.replace(/^(«[^»]+»)\s*/, '<span class="kw">$1</span><br>');
 // أسطر السؤال المحددة سلفًا (askLines) حتى لا ينكسر السطر وسط عبارة على أي شاشة (طلبه حميد 14 ديسمبر 2026)
-const askLinesHtml = L => L.map((x, i) => `<span class="al">${i === 0 && /^«[^»]+»$/.test(x) ? `<span class="kw">${x}</span>` : saw(x)}</span>`).join('<br>');
+// {{كلمة}} داخل سطر السؤال تبرز بلون الحلقة بالخط نفسه وحجمه (طلبه حميد 18 ديسمبر 2026، الحلقة السادسة من الطهارة)
+const askMark = x => String(x).split(/(\{\{.+?\}\})/).map(p => p.startsWith('{{') ? `<span class="aw">${saw(p.slice(2, -2))}</span>` : saw(p)).join('');
+const askLinesHtml = L => L.map((x, i) => `<span class="al">${i === 0 && /^«[^»]+»$/.test(x) ? `<span class="kw">${x}</span>` : askMark(x)}</span>`).join('<br>');
 function askHtml(a, always) { return askKw(askHtml0(a, always)); }
 function askHtml0(a, always) {
   const cs = [...a.matchAll(/، | (?=ف(?:هل|ما|ماذا|كيف|متى|كم) )/g)].map(m => [m.index, m[0].length]);
@@ -336,7 +340,7 @@ document.querySelectorAll('[data-drw]').forEach(function(b){b.addEventListener('
     h = must(h, '<footer>', drw + '<footer>');
     h = h.replace('<h1>أرِحنا بها</h1>', '<p class="h1">أرِحنا بها</p>');
     h = must(h, '<div class="arcade" id="arcade" aria-label="حلقات السلسلة"></div>', '');
-    h = must(h, '<div class="stepchip"><span>١</span>شاهد الحلقة</div>', `<div class="stepchip"><span>١</span>شاهد الحلقة${e.sec ? `<small>· ${fmtDur(e.sec)}</small>` : ''}</div>`);
+    h = must(h, '<div class="stepchip"><span>١</span>شاهد الحلقة</div>', `<div class="stepchip"><span>١</span>شاهد الحلقة${e.sec ? `<small>${fmtDur(e.sec)}</small>` : ''}</div>`);
     h = must(h, '<section class="band" id="list"', '<section class="band" id="list" hidden');
     h = must(h, '<section class="band">\n <div class="wrap">\n  <details class="howto">', '<section class="band howwrap" hidden>\n <div class="wrap">\n  <details class="howto">');
 

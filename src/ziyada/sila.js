@@ -31,4 +31,5 @@ module.exports = {
   'sifat-wudu':  ['furud-wudu', 'sifa'],
   'nawaqid-wudu': ['shurut-wudu', 'mubtilat'],
   'mash-khuffayn': ['furud-wudu', 'nawaqid-wudu'],
+  'ghusl': ['furud-wudu', 'nawaqid-wudu'],
 };
