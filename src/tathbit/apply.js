@@ -1,7 +1,7 @@
 // يضيف ميزة «أضف الموقع إلى جوالك» إلى صفحات أرحنا بها
 // node src/tathbit/apply.js trial  ← في tajriba/ فقط (يُشغَّل من src/tathbit/trial.py بعد gen.js)
 // node src/tathbit/apply.js live   ← في الموقع المنشور بعد «انشر» (بعد gen.js live)
-const fs = require('fs'), path = require('path');
+const fs = require('fs'), path = require('path'), clean = require('./unapply.js');
 const ROOT = path.resolve(__dirname, '../..');
 const MODE = process.argv[2] === 'live' ? 'live' : 'trial';
 const OUT = MODE === 'trial' ? path.join(ROOT, 'tajriba') : ROOT;
@@ -43,7 +43,7 @@ const CFG = {
   ],
   art: { kind: 'door', door: '#C9822B', doorBg: '#F7EEDF', dot: '#C9822B', ring: '#C9822B', screen: '#F7EEDF',
     tiles: ['#D8DEE7', '#E3D9CC', '#D3DCE4', '#E2D8E3', '#D9E3D6', '#E7E0D2'], mini: MINI },
-  homeAfter: '#prog', quizBox: '#qbody'
+  homeAfter: '#prog', quizBox: '#qbody', skip: ['arihna' + T + ':tsec']
 };
 const CFGJS = 'window.TCFG=' + JSON.stringify(CFG) +
   ";TCFG.quizSpot=function(b){var r=b.querySelector('.qres');return r?[r,null]:null};\n";
@@ -52,6 +52,15 @@ fs.writeFileSync(path.join(TD, 'tathbit.css'),
   ':root{--tbi:var(--ink);--tbs:var(--soft);--tbc:var(--card);--tbl:var(--line);--tbb:var(--bg2);--tba:var(--btn,var(--accent,#BA5530));--tbh:var(--btn,var(--accent,#BA5530))}\n' +
   '.tb-card,.tb-sh,.tmenu,.tb-toast{font-family:Tajawal,system-ui,sans-serif}.tb-hd h3,.tmenu>h3{font-family:Amiri,serif}.tb-hd h3{font-size:24px}\n' +
   fs.readFileSync(path.join(__dirname, 'style.css'), 'utf8'));
+
+// ===== فتح التطبيق المثبّت على آخر قسم زاره الشخص (الصلاة أو الطهارة) =====
+// يعمل عند فتح التطبيق من أيقونته فقط: أول صفحة في الجلسة هي رئيسية الصلاة بلا # وآخر قسم مسجّل هو الطهارة
+const LASTSEC_ON = MODE === 'trial' || fs.existsSync(path.join(__dirname, 'lastsec-live'));
+const LASTSEC = !LASTSEC_ON ? '' : `<script>(function(){try{var B='${BASE}',K='arihna${T}:tsec',S='arihna${T}:tlaunch',p=location.pathname,` +
+  `sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,sec=p.indexOf(B+'tahara/')===0?'tahara':'salah',` +
+  `first=!sessionStorage.getItem(S);sessionStorage.setItem(S,'1');` +
+  `if(sa&&first&&sec==='salah'&&(p===B||p===B+'index.html')&&!location.hash&&localStorage.getItem(K)==='"tahara"'){location.replace(B+'tahara/');return}` +
+  `localStorage.setItem(K,JSON.stringify(sec))}catch(e){}})();</script>`;
 
 // ===== القائمة الدائمة في موضع «كيف تستفيد منها» =====
 const IPLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';
@@ -70,17 +79,16 @@ const walk = d => fs.readdirSync(d, { withFileTypes: true }).forEach(x => {
   const f = path.join(d, x.name);
   if (x.isDirectory()) { if (x.name === 'waraqa' || x.name === 'tathbit' || (MODE === 'live' && /^(tajriba|src|img|\.git)/.test(x.name))) return; return walk(f); }
   if (x.name !== 'index.html') return;
-  let h = fs.readFileSync(f, 'utf8');
-  if (h.includes('<!--tathbit-->')) throw new Error('already applied (regenerate first): ' + f);
+  const isMother = f === path.join(OUT, 'index.html') || f === path.join(OUT, 'tahara', 'index.html');
+  let h = clean(fs.readFileSync(f, 'utf8'), isMother ? (f === path.join(OUT, 'index.html') ? 'salah' : 'tahara') : null);
   const rel = path.relative(path.dirname(f), OUT).split(path.sep).join('/');
   const r = rel ? rel + '/' : '';
-  const head = `<!--tathbit--><link rel="manifest" href="${r}manifest.webmanifest"><link rel="icon" type="image/png" href="${r}tathbit/icon-192.png"><link rel="apple-touch-icon" href="${r}tathbit/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="أرحنا بها"><meta name="theme-color" content="#F7EEDF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1E1712" media="(prefers-color-scheme: dark)"><link rel="stylesheet" href="${r}tathbit/tathbit.css?v=${V}"><!--/tathbit-->\n`;
+  const head = `<!--tathbit--><link rel="manifest" href="${r}manifest.webmanifest"><link rel="icon" type="image/png" href="${r}tathbit/icon-192.png"><link rel="apple-touch-icon" href="${r}tathbit/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="أرحنا بها"><meta name="theme-color" content="#F7EEDF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1E1712" media="(prefers-color-scheme: dark)"><link rel="stylesheet" href="${r}tathbit/tathbit.css?v=${V}">${LASTSEC}<!--/tathbit-->\n`;
   if (h.split('</head>').length !== 2 || h.split('</body>').length !== 2) throw new Error('head/body: ' + f);
   h = h.replace('</head>', () => head + '</head>');
   h = h.replace('</body>', () => `<!--tathbit--><script src="${r}tathbit/tathbit.js?v=${V}" defer></script><!--/tathbit-->\n</body>`);
   // الصفحتان الأم: علامة الرئيسية والقائمة في موضع «كيف تستفيد منها»
   const howRe = /<details class="howto">[\s\S]*?<\/details>/;
-  const isMother = f === path.join(OUT, 'index.html') || f === path.join(OUT, 'tahara', 'index.html');
   if (isMother) {
     if (!howRe.test(h)) throw new Error('howto: ' + f);
     h = h.replace(howRe, () => '<!--tathbit-->' + MENU + '<!--/tathbit-->');

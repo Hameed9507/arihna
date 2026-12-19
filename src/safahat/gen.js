@@ -185,6 +185,7 @@ const X = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="curre
 // ===== البحث عن الأحكام (src/bahth) =====
 // يُبنى ملف واحد bahth.js فيه نص المراجعة المعتمد للقسمين والعبارات الدارجة، ويُضاف إلى كل صفحة.
 // ما يُضاف إلى الصفحتين الأم يكون بين <!--bahth--> و<!--/bahth-->، ويُحذف قبل توليد صفحات الحلقات.
+const unT = require('../tathbit/unapply.js'); // ميزة «أضف الموقع إلى جوالك»: تُزال قبل البناء ثم يعيدها apply.js في آخر الملف
 const unB = h => h.replace(/<!--(bahth|raisiya|ziyada)-->[\s\S]*?<!--\/\1-->\n?/g, '').replace(/\/\*z\*\/[\s\S]*?\/\*\/z\*\//g, '');
 const ORN = '<svg class="orn" viewBox="0 0 320 40" aria-hidden="true"><defs><linearGradient id="orng" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="0"><stop offset="0" style="stop-color:var(--accent);stop-opacity:0"/><stop offset=".5" style="stop-color:var(--accent);stop-opacity:.9"/><stop offset="1" style="stop-color:var(--accent);stop-opacity:0"/></linearGradient></defs><path d="M10 26H132M188 26H310" stroke="url(#orng)" stroke-width="2" stroke-linecap="round"/><path d="M142 32V20Q160 2 178 20V32" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/><rect x="155.5" y="18" width="9" height="11" rx="2.5" fill="#FFE7A8" stroke="var(--accent)" stroke-width="1.8"/><circle cx="136" cy="26" r="2.2" fill="var(--accent)"/><circle cx="184" cy="26" r="2.2" fill="var(--accent)"/></svg>';
 const LENS = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>';
@@ -284,7 +285,7 @@ const sxTail = rel => `<!--bahth--><script src="${rel}bahth.js?v=${SXV}"></scrip
 
 let built = 0;
 for (const [si, S] of SECTIONS.entries()) {
-  const html = unB(fs.readFileSync(path.join(ROOT, S.src), 'utf8'));
+  const html = unB(unT(fs.readFileSync(path.join(ROOT, S.src), 'utf8'), S.sub ? 'tahara' : 'salah'));
   const EPS = grab(html, 'EPS'), QZ = grab(html, 'QUIZ');
   const ready = EPS.filter(e => e.ready);
   const outBase = MODE === 'trial' ? path.join(ROOT, 'tajriba', S.sub) : path.join(ROOT, S.sub);
@@ -395,7 +396,7 @@ document.querySelectorAll('[data-drw]').forEach(function(b){b.addEventListener('
 // ===== العدسة في الصفحتين الأم: في زاوية الرأس =====
 for (const S of SECTIONS) {
   const f = path.join(OUTROOT, S.sub, 'index.html');
-  let h = unB(fs.readFileSync(f, 'utf8'));
+  let h = unB(unT(fs.readFileSync(f, 'utf8'), S.sub ? 'tahara' : 'salah'));
   h = must(h, '</head>', sxHead + '</head>');
   const m = h.match(/<header class="band"[^>]*>\n/); if (!m) throw new Error('header');
   h = h.replace(m[0], () => m[0] + '<!--bahth-->' + SXBTN + '<!--/bahth-->\n');
@@ -418,3 +419,5 @@ if (MODE === 'trial') {
   walk(path.join(ROOT, 'tajriba'));
 }
 console.log('pages:', built, 'mode:', MODE);
+// ===== إعادة ميزة «أضف الموقع إلى جوالك» على الصفحات المبنية =====
+if (fs.existsSync(path.join(ROOT, 'src/tathbit/apply.js'))) require('child_process').execFileSync(process.execPath, [path.join(ROOT, 'src/tathbit/apply.js'), MODE], { stdio: 'inherit' });

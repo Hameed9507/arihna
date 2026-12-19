@@ -13,4 +13,3 @@ for sub, asset in (('', '../'), ('tahara/', '../../tahara/')):
     os.makedirs(os.path.join(ROOT, 'tajriba', sub), exist_ok=True)
     open(os.path.join(ROOT, 'tajriba', sub, 'index.html'), 'w', encoding='utf8').write(t)
 subprocess.run(['node', os.path.join(ROOT, 'src/safahat/gen.js'), 'trial'], check=True)
-subprocess.run(['node', os.path.join(ROOT, 'src/tathbit/apply.js'), 'trial'], check=True)
