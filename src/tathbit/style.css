@@ -13,7 +13,7 @@
 .tb-ring,.tb-open{transform-box:fill-box;transform-origin:center}
 .tb-open{transform-origin:50% 40%}
 .tb-msg{margin:0 0 14px;font-size:18px;line-height:1.75;color:var(--tbs)}
-.tb-msg span{display:block}
+.tb-msg>span{display:block}
 .tb-msg b{color:var(--tbi);font-size:20px}
 .tb-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .tb-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:inherit;font-weight:700;font-size:17px;cursor:pointer;border:2px solid transparent}
@@ -38,7 +38,7 @@
 .tb-pre{border:1.5px dashed var(--tbl);border-radius:16px;padding:12px 14px;margin:0 0 14px}
 .tb-pre b{display:block;font-size:16.5px;margin-bottom:2px}
 .tb-pre p{margin:0 0 10px;color:var(--tbs);font-size:15.5px;line-height:1.7}
-.tb-pre p span{display:block}
+.tb-pre p>span{display:block}
 .tb-steps{list-style:none;margin:0;padding:0}
 .tb-st{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-top:1px solid var(--tbl)}
 .tb-st:first-child{border-top:0}
@@ -50,7 +50,7 @@
 .tb-si{flex:none;width:44px;height:44px;border-radius:12px;background:var(--tbb);color:var(--tbh);display:grid;place-items:center}
 .tb-more{display:block;background:none;border:0;font:inherit;font-weight:700;font-size:16px;color:var(--tbh);text-decoration:underline;text-underline-offset:4px;padding:8px 0;min-height:44px;cursor:pointer}
 .tb-moreb p{margin:0 0 8px;background:var(--tbb);border-radius:14px;padding:12px 14px;font-size:16px;line-height:1.8;color:var(--tbs)}
-.tb-moreb p span{display:block}
+.tb-moreb p>span{display:block}
 .tb-fb{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--tbb);border-radius:16px;padding:12px 14px;margin:14px 0 4px}
 .tb-fb div{display:flex;flex-direction:column;font-size:15.5px;color:var(--tbs);line-height:1.6}
 .tb-fb b{color:var(--tbi);font-size:16.5px}
@@ -61,7 +61,7 @@
 .tb-col h4{margin:8px 0 2px;font-size:18px;color:var(--tbh)}
 .tb-or{margin:4px 0 0;font-size:15.5px;color:var(--tbs);line-height:1.7}
 .tb-gen{margin:6px 0 4px;font-size:17px;line-height:1.8;color:var(--tbs)}
-.tb-gen span{display:block}
+.tb-gen>span{display:block}
 .tb-now{width:100%;max-width:none;margin:0 0 12px}
 .tb-sub{margin:-4px 0 10px;color:var(--tbs);font-size:15.5px}
 .tb-list{display:flex;flex-direction:column}
