@@ -55,8 +55,9 @@ fs.writeFileSync(path.join(TD, 'tathbit.css'),
 
 // ===== فتح التطبيق المثبّت على آخر قسم زاره الشخص (الصلاة أو الطهارة) =====
 // يعمل عند فتح التطبيق من أيقونته فقط: أول صفحة في الجلسة هي رئيسية الصلاة بلا # وآخر قسم مسجّل هو الطهارة
-const LASTSEC_ON = MODE === 'trial' || fs.existsSync(path.join(__dirname, 'lastsec-live'));
-const LASTSEC = !LASTSEC_ON ? '' : `<script>(function(){try{var B='${BASE}',K='arihna${T}:tsec',S='arihna${T}:tlaunch',p=location.pathname,` +
+// الإضافتان الثانيتان (فتح آخر قسم وزر الإضافة في صفحات الحلقات) في التجربة فقط حتى يوجد الملف v2-live
+const V2 = MODE === 'trial' || fs.existsSync(path.join(__dirname, 'v2-live'));
+const LASTSEC = !V2 ? '' : `<script>(function(){try{var B='${BASE}',K='arihna${T}:tsec',S='arihna${T}:tlaunch',p=location.pathname,` +
   `sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,sec=p.indexOf(B+'tahara/')===0?'tahara':'salah',` +
   `first=!sessionStorage.getItem(S);sessionStorage.setItem(S,'1');` +
   `if(sa&&first&&sec==='salah'&&(p===B||p===B+'index.html')&&!location.hash&&localStorage.getItem(K)==='"tahara"'){location.replace(B+'tahara/');return}` +
@@ -98,6 +99,9 @@ const walk = d => fs.readdirSync(d, { withFileTypes: true }).forEach(x => {
   // صفحات الحلقات: سطر المعلّمين بعد أزرار الحلقة
   const W = '<span>ورقة عمل للطباعة</span></a></div>';
   if (!isMother && h.includes(W)) h = h.replace(W, () => W + '<!--tathbit-->' + TEACH + '<!--/tathbit-->');
+  // صفحات الحلقات: زر «أضف الموقع إلى جوالك» بجانب «شارك عبر واتساب»
+  const SH = '<span>شارك الحلقة</span></button>';
+  if (V2 && !isMother && h.includes(SH)) h = h.replace(SH, () => SH + '<!--tathbit--><button class="tbadd" type="button" data-tb="add">' + IADD + '<span>أضف الموقع إلى جوالك</span></button><!--/tathbit-->');
   fs.writeFileSync(f, h); n++;
 });
 walk(OUT);
