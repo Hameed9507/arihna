@@ -1,3 +1,5 @@
+/* أسطر متوازنة في كل النصوص: لا تبقى كلمة وحدها في آخر السطر أو أول الذي بعده */
+:where(body){text-wrap:balance}
 /* ===== إضافات النقاط ٤ و٥ و٦ و١٣ (src/ziyada) ===== */
 /* ٤ زر «شارك هذه المسألة» في نهاية كل بند من المراجعة: هادئ بلون الحلقة */
 .zsh{flex:none;width:32px;height:32px;margin-inline-start:2px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--qa) 22%,var(--line));background:var(--card);color:var(--qa);display:grid;place-items:center;cursor:pointer;padding:0;opacity:.85;-webkit-tap-highlight-color:transparent}
@@ -9,6 +11,7 @@
 /* ٥ عدد الأسئلة داخل زر «أعد ما أخطأت فيه» */
 .btn small.zn{font:700 14px Tajawal;opacity:.85;margin-inline-start:4px}
 /* ٦ اسم الحلقة القادمة إن لم تُنشر بعد */
+.qres p.zfix{margin:2px 0 6px;font:800 15px/1.5 Tajawal;color:light-dark(#178A4A,#6BD49A)}
 .zsoon{margin:0 0 12px!important;font:700 15px/1.6 Tajawal;color:var(--soft)}
 .zsoon b{color:var(--qa);font-weight:900}
 /* ١٣ حلقات ذات صلة: شريط بسطر واحد لكل حلقة يدخل بحركة خفيفة عند الوصول إليه */
