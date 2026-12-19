@@ -1,0 +1,33 @@
+{
+ "id": "/arihna/",
+ "name": "أرحنا بها",
+ "short_name": "أرحنا بها",
+ "description": "سلسلة في أحكام الصلاة",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "/arihna/",
+ "scope": "/arihna/",
+ "display": "standalone",
+ "background_color": "#F7EEDF",
+ "theme_color": "#F7EEDF",
+ "icons": [
+  {
+   "src": "tathbit/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "tathbit/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "tathbit/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
