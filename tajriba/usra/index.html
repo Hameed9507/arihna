@@ -1381,10 +1381,10 @@ function zQanat(){
 }
 // أسطر متوازنة: حرف الجر والكلمات القصيرة تبقى مع ما بعدها فلا تقف «على» أو «في» آخر السطر، ولا ينقسم «أم سلمة» أو «ابن باز» على سطرين
 (function(){
- const W='على|في|من|إلى|عن|لا|لم|لن|أن|إن|ثم|كما|قد|هل|يا|بل|أو|ما|مع|حتى|كل|أم|أبو|أبي|ابن|بن|بنت|عبد|رضي|رحمه|الشيخ';
+ const W='على|في|من|إلى|عن|لا|لم|لن|أن|إن|إلا|إذا|ثم|كما|قد|هل|يا|بل|أو|ما|مع|حتى|كل|أم|أبو|أبي|ابن|بن|بنت|عبد|رضي|رحمه|الشيخ';
  const R=new RegExp('(^|[\\s«(])('+W+') (?=\\S)','g'),R2=/(الله) (عنه|عنها|عنهما|عنهم)(?=$|[\s.،؟!»)])/g,SKIP=/^(SCRIPT|STYLE|TEXTAREA|INPUT|CODE|PRE|SVG)$/i;
  const fix=n=>{
-  if(n.nodeType===3){const t=n.nodeValue;if(t.indexOf(' ')<0)return;const u=t.replace(R,'$1$2\u00A0').replace(R,'$1$2\u00A0').replace(R2,'$1\u00A0$2');if(u!==t)n.nodeValue=u;return;}
+  if(n.nodeType===3){const t=n.nodeValue;if(t.indexOf(' ')<0)return;const u=t.replace(R,'$1$2\u00A0').replace(R,'$1$2\u00A0').replace(R2,'$1\u00A0$2').replace(/ (ﷺ)/g,'\u00A0$1');if(u!==t)n.nodeValue=u;return;}
   if(n.nodeType!==1||SKIP.test(n.nodeName))return;
   for(let c=n.firstChild;c;c=c.nextSibling)fix(c);
  };
