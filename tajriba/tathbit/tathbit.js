@@ -53,10 +53,12 @@ window.TCFG={"name":"أرحنا بها","shortName":"أرحنا بها","root":"
     if (/Mobi|Tablet/.test(ua)) return 'other';
     return 'desktop';
   }
-  var DEV = detect(), MOBILE = DEV !== 'desktop';
+  // ?tbtest في الرابط يُظهر البطاقة على أي جهاز للمراجعة، و?tbdev=iphone مثلًا يختار شاشة الخطوات
+  var FORCE = /[?&]tbtest\b/.test(location.search), FD = (location.search.match(/[?&]tbdev=(\w+)/) || [])[1];
+  var DEV = FD || detect(), MOBILE = FORCE || DEV !== 'desktop';
 
   function playing() { return [].some.call(D.querySelectorAll('video,audio'), function (m) { return !m.paused && !m.ended; }); }
-  function blocked() { return standalone || st.done || (st.later && Date.now() - st.later < LATER) || !MOBILE || playing() || (C.blocked && C.blocked()); }
+  function blocked() { if (FORCE) return standalone; return standalone || st.done || (st.later && Date.now() - st.later < LATER) || !MOBILE || playing() || (C.blocked && C.blocked()); }
 
   /* ===== رموز صغيرة ===== */
   var SV = function (d, w) { return '<svg viewBox="0 0 24 24" width="' + (w || 22) + '" height="' + (w || 22) + '" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; };
@@ -107,7 +109,7 @@ window.TCFG={"name":"أرحنا بها","shortName":"أرحنا بها","root":"
     var fly = q('.tb-fly'), door = q('.tb-door'), ico = q('.tb-ico'), ph = q('.tb-ph'), lbl = q('.tb-lbl'), ring = q('.tb-ring'), op = q('.tb-open'), cap = q('.tb-cap'), dots = q('.tb-dots'), slotR = q('.tb-slot');
     var reduce = false; try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
     function end() { w.classList.add('tb-end'); }
-    if (reduce || !fly.animate || ss('tanim')) { end(); return; }
+    if (reduce || !fly.animate || (ss('tanim') && !FORCE)) { end(); return; }
     ss('tanim', '1');
     var T = 2500, o = { duration: T, fill: 'forwards', easing: 'linear' };
     fly.animate([
@@ -333,7 +335,7 @@ window.TCFG={"name":"أرحنا بها","shortName":"أرحنا بها","root":"
       return;
     }
     // عند العودة في جلسة مستقلة في يوم آخر
-    if (home && ss('tret') && !ss('tshown') && !blocked()) {
+    if (home && (FORCE || (ss('tret') && !ss('tshown'))) && !blocked()) {
       var at = D.querySelector(C.homeAfter);
       if (at) { ss('tret', ''); at.parentNode.insertBefore(card('awda'), at.nextSibling); }
     }
@@ -343,11 +345,11 @@ window.TCFG={"name":"أرحنا بها","shortName":"أرحنا بها","root":"
       var pend = 0;
       var has = function () { return D.querySelector('.tb-card[data-w="ikhtibar"]'); };
       new MutationObserver(function () {
-        if (pend || has() || !C.quizSpot(box) || ss('tshown') || blocked()) return;
+        if (pend || has() || !C.quizSpot(box) || (ss('tshown') && !FORCE) || blocked()) return;
         pend = 1;
         setTimeout(function () {
           pend = 0; var sp = C.quizSpot(box);
-          if (sp && !has() && !ss('tshown') && !blocked()) { var c = card('ikhtibar'); c.setAttribute('data-w', 'ikhtibar'); sp[0].insertBefore(c, sp[1] || null); }
+          if (sp && !has() && (!ss('tshown') || FORCE) && !blocked()) { var c = card('ikhtibar'); c.setAttribute('data-w', 'ikhtibar'); sp[0].insertBefore(c, sp[1] || null); }
         }, 900);
       }).observe(box, { childList: true, subtree: true });
     }
