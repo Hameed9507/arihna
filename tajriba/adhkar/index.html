@@ -1256,7 +1256,7 @@ function result(){/*z*/if(QS.sub){zSubRes();return;}/*/z*/
  $('qbody').innerHTML=`<div class="qres"><div class="ring"><svg viewBox="0 0 180 180"><circle class="bgc" cx="90" cy="90" r="78"/><circle class="fg" id="qring" cx="90" cy="90" r="78" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><div class="sc"><span id="qcount">${AD(0)}</span><small>من ${AD(n)}</small></div></div><h4>${msg[0]}</h4><p>${msg[1]}</p><div class="nav">${s<n?'<button class="btn" type="button" id="qmiss">راجع أخطاءك</button>':''}${nx?`<button class="btn${s<n?' outline':''}" type="button" id="qgo">شاهد الحلقة التالية · ${nx.title}</button>`:''}<button class="btn${s<n||nx?' ghost':''}" type="button" id="qagain">أعد الاختبار</button><button class="btn ghost" type="button" id="qwatch">${nx?'أعد مشاهدة الحلقة':'شاهد الحلقة'}</button></div></div>`;
  /*z*/zSoon(nx);/*/z*/requestAnimationFrame(()=>requestAnimationFrame(()=>{$('qring').style.strokeDashoffset=C*(1-s/n);}));
  const t0=performance.now(), dur=1300;
- (function tick(t){const p=Math.min(1,(t-t0)/dur);$('qcount').textContent=AD(Math.round(s*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(tick);else if(s===n)burst($('qring'),true);})(t0);
+ (function tick(t){const p=Math.max(0,Math.min(1,(performance.now()-t0)/dur));$('qcount').textContent=AD(Math.round(s*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(tick);else if(s===n)burst($('qring'),true);})(t0);
  $('qagain').addEventListener('click',()=>openQuiz(QS.e.id));
  $('qwatch').addEventListener('click',watchAgain);
  if($('qmiss'))$('qmiss').addEventListener('click',showMisses);
@@ -1354,7 +1354,7 @@ function zSubRes(){
  zSoon(nx);
  requestAnimationFrame(()=>requestAnimationFrame(()=>{$('qring').style.strokeDashoffset=C*(1-T/F);}));
  const t0=performance.now(),dur=1100;
- (function tick(t){const p=Math.min(1,(t-t0)/dur);$('qcount').textContent=AD(Math.round(T*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(tick);else if(s===n)burst($('qring'),true);})(t0);
+ (function tick(t){const p=Math.max(0,Math.min(1,(performance.now()-t0)/dur));$('qcount').textContent=AD(Math.round(T*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(tick);else if(s===n)burst($('qring'),true);})(t0);
  $('qagain').addEventListener('click',()=>openQuiz(QS.e.id));
  $('qwatch').addEventListener('click',watchAgain);
  if($('qmiss'))$('qmiss').addEventListener('click',showMisses);
@@ -1378,6 +1378,18 @@ function zQanat(){
  a.addEventListener('click',()=>GC('qanat/'+QS.e.id,'قناة الواتساب: '+QS.e.title));
  r.appendChild(a);
 }
+// أسطر متوازنة: حرف الجر والكلمات القصيرة تبقى مع ما بعدها فلا تقف «على» أو «في» آخر السطر، ولا ينقسم «أم سلمة» أو «ابن باز» على سطرين
+(function(){
+ const W='على|في|من|إلى|عن|لا|لم|لن|أن|إن|ثم|كما|قد|هل|يا|بل|أو|ما|مع|حتى|كل|أم|أبو|أبي|ابن|بن|بنت|عبد|رضي|رحمه|الشيخ';
+ const R=new RegExp('(^|[\\s«(])('+W+') (?=\\S)','g'),R2=/(الله) (عنه|عنها|عنهما|عنهم)(?=$|[\s.،؟!»)])/g,SKIP=/^(SCRIPT|STYLE|TEXTAREA|INPUT|CODE|PRE|SVG)$/i;
+ const fix=n=>{
+  if(n.nodeType===3){const t=n.nodeValue;if(t.indexOf(' ')<0)return;const u=t.replace(R,'$1$2\u00A0').replace(R,'$1$2\u00A0').replace(R2,'$1\u00A0$2');if(u!==t)n.nodeValue=u;return;}
+  if(n.nodeType!==1||SKIP.test(n.nodeName))return;
+  for(let c=n.firstChild;c;c=c.nextSibling)fix(c);
+ };
+ fix(document.body);
+ new MutationObserver(ms=>ms.forEach(m=>m.type==='characterData'?fix(m.target):m.addedNodes.forEach(fix))).observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
 /*/z*/
 }
 </script>
