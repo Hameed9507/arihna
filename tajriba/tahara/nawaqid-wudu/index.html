@@ -470,6 +470,8 @@ header.band>.sxo{font-size:12.5px}
 @media(max-width:359px){.pbar .pbrand:has(+.pacts) small{display:none}}
 </style><!--/bahth-->
 <!--ziyada--><style>
+/* أسطر متوازنة في كل النصوص: لا تبقى كلمة وحدها في آخر السطر أو أول الذي بعده */
+:where(body){text-wrap:balance}
 /* ===== إضافات النقاط ٤ و٥ و٦ و١٣ (src/ziyada) ===== */
 /* ٤ زر «شارك هذه المسألة» في نهاية كل بند من المراجعة: هادئ بلون الحلقة */
 .zsh{flex:none;width:32px;height:32px;margin-inline-start:2px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--qa) 22%,var(--line));background:var(--card);color:var(--qa);display:grid;place-items:center;cursor:pointer;padding:0;opacity:.85;-webkit-tap-highlight-color:transparent}

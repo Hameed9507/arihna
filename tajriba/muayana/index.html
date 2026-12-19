@@ -1,4 +1,7 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width">
-<title>معاينة</title><style>body{margin:0;background:#222;font:16px sans-serif;color:#fff}#bar{padding:6px;display:flex;gap:8px}#f{display:block;margin:6px auto;border:0;background:#fff;height:800px}</style></head>
-<body><div id="bar"><button id="w360" onclick="f.style.width='360px'">360</button><button id="w390" onclick="f.style.width='390px'">390</button></div>
-<iframe id="f" style="width:360px" src="../tahara/ghusl/"></iframe></body></html>
+<title>معاينة</title><style>body{margin:0;background:#222;font:16px sans-serif;color:#fff}#bar{padding:6px;display:flex;gap:8px}iframe{display:block;margin:6px auto;border:0;background:#fff;height:800px}</style><!--tathbit--><link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" href="../tathbit/icon-192.png"><link rel="apple-touch-icon" href="../tathbit/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="أرحنا بها"><meta name="theme-color" content="#F7EEDF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1E1712" media="(prefers-color-scheme: dark)"><link rel="stylesheet" href="../tathbit/tathbit.css?v=ca765b45"><!--/tathbit-->
+</head>
+<body><div id="bar"><button onclick="f.style.width='360px'">360</button><button onclick="f.style.width='390px'">390</button></div>
+<iframe id="f"></iframe>
+<script>var q=new URLSearchParams(location.search);f.style.width=(q.get('w')||'360')+'px';f.src=q.get('p')||'../tahara/ghusl/';</script><!--tathbit--><script src="../tathbit/tathbit.js?v=ca765b45" defer></script><!--/tathbit-->
+</body></html>
