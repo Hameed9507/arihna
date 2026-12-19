@@ -483,6 +483,7 @@ header.band>.sxo{font-size:12.5px}
 /* ٥ عدد الأسئلة داخل زر «أعد ما أخطأت فيه» */
 .btn small.zn{font:700 14px Tajawal;opacity:.85;margin-inline-start:4px}
 /* ٦ اسم الحلقة القادمة إن لم تُنشر بعد */
+.qres p.zfix{margin:2px 0 6px;font:800 15px/1.5 Tajawal;color:light-dark(#178A4A,#6BD49A)}
 .zsoon{margin:0 0 12px!important;font:700 15px/1.6 Tajawal;color:var(--soft)}
 .zsoon b{color:var(--qa);font-weight:900}
 /* ١٣ حلقات ذات صلة: شريط بسطر واحد لكل حلقة يدخل بحركة خفيفة عند الوصول إليه */
@@ -1339,20 +1340,21 @@ function zMiss(){
  nav.prepend(b);
 }
 function zRetry(m){
- const e=QS.e;QS={e,i:0,score:0,res:[],sub:1,qs:m.map(q=>({...q,ord:shuf(q.o.map((_,k)=>k))}))};
+ const e=QS.e,full=QS.full||QS.qs.length,base=(QS.sub?(QS.base||0):0)+QS.score;QS={e,i:0,score:0,res:[],sub:1,full,base,qs:m.map(q=>({...q,ord:shuf(q.o.map((_,k)=>k))}))};
  $('qtitle').innerHTML=`<small>أعد ما أخطأت فيه</small>${e.title}`;
  GC('iada/'+e.id,'إعادة الأخطاء: '+e.title);
  renderQ();
 }
 function zSubRes(){
  const n=QS.qs.length,s=QS.score,C=2*Math.PI*78;QS.i=n;dots();
+ const F=QS.full||n,T=Math.min(F,(QS.base||0)+s);
  const nx=ready[ready.indexOf(QS.e)+1];
  const msg=s===n?['ما شاء الله أحسنت','أجبت الآن عن الأسئلة التي فاتتك كلها إجابة صحيحة']:['أحسنت المحاولة','راجع ما بقي ثم أعده'];
- $('qbody').innerHTML=`<div class="qres"><div class="ring"><svg viewBox="0 0 180 180"><circle class="bgc" cx="90" cy="90" r="78"/><circle class="fg" id="qring" cx="90" cy="90" r="78" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><div class="sc"><span id="qcount">${AD(0)}</span><small>من ${AD(n)}</small></div></div><h4>${msg[0]}</h4><p>${msg[1]}</p><div class="nav">${s<n?'<button class="btn" type="button" id="qmiss">راجع أخطاءك</button>':''}${nx?`<button class="btn${s<n?' outline':''}" type="button" id="qgo">شاهد الحلقة التالية · ${nx.title}</button>`:''}<button class="btn${s<n||nx?' ghost':''}" type="button" id="qagain">أعد الاختبار كاملًا</button><button class="btn ghost" type="button" id="qwatch">${nx?'أعد مشاهدة الحلقة':'شاهد الحلقة'}</button></div></div>`;
+ $('qbody').innerHTML=`<div class="qres"><div class="ring"><svg viewBox="0 0 180 180"><circle class="bgc" cx="90" cy="90" r="78"/><circle class="fg" id="qring" cx="90" cy="90" r="78" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><div class="sc"><span id="qcount">${AD(0)}</span><small>من ${AD(F)}</small></div></div><p class="zfix">${s===n?'صحّحت ما فاتك':'بقي عليك '+zQW(n-s)}</p><h4>${msg[0]}</h4><p>${msg[1]}</p><div class="nav">${s<n?'<button class="btn" type="button" id="qmiss">راجع أخطاءك</button>':''}${nx?`<button class="btn${s<n?' outline':''}" type="button" id="qgo">شاهد الحلقة التالية · ${nx.title}</button>`:''}<button class="btn${s<n||nx?' ghost':''}" type="button" id="qagain">أعد الاختبار كاملًا</button><button class="btn ghost" type="button" id="qwatch">${nx?'أعد مشاهدة الحلقة':'شاهد الحلقة'}</button></div></div>`;
  zSoon(nx);
- requestAnimationFrame(()=>requestAnimationFrame(()=>{$('qring').style.strokeDashoffset=C*(1-s/n);}));
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{$('qring').style.strokeDashoffset=C*(1-T/F);}));
  const t0=performance.now(),dur=1100;
- (function tick(t){const p=Math.min(1,(t-t0)/dur);$('qcount').textContent=AD(Math.round(s*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(tick);else if(s===n)burst($('qring'),true);})(t0);
+ (function tick(t){const p=Math.min(1,(t-t0)/dur);$('qcount').textContent=AD(Math.round(T*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(tick);else if(s===n)burst($('qring'),true);})(t0);
  $('qagain').addEventListener('click',()=>openQuiz(QS.e.id));
  $('qwatch').addEventListener('click',watchAgain);
  if($('qmiss'))$('qmiss').addEventListener('click',showMisses);
@@ -1372,7 +1374,7 @@ if(typeof PAGE==='string'){const m=H0.match(/^(b|t)(\d+)$/);if(m&&cur.notes){try
 function zQanat(){
  const r=$('qbody').querySelector('.qres');if(!r||r.querySelector('.zqanat'))return;
  const a=document.createElement('a');a.className='zqanat';a.href='https://whatsapp.com/channel/0029VbBbxweBFLgVYGaeFb2l';a.target='_blank';a.rel='noopener';
- a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c-4.9 0-8.8 3.6-8.8 8.1 0 1.7.6 3.3 1.6 4.6L4 20.6l4.9-1.5c.9.3 2 .5 3.1.5 4.9 0 8.8-3.6 8.8-8.2S16.9 3.2 12 3.2z" fill="currentColor"/><path d="M8.2 10.4h7.6M8.2 13.4h5" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg><span><b>قناة مفاتيح السعادة على الواتساب</b><small>تصلك فيها الحلقات الجديدة أولًا بأول</small></span>';
+ a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c-4.9 0-8.8 3.6-8.8 8.1 0 1.7.6 3.3 1.6 4.6L4 20.6l4.9-1.5c.9.3 2 .5 3.1.5 4.9 0 8.8-3.6 8.8-8.2S16.9 3.2 12 3.2z" fill="currentColor"/><path d="M8.2 10.4h7.6M8.2 13.4h5" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg><span><b>قناة مفاتيح السعادة<br>على الواتساب</b><small>تصلك فيها الحلقات الجديدة<br>أولًا بأول</small></span>';
  a.addEventListener('click',()=>GC('qanat/'+QS.e.id,'قناة الواتساب: '+QS.e.title));
  r.appendChild(a);
 }
