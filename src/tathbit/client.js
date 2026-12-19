@@ -20,7 +20,7 @@
 
   /* عامل الخدمة: يمرّر كل طلب إلى الشبكة ولا يحفظ شيئًا */
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
-    addEventListener('load', function () { navigator.serviceWorker.register(C.root + 'sw.js', { scope: C.root }).catch(function () {}); });
+    addEventListener('load', function () { navigator.serviceWorker.register(C.sw || C.root + 'sw.js', { scope: C.swScope || C.root }).catch(function () {}); });
   }
 
   /* الجلسة والعودة في يوم آخر */
@@ -87,7 +87,7 @@
       if (r === 1 && c === 1) continue;
       cells += '<rect x="' + (xs[c] - 11) + '" y="' + (ys[r] - 11) + '" width="22" height="22" rx="6" fill="' + fills[(r * 3 + c) % fills.length] + '"/>';
     }
-    var el = A.kind === 'door'
+    var el = A.el ? '<g class="tb-door">' + A.el + '</g>' : A.kind === 'door'
       ? '<g class="tb-door"><rect x="-13" y="-13" width="26" height="26" rx="7" fill="' + A.doorBg + '"/><path d="M-7 11V-1Q0 -12 7 -1V11Z" fill="' + A.door + '"/><rect x="-1.6" y="-4.5" width="3.2" height="4.4" rx=".8" fill="#FFE7A8"/></g>'
       : '<g class="tb-door"><image href="' + A.cover + '" x="-9.5" y="-14" width="19" height="28" preserveAspectRatio="xMidYMid slice"/></g>';
     var svg = '<svg class="tb-svg" viewBox="0 0 320 196" role="img" aria-label="' + C.back + '">' +

@@ -26,6 +26,36 @@ fs.writeFileSync(path.join(OUT, 'manifest.webmanifest'), JSON.stringify({
 }, null, 1));
 fs.writeFileSync(path.join(OUT, 'sw.js'), fs.readFileSync(path.join(__dirname, 'sw.js'), 'utf8'));
 
+// ===== «مفتاح الصلاة» تطبيق مستقل بأيقونة الطهارة (التجربة فقط حتى يوجد الملف v2-live) =====
+const V2 = MODE === 'trial' || fs.existsSync(path.join(__dirname, 'v2-live'));
+const TB = BASE + 'tahara/';
+if (V2) {
+  const TTD = path.join(TD, 'tahara'); fs.mkdirSync(TTD, { recursive: true });
+  for (const f of ['icon-192.png', 'icon-512.png', 'maskable-512.png', 'apple-touch-icon.png'])
+    fs.copyFileSync(path.join(__dirname, 'icons', 'tahara', f), path.join(TTD, f));
+  fs.writeFileSync(path.join(OUT, 'tahara', 'manifest.webmanifest'), JSON.stringify({
+    id: TB, name: 'مفتاح الصلاة', short_name: 'مفتاح الصلاة', description: 'أحكام الطهارة',
+    lang: 'ar', dir: 'rtl', start_url: TB, scope: TB, display: 'standalone',
+    background_color: '#EEF7FD', theme_color: '#EEF7FD',
+    icons: [
+      { src: '../tathbit/tahara/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+      { src: '../tathbit/tahara/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+      { src: '../tathbit/tahara/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+    ]
+  }, null, 1));
+} else { try { fs.unlinkSync(path.join(OUT, 'tahara', 'manifest.webmanifest')); } catch (e) {} }
+const DROP = '<path d="M12 2C12 2 5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2 12 2z" fill="#0090FF"/>';
+const TMINI = '<g transform="translate(150 33) scale(.85)">' + DROP + '</g>' +
+  '<text x="160" y="77" font-size="10" font-weight="700" text-anchor="middle" fill="#3B2416">مفتاح الصلاة</text>' +
+  '<rect x="131" y="85" width="58" height="14" rx="7" fill="#0063E6"/>' +
+  [0, 1, 2, 3].map(i => `<rect x="121" y="${109 + i * 18}" width="78" height="13" rx="4.5" fill="#FFFFFF" stroke="#CFE2F0" stroke-width=".8"/><circle cx="191" cy="${115.5 + i * 18}" r="3.2" fill="#BFDDF5"/>`).join('');
+const TCFGX = {
+  name: 'مفتاح الصلاة', shortName: 'مفتاح الصلاة', root: TB, url: 'https://hameed9507.github.io' + TB,
+  sw: BASE + 'sw.js', swScope: BASE, icon: BASE + 'tathbit/tahara/icon-192.png', prefix: 'tahara' + T + ':', gc: 'tathbit/tahara',
+  art: { el: '<rect x="-13" y="-13" width="26" height="26" rx="7" fill="#EEF7FD"/><path d="M-7 11V-1Q0 -12 7 -1V11Z" fill="#F7FBFF" stroke="#0063E6" stroke-width="1.6"/><g transform="translate(-4.2 -5.5) scale(.35)">' + DROP + '</g>',
+    dot: '#0090FF', ring: '#0063E6', screen: '#EEF7FD', tiles: ['#D8DEE7', '#E3D9CC', '#D3DCE4', '#E2D8E3', '#D9E3D6', '#E7E0D2'], mini: TMINI }
+};
+
 const MINI = '<path d="M151 60V43Q160 31 169 43V60Z" fill="#C9822B"/><rect x="158.4" y="45" width="3.2" height="4.4" rx=".8" fill="#FFE7A8"/>' +
   '<text x="160" y="77" font-size="10.5" font-weight="700" text-anchor="middle" fill="#3B2416">أرحنا بها</text>' +
   '<rect x="131" y="85" width="58" height="14" rx="7" fill="#BA5530"/>' +
@@ -43,25 +73,16 @@ const CFG = {
   ],
   art: { kind: 'door', door: '#C9822B', doorBg: '#F7EEDF', dot: '#C9822B', ring: '#C9822B', screen: '#F7EEDF',
     tiles: ['#D8DEE7', '#E3D9CC', '#D3DCE4', '#E2D8E3', '#D9E3D6', '#E7E0D2'], mini: MINI },
-  homeAfter: '#prog', quizBox: '#qbody', skip: ['arihna' + T + ':tsec']
+  homeAfter: '#prog', quizBox: '#qbody'
 };
 const CFGJS = 'window.TCFG=' + JSON.stringify(CFG) +
-  ";TCFG.quizSpot=function(b){var r=b.querySelector('.qres');return r?[r,null]:null};\n";
+  ";TCFG.quizSpot=function(b){var r=b.querySelector('.qres');return r?[r,null]:null};\n" +
+  (V2 ? 'if(location.pathname.indexOf(' + JSON.stringify(TB) + ')===0)Object.assign(TCFG,' + JSON.stringify(TCFGX) + ');\n' : '');
 fs.writeFileSync(path.join(TD, 'tathbit.js'), CFGJS + fs.readFileSync(path.join(__dirname, 'client.js'), 'utf8'));
 fs.writeFileSync(path.join(TD, 'tathbit.css'),
   ':root{--tbi:var(--ink);--tbs:var(--soft);--tbc:var(--card);--tbl:var(--line);--tbb:var(--bg2);--tba:var(--btn,var(--accent,#BA5530));--tbh:var(--btn,var(--accent,#BA5530))}\n' +
   '.tb-card,.tb-sh,.tmenu,.tb-toast{font-family:Tajawal,system-ui,sans-serif}.tb-hd h3,.tmenu>h3{font-family:Amiri,serif}.tb-hd h3{font-size:24px}\n' +
   fs.readFileSync(path.join(__dirname, 'style.css'), 'utf8'));
-
-// ===== فتح التطبيق المثبّت على آخر قسم زاره الشخص (الصلاة أو الطهارة) =====
-// يعمل عند فتح التطبيق من أيقونته فقط: أول صفحة في الجلسة هي رئيسية الصلاة بلا # وآخر قسم مسجّل هو الطهارة
-// الإضافتان الثانيتان (فتح آخر قسم وزر الإضافة في صفحات الحلقات) في التجربة فقط حتى يوجد الملف v2-live
-const V2 = MODE === 'trial' || fs.existsSync(path.join(__dirname, 'v2-live'));
-const LASTSEC = !V2 ? '' : `<script>(function(){try{var B='${BASE}',K='arihna${T}:tsec',S='arihna${T}:tlaunch',p=location.pathname,` +
-  `sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,sec=p.indexOf(B+'tahara/')===0?'tahara':'salah',` +
-  `first=!sessionStorage.getItem(S);sessionStorage.setItem(S,'1');` +
-  `if(sa&&first&&sec==='salah'&&(p===B||p===B+'index.html')&&!location.hash&&localStorage.getItem(K)==='"tahara"'){location.replace(B+'tahara/');return}` +
-  `localStorage.setItem(K,JSON.stringify(sec))}catch(e){}})();</script>`;
 
 // ===== القائمة الدائمة في موضع «كيف تستفيد منها» =====
 const IPLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';
@@ -84,7 +105,10 @@ const walk = d => fs.readdirSync(d, { withFileTypes: true }).forEach(x => {
   let h = clean(fs.readFileSync(f, 'utf8'), isMother ? (f === path.join(OUT, 'index.html') ? 'salah' : 'tahara') : null);
   const rel = path.relative(path.dirname(f), OUT).split(path.sep).join('/');
   const r = rel ? rel + '/' : '';
-  const head = `<!--tathbit--><link rel="manifest" href="${r}manifest.webmanifest"><link rel="icon" type="image/png" href="${r}tathbit/icon-192.png"><link rel="apple-touch-icon" href="${r}tathbit/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="أرحنا بها"><meta name="theme-color" content="#F7EEDF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1E1712" media="(prefers-color-scheme: dark)"><link rel="stylesheet" href="${r}tathbit/tathbit.css?v=${V}">${LASTSEC}<!--/tathbit-->\n`;
+  const isT = V2 && path.relative(path.join(OUT, 'tahara'), f).split(path.sep)[0] !== '..';
+  const head = isT
+    ? `<!--tathbit--><link rel="manifest" href="${r}tahara/manifest.webmanifest"><link rel="icon" type="image/png" href="${r}tathbit/tahara/icon-192.png"><link rel="apple-touch-icon" href="${r}tathbit/tahara/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="مفتاح الصلاة"><meta name="theme-color" content="#EEF7FD" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#121B22" media="(prefers-color-scheme: dark)"><link rel="stylesheet" href="${r}tathbit/tathbit.css?v=${V}"><!--/tathbit-->\n`
+    : `<!--tathbit--><link rel="manifest" href="${r}manifest.webmanifest"><link rel="icon" type="image/png" href="${r}tathbit/icon-192.png"><link rel="apple-touch-icon" href="${r}tathbit/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="أرحنا بها"><meta name="theme-color" content="#F7EEDF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1E1712" media="(prefers-color-scheme: dark)"><link rel="stylesheet" href="${r}tathbit/tathbit.css?v=${V}"><!--/tathbit-->\n`;
   if (h.split('</head>').length !== 2 || h.split('</body>').length !== 2) throw new Error('head/body: ' + f);
   h = h.replace('</head>', () => head + '</head>');
   h = h.replace('</body>', () => `<!--tathbit--><script src="${r}tathbit/tathbit.js?v=${V}" defer></script><!--/tathbit-->\n</body>`);
