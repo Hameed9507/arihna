@@ -158,7 +158,7 @@
   function dropCards() { cards.forEach(hideCard); cards = []; }
   function refresh() { cards.forEach(function (c) { if (c._b1) c._b1.textContent = primaryLabel(); }); }
   function act(btn) {
-    if (deferred) {
+    if (deferred && !FD) {
       var e = deferred; deferred = null;
       try {
         e.prompt();
@@ -308,7 +308,7 @@
 
   /* ===== «كيف تستفيد» واختيار الإضافة الدائم في القائمة ===== */
   function howSheet() {
-    var sh = sheet(C.howTitle, '<div class="tb-vid">' + (C.video ? '<video controls playsinline preload="metadata" src="' + C.video + '"></video>' : '<span>' + IC.play + 'مقطع الشرح يُضاف هنا</span>') + '</div><h4 class="tb-rh">اقرأ الخطوات</h4><ol class="tb-steps tb-how">' +
+    var sh = sheet(C.howTitle, '<div class="tb-vid' + (C.video ? '' : ' tb-none') + '">' + (C.video ? '<video controls playsinline preload="metadata" src="' + C.video + '"></video>' : '<span>' + IC.play + 'مقطع الشرح يُضاف هنا</span>') + '</div><h4 class="tb-rh">اقرأ الخطوات</h4><ol class="tb-steps tb-how">' +
       C.how.map(function (x, i) { return '<li class="tb-st"><span class="tb-n">' + '١٢٣٤٥٦٧٨٩'[i] + '</span><div class="tb-sx"><b class="tb-stt">' + x[0] + '</b><span>' + x[1] + '</span></div></li>'; }).join('') + '</ol>');
     return sh;
   }

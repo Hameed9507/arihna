@@ -43,7 +43,7 @@ const CFG = {
   ],
   art: { kind: 'door', door: '#C9822B', doorBg: '#F7EEDF', dot: '#C9822B', ring: '#C9822B', screen: '#F7EEDF',
     tiles: ['#D8DEE7', '#E3D9CC', '#D3DCE4', '#E2D8E3', '#D9E3D6', '#E7E0D2'], mini: MINI },
-  homeAfter: '#prog'
+  homeAfter: '#prog', quizBox: '#qbody'
 };
 const CFGJS = 'window.TCFG=' + JSON.stringify(CFG) +
   ";TCFG.quizSpot=function(b){var r=b.querySelector('.qres');return r?[r,null]:null};\n";

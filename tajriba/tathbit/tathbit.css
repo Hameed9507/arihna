@@ -75,6 +75,7 @@
 .tb-rs .tb-in{display:block;width:100%;box-sizing:border-box;margin:0 0 12px;padding:10px 12px;border:1.5px solid var(--tbl);border-radius:14px;background:var(--tbb);color:var(--tbi);font:15px/1.5 ui-monospace,Menlo,monospace;resize:vertical}
 .tb-err{margin:10px 0 0;color:#B0322A;font-weight:700;font-size:15.5px}
 .tb-vid{aspect-ratio:9/16;max-height:52vh;margin:0 auto 14px;border-radius:16px;background:var(--tbb);display:grid;place-items:center;overflow:hidden;max-width:300px}
+.tb-vid.tb-none{aspect-ratio:auto;height:130px;max-width:none}
 .tb-vid video{width:100%;height:100%;object-fit:contain;background:#000}
 .tb-vid span{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--tbs);font-weight:700;font-size:15.5px}
 .tb-vid span svg{width:44px;height:44px;color:var(--tba)}
@@ -99,6 +100,7 @@
 /* سطر المعلّمين */
 .tteach{margin:14px auto 2px;max-width:380px;text-align:center;font-size:16px;line-height:1.7;color:var(--tbs)}
 .tteach::before{content:"";display:block;width:120px;height:1px;margin:0 auto 10px;background:var(--tbl)}
+@media(min-width:701px){.tteach{text-align:start;margin:14px 0 2px}.tteach::before{margin:0 0 10px}}
 .tteach b{display:block;color:var(--tbi);font-size:16.5px}
 .tteach span{display:block}
 @media print{.tb-card,.tb-ov,.tteach,.tmenu{display:none!important}}
