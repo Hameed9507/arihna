@@ -1,11 +1,11 @@
 // ===== إضافات النقاط ٤ و٥ و٦ (src/ziyada) =====
 // يُدرج المولّد هذا داخل سكربت الصفحة نفسه فيستعمل دوالها (doShare وrenderQ وshowMisses…) دون تغييرها.
-const ZSH='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.7l6.8-4M8.6 13.3l6.8 4" stroke="currentColor" stroke-width="2"/></svg>';
+function ZSH(){return '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3" fill="currentColor"/><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="19" r="3" fill="currentColor"/><path d="M8.6 10.7l6.8-4M8.6 13.3l6.8 4" stroke="currentColor" stroke-width="2"/></svg>'}
 const zQW=n=>n===1?'سؤال واحد':n===2?'سؤالان':n<=10?AD(n)+' أسئلة':AD(n)+' سؤالًا';
 // ٤ شارك هذه المسألة: النص المعتمد كما هو ثم رابط الحلقة إلى موضع البند
 const zMsg=(e,t,key)=>'من حلقة «'+e.title+'» في سلسلة «أرِحنا بها»:\n\n'+t+'\n\nالتفصيل ومصدره في الحلقة:\n'+epUrl(e)+'#'+key;
 function zRev(e){
- const add=(li,t,key)=>{if(!li||!t||li.querySelector('.zsh'))return;const b=document.createElement('button');b.type='button';b.className='zsh';b.setAttribute('aria-label','شارك هذه المسألة');b.innerHTML=ZSH;
+ const add=(li,t,key)=>{if(!li||!t||li.querySelector('.zsh'))return;const b=document.createElement('button');b.type='button';b.className='zsh';b.setAttribute('aria-label','شارك هذه المسألة');b.innerHTML=ZSH();
   b.addEventListener('click',ev=>{ev.stopPropagation();doShare(zMsg(e,t,key));GC('musharaka/'+e.id+'/'+key,'مشاركة مسألة: '+e.title);});li.appendChild(b);};
  $('rvbody').querySelectorAll('.rvlist>li').forEach((li,i)=>add(li,e.items[i],'b'+(i+1)));
  $('rvbody').querySelectorAll('.rvnotes li').forEach((li,i)=>add(li,(e.notes||[])[i],'t'+(i+1)));

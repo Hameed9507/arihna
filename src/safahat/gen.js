@@ -7,7 +7,7 @@ const ROOT = path.resolve(__dirname, '../..');
 const MODE = process.argv[2] === 'live' ? 'live' : 'trial';
 const SITE = 'https://hameed9507.github.io/arihna/';
 
-const ORDW = ['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة','التاسعة','العاشرة','الحادية عشرة','الثانية عشرة','الثالثة عشرة','الرابعة عشرة','الخامسة عشرة','السادسة عشرة','السابعة عشرة','الثامنة عشرة','التاسعة عشرة','العشرون','الحادية والعشرون','الثانية والعشرون','الثالثة والعشرون','الرابعة والعشرون','الخامسة والعشرون'];
+const ORDW = ['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة','التاسعة','العاشرة','الحادية عشرة','الثانية عشرة','الثالثة عشرة','الرابعة عشرة','الخامسة عشرة','السادسة عشرة','السابعة عشرة','الثامنة عشرة','التاسعة عشرة','العشرون','الحادية والعشرون','الثانية والعشرون','الثالثة والعشرون','الرابعة والعشرون','الخامسة والعشرون','السادسة والعشرون'];
 const AD = s => String(s).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const KEEP = ['رضي الله عنهما','رضي الله عنها','رضي الله عنه','رسول الله','الشيخ ابن باز','اللجنة الدائمة','ذي الحجة','صلاة الكسوف','صلاة العيد','صلاة الجمعة'];
@@ -44,6 +44,9 @@ function must(html, a, b) {
 
 const CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const GRID = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>';
+// رقم الفتوى رابط كامل يفتحها في موقع الشيخ (links في EPS)، وبطاقة الدعاء (dua في EPS)
+const fx = (h, e) => e.links ? h.replace(/[٠-٩]{4,5}/g, d => { const u = e.links[d.replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c))]; return u ? `<a class="fx" href="${u}" target="_blank" rel="noopener">${d}</a>` : d; }) : h;
+const COPY = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2.5"/><path d="M16 8V5.5A2.5 2.5 0 0 0 13.5 3h-7A2.5 2.5 0 0 0 4 5.5v9A2.5 2.5 0 0 0 6.5 17H8"/></svg>';
 const AR_R = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const AR_L = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -135,6 +138,7 @@ footer{padding-top:14px;padding-bottom:22px}
 .pfold ol{list-style:none;margin:0;padding:0 16px 12px;counter-reset:p}
 .pfold li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line);font:700 15.5px/1.6 Tajawal;text-wrap:pretty}
 .pfold li b{color:var(--accent);font-weight:900;min-width:1.6em;flex:none}
+.info .duac,.eshare+.duac{margin-top:22px}
 .pfold:focus-within summary,.pfold summary:focus-visible{outline:none}
 .ppre{margin:0 16px 8px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--accent) 7%,var(--card));font:700 15px/1.7 Tajawal;text-wrap:pretty}
 .pstrip .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:2px 12px 14px}
@@ -260,7 +264,9 @@ const NBP = ['تكبيرة الإحرام','تكبيرات الانتقال','س
 const nbp = t => NBP.reduce((x, k) => x.split(k).join(k.replace(/ /g, '\u00A0')), String(t));
 const sawn = t => saw(nbp(t));
 // لون داكن مقروء من لون الحلقة (تباين ٤٫٦ على الأقل مع الأبيض)، للنص الملون وللطباعة
+const HEX = c => (String(c).match(/#[0-9a-fA-F]{6}/) || [c])[0]; // لون النهار من light-dark(نهار،ليل)
 const DARK = (hex, T = 4.6) => {
+  hex = HEX(hex);
   const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
   const L = a => { const l = a.map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * l[0] + .7152 * l[1] + .0722 * l[2]; };
   let k = 1, d = c;
@@ -351,12 +357,13 @@ document.querySelectorAll('[data-drw]').forEach(function(b){b.addEventListener('
     h = must(h, '<div class="credit">إعداد: حميد بن علي هزازي</div>', '<div class="credit">إعداد: حميد بن علي هزازي</div>' + ORN);
 
     // ===== ما في هذه الحلقة (مطوية) وزر تصفح الحلقات =====
-    const items = (e.items || []).map((x, k) => `<li><b>${AD(k + 1)}</b><span>${saw(x)}</span></li>`).join('');
+    const items = (e.items || []).map((x, k) => `<li><b>${AD(k + 1)}</b><span>${fx(saw(x), e)}</span></li>`).join('');
     // شريط صور اختياري (e.strip) مطوي حتى يُضغط، و| في العنوان أو السطر فاصل سطر بالمعنى
     const br = x => String(x).split('|').map(saw).join('<br>');
     const strip = e.strip && e.strip.items && e.strip.items.length ? `   <details class="pfold pstrip"><summary><i></i>${saw(e.strip.title)}${CHEV}</summary><div class="sgrid">${e.strip.items.map((x, k) => `<figure class="scard"><img src="${assetPrefix}${x.img}" alt="${esc(x.t.replace(/\|/g, ' ') + ': ' + x.d.replace(/\|/g, ' '))}" width="600" height="600" loading="lazy" decoding="async"><figcaption><b><span>${AD(k + 1)}</span><em>${br(x.t)}</em></b><small>${br(x.d)}</small></figcaption></figure>`).join('')}</div></details>
 ` : '';
-    const fold = strip + `   <details class="pfold"><summary><i></i>ما في هذه الحلقة${e.count ? ` <small>(${esc(e.count)})</small>` : ''}${CHEV}</summary>${e.pre ? `<p class="ppre">${saw(e.pre)}</p>` : ''}<ol>${items}</ol></details>
+    const dua = e.dua ? `   <div class="duac"><h3>${esc(e.dua.title)}</h3>${e.dua.lines.map(l => `<p>${esc(l)}</p>`).join('')}<small>${esc(e.dua.src)}</small><button class="duab" type="button" data-dua>${COPY}<span>نسخ الدعاء</span></button><em>${saw(e.dua.hint)}</em></div>\n` : '';
+    const fold = dua + strip + `   <details class="pfold"><summary><i></i>ما في هذه الحلقة${e.count ? ` <small>(${esc(e.count)})</small>` : ''}${CHEV}</summary>${e.pre ? `<p class="ppre">${saw(e.pre)}</p>` : ''}<ol>${items}</ol></details>
 ` + '<!--ziyada-->\n' + farqHtml(e.id, si) + relHtml(e.id, si) + '<!--/ziyada-->\n' + `   <button class="pbrowse" type="button" data-drw aria-controls="drw">${GRID}${S.browse}</button>
 `;
     const k1 = h.indexOf('   <div class="eshare">'); if (k1 < 0) throw new Error('eshare');
@@ -388,7 +395,7 @@ document.querySelectorAll('[data-drw]').forEach(function(b){b.addEventListener('
     }
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'index.html'), secsFix(h));
-    manifest.push({ id: e.id, n: e.n, title: t, ask: e.ask || '', askLines: e.askLines || null, askHl: !!e.askHl, accent: e.accent, poster: path.join(ROOT, S.sub, e.poster.split('?')[0]), out: path.join(dir, 'og.jpg'), section: S.sub ? 'tahara' : 'salah' });
+    manifest.push({ id: e.id, n: e.n, title: t, ask: e.ask || '', askLines: e.askLines || null, askHl: !!e.askHl, accent: HEX(e.accent), poster: path.join(ROOT, S.sub, e.poster.split('?')[0]), out: path.join(dir, 'og.jpg'), section: S.sub ? 'tahara' : 'salah' });
     built++;
   });
   fs.writeFileSync(path.join(__dirname, 'manifest-' + (S.sub ? 'tahara' : 'salah') + '.json'), JSON.stringify(manifest, null, 1));
