@@ -31,7 +31,7 @@ ${e.src ? `<p class="src">${esc(AD(e.src))}</p>` : ''}</div>
 <footer class="ft">إعداد: حميد بن علي هزازي · ${site}</footer></section>`;
   const key = `<section class="sheet key">${head('نموذج الإجابة للمعلم')}
 <div class="kk" aria-label="مفتاح الإجابات">${qs.map(({ ord }, k) => `<span><i>${AD(k + 1)}</i><b>${LET[ord.indexOf(0)]}</b></span>`).join('')}</div>
-<ol class="ky">${qs.map(({ q, ord }, k) => `<li><b class="n">${AD(k + 1)}</b><div><p class="kq">${T(q.q)}</p><p class="ka"><span class="l">${LET[ord.indexOf(0)]}</span>${T(q.o[0])}</p>${q.x ? `<p class="kx">${T(q.x)}</p>` : ''}</div></li>`).join('')}</ol>
+<ol class="ky">${qs.map(({ q, ord }, k) => `<li><b class="n">${AD(k + 1)}</b><div><p class="kq">${T(q.q)}</p><p class="ka"><span class="l">${LET[ord.indexOf(0)]}</span>${T(q.o[0])}</p>${q.x ? `<p class="kx">${T(q.x).replace(/&lt;br&gt;/g, '<br>')}</p>` : ''}</div></li>`).join('')}</ol>
 <footer class="ft">إعداد: حميد بن علي هزازي · ${site}</footer></section>`;
   const PR = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>';
   const pageTitle = esc(e.title + ' · أرِحنا بها');

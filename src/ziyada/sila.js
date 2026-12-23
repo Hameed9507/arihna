@@ -34,4 +34,5 @@ module.exports = {
   'mash-khuffayn': ['furud-wudu', 'nawaqid-wudu'],
   'ghusl': ['furud-wudu', 'nawaqid-wudu'],
   'hayd-nifas': ['ghusl', 'nawaqid-wudu'],
+  'tayammum': ['ghusl', 'nawaqid-wudu'],
 };
