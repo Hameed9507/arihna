@@ -1,11 +1,11 @@
 // يضيف ميزة «أضف الموقع إلى جوالك» إلى صفحات أرحنا بها
-// node src/tathbit/apply.js trial  ← في tajriba/ فقط (يُشغَّل من src/tathbit/trial.py بعد gen.js)
+// node src/tathbit/apply.js trial  ← في tajriba-jadid/ فقط (يُشغَّل من src/tathbit/trial.py بعد gen.js)
 // node src/tathbit/apply.js live   ← في الموقع المنشور بعد «انشر» (بعد gen.js live)
 const fs = require('fs'), path = require('path'), clean = require('./unapply.js');
 const ROOT = path.resolve(__dirname, '../..');
 const MODE = process.argv[2] === 'live' ? 'live' : 'trial';
-const OUT = MODE === 'trial' ? path.join(ROOT, 'tajriba') : ROOT;
-const BASE = MODE === 'trial' ? '/arihna/tajriba/' : '/arihna/';
+const OUT = MODE === 'trial' ? path.join(ROOT, 'tajriba-jadid') : ROOT;
+const BASE = MODE === 'trial' ? '/arihna/tajriba-jadid/' : '/arihna/';
 const T = MODE === 'trial' ? '-t' : '';
 const V = require('crypto').createHash('md5').update(fs.readFileSync(path.join(__dirname, 'client.js')) + fs.readFileSync(path.join(__dirname, 'style.css'))).digest('hex').slice(0, 8);
 

@@ -226,7 +226,7 @@
     var msg = 'من حلقة «' + e.t + '» في سلسلة «أرِحنا بها»:\n\n' + t + '\n\nالتفصيل ومصدره في الحلقة:\n' + BASE + e.u + '#' + (isN ? 't' : 'b') + (i + 1);
     if (navigator.share) navigator.share({ text: msg }).catch(function () {});
     else window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
-    try { if (location.protocol !== 'file:' && !/\/tajriba\//.test(location.pathname) && window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'musharaka/' + id + '/' + (isN ? 't' : 'b') + (i + 1), title: 'مشاركة مسألة: ' + e.t, event: true }); } catch (_) {}
+    try { if (location.protocol !== 'file:' && !/\/tajriba(-jadid)?\//.test(location.pathname) && window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'musharaka/' + id + '/' + (isN ? 't' : 'b') + (i + 1), title: 'مشاركة مسألة: ' + e.t, event: true }); } catch (_) {}
   }
   out.addEventListener('click', function (ev) {
     var sh = ev.target.closest('[data-sh]');

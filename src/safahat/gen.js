@@ -1,5 +1,5 @@
 // يولّد صفحة مستقلة لكل حلقة جاهزة من الصفحة الأم نفسها (index.html أو tahara/index.html)
-// الاستعمال: node src/safahat/gen.js trial   ← يبني في tajriba/
+// الاستعمال: node src/safahat/gen.js trial   ← يبني في tajriba-jadid/
 //            node src/safahat/gen.js live    ← يبني في جذر الموقع (بعد «انشر»)
 // لا يغيّر الصفحتين الأم، ويأخذ البيانات (EPS وQUIZ) منهما فلا يتكرر نص معتمد في مكان آخر.
 const fs = require('fs'), path = require('path');
@@ -195,7 +195,7 @@ const ORN = '<svg class="orn" viewBox="0 0 320 40" aria-hidden="true"><defs><lin
 const LENS = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>';
 const SXBTN = `<button class="sxo" type="button" data-sx aria-expanded="false" aria-controls="sx" aria-label="ابحث عن حكم"><i>${LENS}</i>ابحث</button>`;
 const SXCSS = fs.readFileSync(path.join(ROOT, 'src/bahth/style.css'), 'utf8');
-const OUTROOT = MODE === 'trial' ? path.join(ROOT, 'tajriba') : ROOT;
+const OUTROOT = MODE === 'trial' ? path.join(ROOT, 'tajriba-jadid') : ROOT;
 const SXV = (function buildSearch() {
   const E = [];
   SECTIONS.forEach((S, si) => {
@@ -294,8 +294,8 @@ for (const [si, S] of SECTIONS.entries()) {
   const html = unB(unT(fs.readFileSync(path.join(ROOT, S.src), 'utf8'), S.sub ? 'tahara' : 'salah'));
   const EPS = grab(html, 'EPS'), QZ = grab(html, 'QUIZ');
   const ready = EPS.filter(e => e.ready);
-  const outBase = MODE === 'trial' ? path.join(ROOT, 'tajriba', S.sub) : path.join(ROOT, S.sub);
-  const pageUrlBase = (MODE === 'trial' ? SITE + 'tajriba/' : SITE) + S.sub;
+  const outBase = MODE === 'trial' ? path.join(ROOT, 'tajriba-jadid', S.sub) : path.join(ROOT, S.sub);
+  const pageUrlBase = (MODE === 'trial' ? SITE + 'tajriba-jadid/' : SITE) + S.sub;
   const liveUrlBase = SITE + S.sub;
   // مسار الملفات من مجلد الحلقة إلى مجلد المقاطع الأصلي
   const assetPrefix = MODE === 'trial' ? (S.sub ? '../../../tahara/' : '../../') : '../';
@@ -423,7 +423,7 @@ if (MODE === 'trial') {
     const t = fs.readFileSync(f, 'utf8'), u = t.replace(/'(arihna|tahara):/g, "'$1-t:");
     if (u !== t) fs.writeFileSync(f, u);
   });
-  walk(path.join(ROOT, 'tajriba'));
+  walk(path.join(ROOT, 'tajriba-jadid'));
 }
 console.log('pages:', built, 'mode:', MODE);
 // ===== إعادة ميزة «أضف الموقع إلى جوالك» على الصفحات المبنية =====

@@ -10,7 +10,7 @@
   var st = ld();
   var standalone = false;
   try { standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) {}
-  var trial = /\/tajriba\//.test(location.pathname);
+  var trial = /\/tajriba(-jadid)?\//.test(location.pathname);
   function gc(p, t) {
     if (trial || location.protocol === 'file:') { try { console.log('[tathbit]', p, t); } catch (e) {} return; }
     var go = function () { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: C.gc + '/' + p, title: t, event: true }); } catch (e) {} };

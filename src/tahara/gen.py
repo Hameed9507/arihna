@@ -1,5 +1,5 @@
 # يبني صفحة «مفتاح الصلاة: أحكام الطهارة» من صفحة السلسلة نفسها، ويضيف مدخلها في صفحة الصلاة
-# python3 gen.py trial   -> tajriba/index.html و tajriba/tahara/index.html (الوسائط من /arihna/ و /arihna/tahara/)
+# python3 gen.py trial   -> tajriba-jadid/index.html و tajriba-jadid/tahara/index.html (الوسائط من /arihna/ و /arihna/tahara/)
 # python3 gen.py publish -> index.html (المدخل) و tahara/index.html
 import re, sys, os
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -186,9 +186,9 @@ def assets(t, pre):
         t = t.replace(k + 'ep', k + pre + 'ep')
     return t
 if mode == 'trial':
-    os.makedirs(os.path.join(ROOT, 'tajriba', 'tahara'), exist_ok=True)
-    open(os.path.join(ROOT, 'tajriba', 'index.html'), 'w', encoding='utf8').write(assets(main_page('tahara/', NOINDEX), '../'))
-    open(os.path.join(ROOT, 'tajriba', 'tahara', 'index.html'), 'w', encoding='utf8').write(assets(tahara_page('../', NOINDEX), '../../tahara/'))
+    os.makedirs(os.path.join(ROOT, 'tajriba-jadid', 'tahara'), exist_ok=True)
+    open(os.path.join(ROOT, 'tajriba-jadid', 'index.html'), 'w', encoding='utf8').write(assets(main_page('tahara/', NOINDEX), '../'))
+    open(os.path.join(ROOT, 'tajriba-jadid', 'tahara', 'index.html'), 'w', encoding='utf8').write(assets(tahara_page('../', NOINDEX), '../../tahara/'))
 else:
     open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf8').write(main_page('tahara/'))
     open(os.path.join(ROOT, 'tahara', 'index.html'), 'w', encoding='utf8').write(tahara_page('../'))
