@@ -6,7 +6,7 @@ from playwright.async_api import async_playwright
 HERE = pathlib.Path(__file__).parent
 FONTS = pathlib.Path(sys.argv[1]).resolve()
 ONLY = sys.argv[2] if len(sys.argv) > 2 else None
-ORDW = ['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة','التاسعة','العاشرة','الحادية عشرة','الثانية عشرة','الثالثة عشرة','الرابعة عشرة','الخامسة عشرة','السادسة عشرة','السابعة عشرة','الثامنة عشرة','التاسعة عشرة','العشرون','الحادية والعشرون','الثانية والعشرون','الثالثة والعشرون','الرابعة والعشرون','الخامسة والعشرون','السادسة والعشرون']
+ORDW = ['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة','التاسعة','العاشرة','الحادية عشرة','الثانية عشرة','الثالثة عشرة','الرابعة عشرة','الخامسة عشرة','السادسة عشرة','السابعة عشرة','الثامنة عشرة','التاسعة عشرة','العشرون','الحادية والعشرون','الثانية والعشرون','الثالثة والعشرون','الرابعة والعشرون','الخامسة والعشرون','السادسة والعشرون','السابعة والعشرون']
 
 KEEP=['رضي الله عنهما','رضي الله عنها','رضي الله عنه','رسول الله','الشيخ ابن باز','صلاة الكسوف','صلاة العيد','صلاة الجمعة']
 GLUE=r'(?:(?<=[\s\u00A0])|^)(لا|في|إلى|على|عن|من|حتى|أن|أو|ثم|قبل|بعد|حين|عند|التي|الذين|ولا|ولو|وفي|وإلى|ومن|وعلى|وأن|وحتى|إن|وإن|فإن|إذا|وإذا|مع|أي|كما|أما|وأما|يوم|قال|غير|فما|فهل|فكم|فماذا|هل|ما|كم|أم|أنك|بأنه|مثل|صلاة|يبدو) '
@@ -27,6 +27,8 @@ def lines(L, last_hl=False):
     return lines0(L)
 def lines0(L): L=[re.sub(r'\{\{(.+?)\}\}',r'\1',x) for x in L]; return '<br>'.join(('<span class="kw">'+html.escape(x)+'</span>') if i==0 and re.fullmatch(r'«[^»]+»',x) else '<span style="white-space:nowrap">'+html.escape(x).replace('ﷺ','<span class="saw">ﷺ</span>')+'</span>' for i,x in enumerate(L))
 
+# زر التشغيل يبتعد عن الرسم إن كان يغطيه (الحلقة ٢٦: كان يغطي المصحف)
+PLAY={'tilawa':'<style>.play{left:16px!important;bottom:16px!important;width:62px!important;height:62px!important;margin:0!important}.play svg{width:28px}</style>'}
 def page(m):
     sub = 'مفتاح الصلاة · أحكام الطهارة' if m['section'] == 'tahara' else 'سلسلة في أحكام الصلاة'
     f = FONTS.as_uri()
@@ -51,7 +53,7 @@ h1{{font:700 100px/1.3 Amiri,serif;color:var(--a);margin:0 0 8px;white-space:now
 .pos{{position:absolute;left:92px;top:62px;width:300px;height:500px;border-radius:26px;overflow:hidden;border:7px solid var(--a);box-shadow:0 22px 40px rgba(60,30,10,.28);transform:rotate(-3deg);background:#000}}
 .pos img{{width:100%;height:100%;object-fit:cover;object-position:top;display:block}}
 .play{{position:absolute;left:50%;bottom:34px;width:84px;height:84px;margin-left:-42px;border-radius:50%;background:var(--a);opacity:.93;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.25)}}
-</style></head><body>
+</style>{PLAY.get(m['id'],'')}</head><body>
 <div class="txt"><div class="ser">أرِحنا بها <small>{sub}</small></div>
 <div class="no">الحلقة {ORDW[m['n']-1]}</div><h1 id="t">{e(m['title'])}</h1>
 <div class="ask" id="q">{lines(m['askLines'], m.get('askHl')) if m.get('askLines') else kw(e(glue(m['ask'])).replace('ﷺ','<span class="saw">ﷺ</span>'))}</div></div>

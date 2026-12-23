@@ -26,6 +26,7 @@ module.exports = {
   'duha':     ['rawatib', 'qiyam'],
   'usra':     ['imam'],
   'istikhara': ['duha', 'nahy'],
+  'tilawa':   ['sahw', 'sifa'],
   // مفتاح الصلاة: أحكام الطهارة
   'shurut-wudu': ['furud-wudu', 'shurut'],
   'furud-wudu':  ['sifat-wudu', 'shurut-wudu'],
