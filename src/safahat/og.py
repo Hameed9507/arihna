@@ -28,7 +28,7 @@ def lines(L, last_hl=False):
 def lines0(L): L=[re.sub(r'\{\{(.+?)\}\}',r'\1',x) for x in L]; return '<br>'.join(('<span class="kw">'+html.escape(x)+'</span>') if i==0 and re.fullmatch(r'«[^»]+»',x) else '<span style="white-space:nowrap">'+html.escape(x).replace('ﷺ','<span class="saw">ﷺ</span>')+'</span>' for i,x in enumerate(L))
 
 # زر التشغيل يبتعد عن الرسم إن كان يغطيه (الحلقة ٢٦: كان يغطي المصحف)
-PLAY={'tilawa':'<style>.play{left:16px!important;bottom:16px!important;width:62px!important;height:62px!important;margin:0!important}.play svg{width:28px}</style>'}
+PLAY={'tilawa':'<style>.play{left:16px!important;bottom:16px!important;width:62px!important;height:62px!important;margin:0!important}.play svg{width:28px}</style>','tarawih':'<style>.play{left:12px!important;bottom:14px!important;width:52px!important;height:52px!important;margin:0!important}.play svg{width:24px}</style>'}
 def page(m):
     sub = 'مفتاح الصلاة · أحكام الطهارة' if m['section'] == 'tahara' else 'سلسلة في أحكام الصلاة'
     f = FONTS.as_uri()
