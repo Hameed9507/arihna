@@ -244,6 +244,10 @@ const TWN = {3:'ثلاث',4:'أربع',5:'خمس',6:'ست',7:'سبع',8:'ثما�
 const tahLine = n => n === 1 ? 'حلقة واحدة من عشر' : n === 2 ? 'حلقتان من عشر' : (TWN[n] || AD(n)) + ' حلقات من عشر';
 const secsFix = h => h.replace(/(<b>أحكام الصلاة<\/b><small>)[^<]*(<\/small>)/g, (m, a, b) => a + AWORD(COUNTS[0]) + b)
   .replace(/(<b>أحكام الطهارة<\/b><small>)[^<]*(<\/small>)/g, (m, a, b) => a + tahLine(COUNTS[1]) + b);
+// ===== صفحة «معاني ما تقوله في صلاتك» (src/maani): رابط صغير في صفحة صفة الصلاة وبطاقة في الرئيسية =====
+const MAANI = MODE === 'trial' || fs.existsSync(path.join(ROOT, 'maani', 'index.html'));
+const MAANILINK = `   <a class="mnl" href="../maani/"><img src="../maani/icon.svg" alt="" width="46" height="46"><span><b>معاني ما تقوله في صلاتك</b><small>كلمات تقولها كل يوم فهل تعرف معناها؟</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a><style>.mnl{display:flex;align-items:center;gap:12px;width:min(100%,460px);box-sizing:border-box;margin:16px auto 0;padding:9px 12px;border-radius:18px;background:#FFFDF6;box-shadow:0 0 0 1.5px #E2AE45;color:#053F4B;text-decoration:none;text-align:right}.mnl img{flex:none;border-radius:11px}.mnl span{flex:1;min-width:0}.mnl b{display:block;font:700 22px/1.5 Amiri,serif;white-space:nowrap}.mnl small{display:block;font:700 14.5px/1.5 Tajawal;color:#476063;white-space:nowrap}.mnl>svg{flex:none;width:20px;height:20px}.mnl:focus-visible{outline:3px solid #B9741A;outline-offset:3px}@media(max-width:350px){.mnl b{font-size:19px}.mnl small{font-size:13px}.mnl{gap:9px;padding:8px 10px}}</style>
+`;
 const SILA = require(path.join(ROOT, 'src/ziyada/sila.js'));
 const ALL = {};
 SECTIONS.forEach((S, si) => grab(unB(fs.readFileSync(path.join(ROOT, S.src), 'utf8')), 'EPS').forEach(e => { ALL[e.id] = { e, si }; }));
@@ -364,7 +368,7 @@ document.querySelectorAll('[data-drw]').forEach(function(b){b.addEventListener('
 ` : '';
     const dua = e.dua ? `   <div class="duac"><h3>${esc(e.dua.title)}</h3>${e.dua.lines.map(l => `<p>${esc(l)}</p>`).join('')}<small>${esc(e.dua.src)}</small><button class="duab" type="button" data-dua>${COPY}<span>نسخ الدعاء</span></button><em>${saw(e.dua.hint)}</em></div>\n` : '';
     const fold = dua + strip + `   <details class="pfold"><summary><i></i>ما في هذه الحلقة${e.count ? ` <small>(${esc(e.count)})</small>` : ''}${CHEV}</summary>${e.pre ? `<p class="ppre">${saw(e.pre)}</p>` : ''}<ol>${items}</ol></details>
-` + '<!--ziyada-->\n' + farqHtml(e.id, si) + relHtml(e.id, si) + '<!--/ziyada-->\n' + `   <button class="pbrowse" type="button" data-drw aria-controls="drw">${GRID}${S.browse}</button>
+` + '<!--ziyada-->\n' + farqHtml(e.id, si) + (e.id === 'sifa' && MAANI ? MAANILINK : '') + relHtml(e.id, si) + '<!--/ziyada-->\n' + `   <button class="pbrowse" type="button" data-drw aria-controls="drw">${GRID}${S.browse}</button>
 `;
     const k1 = h.indexOf('   <div class="eshare">'); if (k1 < 0) throw new Error('eshare');
     const k2 = h.indexOf('\n', k1) + 1;
@@ -428,3 +432,4 @@ if (MODE === 'trial') {
 console.log('pages:', built, 'mode:', MODE);
 // ===== إعادة ميزة «أضف الموقع إلى جوالك» على الصفحات المبنية =====
 if (fs.existsSync(path.join(ROOT, 'src/tathbit/apply.js'))) require('child_process').execFileSync(process.execPath, [path.join(ROOT, 'src/tathbit/apply.js'), MODE], { stdio: 'inherit' });
+if (MAANI) require('child_process').execFileSync(process.execPath, [path.join(ROOT, 'src/maani/apply.js'), MODE], { stdio: 'inherit' });

@@ -1,0 +1,21 @@
+.mn{--deep:#053F4B;--deep2:#0C5C66;--gold:#FFD77A;--line:#E2AE45;--sky1:#DDF0E9;--sky2:#FFF3D3;position:relative;display:block;width:min(100%,460px);margin:22px auto 0;border-radius:28px;overflow:hidden;text-decoration:none;text-align:center;background:#FFFDF6;box-shadow:0 0 0 2px var(--line),0 10px 24px rgba(60,40,10,.14);-webkit-tap-highlight-color:transparent}
+.mn .hd{display:flex;flex-direction:column;align-items:center;gap:5px;padding:13px 12px 12px;background:linear-gradient(var(--deep2),var(--deep));text-align:center}
+.mn .ic{flex:none;width:70px;height:70px;border-radius:17.500px;box-shadow:0 0 0 2px rgba(255,215,122,.75)}
+.mn .ic svg{width:100%;height:100%;display:block}
+.mn .tx{display:block}
+.mn h2{margin:0;font:700 34px/1.48 Amiri,serif;color:#fff;white-space:nowrap}
+.mn h2 span{color:var(--gold)}
+.mn .nw{position:absolute;left:0;bottom:12px;background:var(--gold);color:#3F2600;font:700 15px/1.5 'Noto Naskh Arabic';padding:2px 14px 4px;border-radius:99px}
+.mn .q{display:block;white-space:nowrap;font:700 19.26px/1.6 'Noto Naskh Arabic';color:#E9F5F1}
+.mn .bd{position:relative;background:linear-gradient(var(--sky1),var(--sky2))}
+.mn .say{position:relative;height:122px;z-index:1}
+.mn .say>span{position:absolute;inset:7px 8px auto;opacity:0}
+.mn .say b{display:block;font:700 32px/1.6 Amiri,serif;color:var(--deep);white-space:nowrap}
+.mn .say i{display:block;margin-top:3px;font:700 19.500px/1.65 'Noto Naskh Arabic';color:#24373A}
+.mn canvas{display:block;width:100%;height:168px;margin-top:-38px}
+.mn .go{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px 12px 12px;height:52px;border-radius:99px;background:var(--deep);color:#fff;font:700 21px 'Noto Naskh Arabic'}
+.mn .go u{width:32px;height:32px;border-radius:50%;background:var(--gold);color:var(--deep);display:grid;place-items:center;text-decoration:none}
+.mn .go svg{width:18px;height:18px}
+.mn.nili{--deep:#343161;--deep2:#4A477C;--gold:#FFD18A;--sky1:#ECEBF8;--sky2:#FFF3D8}
+.mn:focus-visible{outline:3px solid #3B2416;outline-offset:5px}
+@media(max-width:350px){.mn .say i{font-size:17px}.mn h2{font-size:31px}.mn .q{font-size:17.56px}}
