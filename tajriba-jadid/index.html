@@ -504,6 +504,7 @@ footer{text-wrap:balance}
 <div style="background:#B3261E;color:#fff;text-align:center;font:700 15px/1.6 Tajawal,sans-serif;padding:6px 12px">نسخة تجربة لا تُنشر · <a href="/arihna/" style="color:#fff">افتح الموقع الأصلي</a></div>
 <header class="band" style="padding-bottom:0">
 <!--bahth--><button class="sxo" type="button" data-sx aria-expanded="false" aria-controls="sx" aria-label="ابحث عن حكم"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></i>ابحث</button><!--/bahth-->
+<!--raisiya--><a class="sxo mni" href="/tajriba-jadid/maani/" aria-label="معاني ما تقوله في صلاتك"><i><img src="/tajriba-jadid/maani/icon.svg" alt="" width="38" height="38"></i><span>معاني<br>الصلاة</span><svg class="mna" viewBox="0 0 36 66" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path class="l" pathLength="1" d="M29 62C13 53 18 31 18 8"/><path class="h" d="M8.500 17.500 18 7l9.500 10.500"/></svg></a><script>(function(){var a=document.querySelector('.mni'),k='arihna-t:maani',t=location.pathname.indexOf('tajriba')>0;try{if(!t&&localStorage.getItem(k))return}catch(e){}a.classList.add('mnp');if(!t)a.addEventListener('click',function(){a.classList.remove('mnp');try{localStorage.setItem(k,'1')}catch(e){}})})()</script><style>.sxo.mni{inset-inline:max(3vw,12px) auto!important;width:max-content;justify-content:flex-start;text-align:center;text-decoration:none;color:light-dark(#0C5C66,#7FC9D2);transition:transform .15s}.mni i{overflow:hidden;border:0;border-radius:12px;background:#053F4B;box-shadow:inset 0 0 0 2px #E2AE45;position:relative}.mni i::after{content:'';position:absolute;inset:0;border:2px solid #E2AE45;border-radius:12px}.mni img{display:block}.mni span{line-height:1.2}.mni:active{transform:scale(.93)}.sxo svg.mna{display:none;position:absolute;top:100%;left:50%;width:34px!important;height:62px!important;margin:5px 0 0 -17px;color:#C47A0A;pointer-events:none}@media(max-width:350px){.sxo svg.mna{width:20px!important;height:36px!important;margin-left:0}}.sxo.mnp svg.mna{display:block}@keyframes mnl{0%{stroke-dashoffset:0;opacity:1}9%{stroke-dashoffset:0;opacity:0}10%{stroke-dashoffset:1;opacity:0}13%{opacity:1}45%,100%{stroke-dashoffset:0;opacity:1}}@keyframes mnh{0%{opacity:1}9%,36%{opacity:0}46%,100%{opacity:1}}@keyframes mnu{0%,48%,64%,80%,100%{transform:none}56%,72%{transform:translateY(-5px)}}@media(prefers-reduced-motion:no-preference){.mnp .mna{animation:mnu 2.8s 1s ease-in-out 6}.mnp .l{stroke-dasharray:1 1;animation:mnl 2.8s 1s ease-out 6}.mnp .h{animation:mnh 2.8s 1s ease-out 6}}</style><!--/raisiya-->
  <div class="wrap">
   <h1>أرِحنا بها</h1>
   <div class="sub">سلسلة في أحكام الصلاة</div>
@@ -1091,7 +1092,7 @@ document.addEventListener('touchstart',()=>{},{passive:true});
 let ctaEp=ready[0];
 // بطاقة الحلقة الجديدة بغلافها، في الصفحة الرئيسية وحدها
 (function(){const e=ready[ready.length-1],s=document.querySelector('.start');if(!s||!e||!e.hook||!document.documentElement.hasAttribute('data-tbhome'))return;
- s.insertAdjacentHTML('afterend',`<a class="newep" href="${e.id}/" style="--c:${e.accent}"><img src="../${e.poster}" alt="" width="84" height="149"><span><em>الحلقة الجديدة</em><b>${e.title}</b><strong>${e.hook[0]}</strong><small>${e.hook[1]}</small></span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15.8 12 9.6 15.9V8.1z" fill="currentColor"/></svg></i></a>`);})();
+ s.insertAdjacentHTML('afterend',`<a class="newep" href="${e.id}/" style="--c:${e.accent}"><img src="${ASSET+e.poster}" alt="" width="84" height="149"><span><em>الحلقة الجديدة</em><b>${e.title}</b><strong>${e.hook[0]}</strong><small>${e.hook[1]}</small></span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15.8 12 9.6 15.9V8.1z" fill="currentColor"/></svg></i></a>`);})();
 function paintCta(){
  const f=ready[0], last=ready.find(e=>e.id===LS.get('last',null));
  let e=f, txt='شاهد الحلقة '+ORDW[f.n-1], dur=f.sec?fmtDur(f.sec):'';
@@ -1363,7 +1364,6 @@ fetch('https://hameed9507.goatcounter.com/counter/' + encodeURIComponent('/arihn
 </script>
 <script data-goatcounter="https://hameed9507.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <!--bahth--><script src="bahth.js?v=2d34d83f"></script><!--/bahth-->
-<!--raisiya--><script src="maani/entry.js?v=2ef2b50c"></script><!--/raisiya-->
 <!--tathbit--><script src="tathbit/tathbit.js?v=103e268a" defer></script><!--/tathbit-->
 </body>
 </html>

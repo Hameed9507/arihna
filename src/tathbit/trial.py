@@ -8,6 +8,7 @@ for sub, asset in (('', '../'), ('tahara/', '../../tahara/')):
     t = open(os.path.join(ROOT, sub, 'index.html'), encoding='utf8').read()
     assert t.count("const ASSET='';") == 1
     t = t.replace("const ASSET='';", "const ASSET='%s';" % asset)
+    t = t.replace('<img src="${e.poster}" alt="" width="84"', '<img src="${ASSET+e.poster}" alt="" width="84"')  # صورة «الحلقة الجديدة» في التجربة
     if 'name="robots"' not in t:
         t = t.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + NOINDEX, 1)
     os.makedirs(os.path.join(ROOT, 'tajriba-jadid', sub), exist_ok=True)
