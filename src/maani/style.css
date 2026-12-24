@@ -44,3 +44,12 @@
 .kh{padding:15px 20px 14px}.kh em{font-size:20px}.kh p{font-size:31px}.nt{font-size:20px}.sbt{font-size:21px}.sbx>div{font-size:19px}
 .nav a{height:60px;font-size:21px}.end{font-size:29px}}
 .shr{display:flex;align-items:center;justify-content:center;gap:10px;width:min(100%,300px);height:54px;margin:16px auto 0;border:0;border-radius:99px;background:var(--gold);color:#3F2600;font:700 19px Naskh;cursor:pointer}.shr svg{width:20px;height:20px}.shr:focus-visible{outline:3px solid #3B2416;outline-offset:3px}
+.big{display:flex;align-items:center;justify-content:center;width:min(100%,300px);height:56px;margin:16px auto 0;border:0;border-radius:99px;background:var(--deep);color:#fff;font:700 20px Naskh;cursor:pointer}.big+.shr{margin-top:11px}.big.lt{background:#fff;color:var(--deep);box-shadow:inset 0 0 0 2px #B9CFCB}.big+.big{margin-top:11px}.big:focus-visible,.op:focus-visible{outline:3px solid #B9741A;outline-offset:3px}
+.pb{height:7px;background:#EFE6CF}.pb i{display:block;height:100%;background:var(--line);border-radius:7px 0 0 7px;transition:width .3s}#qh{outline:0}
+.say.qq{border-top:0;padding:20px 12px 20px}.say.qq b{font-size:28px;line-height:1.7}.say.qq small{font-size:18px;line-height:1.75}
+.op{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:62px;margin:12px 0 0;padding:9px 42px 11px;border:0;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 2px #D9CDB0;color:var(--ink);font:700 19px/1.6 Naskh;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}.op span{text-wrap:balance}.op svg{position:absolute;right:14px;top:50%;width:22px;height:22px;margin-top:-11px}
+@media(hover:hover){.op:not(:disabled):hover{background:#FFF7E2;box-shadow:inset 0 0 0 2px var(--line)}}
+.op:disabled{cursor:default}.op.ok{background:#E2F3E6;box-shadow:inset 0 0 0 2.5px #1E7A46;color:#0F4F2B}.op.no{background:#FBE9E3;box-shadow:inset 0 0 0 2.5px #B4452F;color:#7E2A18}.op.dim{color:#5F6F70;background:#FBF8F0;box-shadow:inset 0 0 0 1.5px #E3DAC4}
+#fb .kh{margin:16px 0 4px}#fb .ex{font:700 19px/1.75 Naskh;color:#3F2600}.fin{padding-top:14px}
+@media(min-width:720px){.say.qq b{font-size:37px}.say.qq small{font-size:22px}.op{font-size:23px;min-height:72px}#fb .ex{font-size:23px}.big{height:62px;font-size:22px}.shr{height:60px;font-size:21px}}
+@media(min-width:720px) and (max-width:1000px){.row{gap:7px;padding-inline:4px}.t{flex:1 1 0;width:auto;min-width:0}.t b{font-size:13.5px}}

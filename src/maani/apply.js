@@ -10,7 +10,7 @@ const BASE = 'https://hameed9507.github.io/arihna/' + (LIVE ? '' : 'tajriba-jadi
 fs.mkdirSync(path.join(D, 'fonts'), { recursive: true });
 for (const f of ['fonts/naskh-700.woff2', 'fonts/amiri-700.woff2', 'og.jpg', 'icon.svg']) fs.copyFileSync(path.join(__dirname, f), path.join(D, f));
 const put = { ROBOTS: LIVE ? '' : '<meta name="robots" content="noindex">\n', OG: BASE + 'maani/og.jpg', CSS: rd('style.css'),
-  JS: rd('fig.js') + rd('data.js') + rd('page.js'), GC: LIVE ? '<script data-goatcounter="https://hameed9507.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n' : '' };
+  JS: rd('fig.js') + rd('data.js') + rd('quiz.js') + rd('page.js'), GC: LIVE ? '<script data-goatcounter="https://hameed9507.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n' : '' };
 fs.writeFileSync(path.join(D, 'index.html'), rd('page.html').replace(/__([A-Z]+)__/g, (m, k) => put[k]));
 // بطاقة الدخول: ملف واحد يضيف نفسه بعد بطاقة الحلقة الجديدة
 const FF = "@font-face{font-family:MNaskh;font-weight:700;font-display:swap;src:url(maani/fonts/naskh-700.woff2) format('woff2')}";
