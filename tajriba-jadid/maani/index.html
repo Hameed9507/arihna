@@ -67,6 +67,7 @@
 .in{padding:12px 32px 28px}.m{padding:17px 0 16px}.m i{font-size:31px}.q .m i{font-size:33px}.m span,.am span{font-size:25px}.m.one span{font-size:27px}.am i{font-size:34px}
 .kh{padding:15px 20px 14px}.kh em{font-size:20px}.kh p{font-size:31px}.nt{font-size:20px}.sbt{font-size:21px}.sbx>div{font-size:19px}
 .nav a{height:60px;font-size:21px}.end{font-size:29px}}
+.shr{display:flex;align-items:center;justify-content:center;gap:10px;width:min(100%,300px);height:54px;margin:16px auto 0;border:0;border-radius:99px;background:var(--gold);color:#3F2600;font:700 19px Naskh;cursor:pointer}.shr svg{width:20px;height:20px}.shr:focus-visible{outline:3px solid #3B2416;outline-offset:3px}
 </style>
 </head>
 <body>
@@ -172,7 +173,7 @@ const qb=l=>`<svg class="qb" viewBox="0 0 20 60" aria-hidden="true"${l?' style="
 let t0=0;
 function show(i,push){cur=i;const c=C[i],n=c.say.length;document.querySelectorAll('.t').forEach((t,k)=>{t.classList.toggle('on',k===i);t.classList.toggle('done',!!done[C[k].id]&&k!==i);t.setAttribute('aria-current',k===i)});
  $('card').innerHTML=`<div class="hh"><h2>${c.t}</h2><span>${AR(i+1)} من ١١</span></div>${c.p==='-'?'':'<div class="sc"><canvas id="s"></canvas></div>'}<div class="say ${n>3?'s3':n>1&&(c.pre||n>2)?'s2':''} ${c.p==='-'?'wide':''}">${c.pre?`<span class="pre">${c.pre}</span>`:''}${c.say.map(x=>`<b>${x}</b>`).join('')}${c.ev?`<span class="ev">${c.ev}</span>`:''}<small>${c.src}</small></div><div class="in ${c.q?'q':''}">${c.m.map(m=>`<div class="m ${m[0]?'':'one'}">${m[0]?`<i>${m[0].replace('﴿',qb(0)).replace('﴾',qb(1))}</i>`:''}<span>${m[1]}</span>${m[2]?`<canvas id="${m[2]}" aria-hidden="true"></canvas>`:''}</div>`).join('')}${c.amin?`<div class="am"><i>${c.amin[0]}</i><span>${c.amin[1]}</span></div>`:''}<div class="kh"><em>لتخشع</em><p>${c.kh}</p></div>${c.nt?`<div class="nt">${c.nt}</div>`:''}<div class="src"><button class="sbt" type="button" id="sbt" aria-expanded="false" aria-controls="sbx">المصادر<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sbx" id="sbx"><div><p>${c.ref.join('<br>')}</p></div></div></div><div class="nav" id="nav">${i?`<a data-go="${i-1}" role="button" tabindex="0">${aR}${C[i-1].n}</a>`:''}${i<C.length-1?`<a data-go="${i+1}" role="button" tabindex="0" ${i?'':'class="solo"'}>${C[i+1].n}${aL}</a>`:''}</div></div>`;
- $('end').innerHTML=c.end?'في صلاتك القادمة<br>استحضر معنى ما تقول<br>ولو بدأت بكلمة واحدة':'';fitSay();fitKh();fitLn();{const r=$('row'),o=document.querySelector('.t.on'),a=r.getBoundingClientRect(),z=o.getBoundingClientRect();r.scrollLeft+=z.left+z.width/2-a.left-a.width/2};minis();t0=performance.now()}
+ $('end').innerHTML=c.end?'في صلاتك القادمة<br>استحضر معنى ما تقول<br>ولو بدأت بكلمة واحدة<button class="shr" type="button">'+$('share').innerHTML+'شارك الصفحة</button>':'';fitSay();fitKh();fitLn();{const r=$('row'),o=document.querySelector('.t.on'),a=r.getBoundingClientRect(),z=o.getBoundingClientRect();r.scrollLeft+=z.left+z.width/2-a.left-a.width/2};minis();t0=performance.now()}
 function R(t){const c=C[cur];if(SC[c.id]&&$('s'))SC[c.id](t);if($('road'))road('road');if($('path'))path('path',window.__MAN?t:pathT());if($('homes'))homes('homes',window.__MAN?t:seen('homes'))}
 const sv={};function seen(id){const r=$(id).getBoundingClientRect(),k=cur+id;if(sv.k!==k){sv.k=k;sv.t=0}if(!sv.t&&r.top<innerHeight*.8)sv.t=performance.now();return sv.t?(performance.now()-sv.t)/1000:0}const pathT=()=>seen('path');
 window.R=R;window.show=show;
@@ -183,7 +184,29 @@ Promise.all(['700 20px Naskh','700 20px Amiri'].map(f=>document.fonts.load(f,'ا
 let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(()=>{const o=$('sbx').classList.contains('op'),k=t0;show(cur);t0=k;if(o){$('sbx').classList.add('op');$('sbt').setAttribute('aria-expanded','true')}},180)});
 const TRIAL=location.pathname.includes('/tajriba-jadid/'),toast=m=>{const o=$('toast');o.textContent=m;o.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(()=>o.classList.remove('on'),2200)};
 function hit(k){if(TRIAL)return;try{window.goatcounter.count({path:'maani/'+k,title:'معاني ما تقوله في صلاتك | '+k,event:true})}catch(x){}}
-$('share').onclick=async()=>{if(TRIAL)return toast('المشاركة تعمل بعد النشر');const u='https://hameed9507.github.io/arihna/maani/',t='كلمات تقولها كل يوم في صلاتك\nفهل تعرف معناها؟';try{if(navigator.share){await navigator.share({text:t+'\n'+u});hit('share');return}await navigator.clipboard.writeText(t+'\n'+u);toast('نُسخ الرابط');hit('share')}catch(x){}};
+const MSG=`ما معنى «وتعالى جَدُّك»؟
+
+وما معنى «سمع الله لمن حمده»؟
+
+وحين تقول في كل صلاة
+«السلام علينا وعلى عباد الله الصالحين»
+فلمن تدعو؟
+
+ولو سألك طفلك عن معناها
+فكيف تشرحه له؟
+
+كلمات نرددها في صلاتنا كل يوم
+فهل نعرف معانيها كما نحفظ ألفاظها؟
+
+اقرأ معاني ما تقوله في صلاتك
+من التكبير إلى السلام
+
+https://hameed9507.github.io/arihna/maani/
+
+ابدأ بكلمة واحدة
+واقرأها مع أهل بيتك`;
+const share=async()=>{if(TRIAL)return toast('المشاركة تعمل بعد النشر');try{if(navigator.share){await navigator.share({text:MSG});hit('share');return}await navigator.clipboard.writeText(MSG);toast('نُسخت الرسالة مع الرابط');hit('share')}catch(x){}};
+$('share').onclick=share;document.addEventListener('click',v=>{if(v.target.closest('.shr'))share()});
 </script>
 </body>
 </html>

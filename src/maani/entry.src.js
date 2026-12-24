@@ -1,7 +1,7 @@
 (function(){const M=window.Maani,r=document.querySelector('.mn');if(!r)return;const c=r.querySelector('canvas'),L=r.querySelectorAll('.say>span');
 const S=[['TAKBIR','الله أكبر','الله أعظم من كل شيء وأجل من كل شيء',4],['RUKU','سبحان ربي العظيم','أنزه ربي عن كل نقص وعيب<br>وهو العظيم الذي له العظمة كلها',4.2],['CHEST','ربنا ولك الحمد','لك الثناء كله يا ربنا',3],['SUJUD','سبحان ربي الأعلى','أنزه ربي عن كل نقص وعيب<br>وهو العلي الأعلى فوق كل شيء',4.2],['JALSA','رب اغفر لي','تسأل ربك أن يمحو ذنوبك ويستر عيوبك',3.8]],N=S.length,IN=1.25,D=S.map(s=>IN+s[3]),T0=D.map((d,i)=>D.slice(0,i).reduce((a,b)=>a+b,0)),TT=D.reduce((a,b)=>a+b,0);let last=-1,o=document.createElement('canvas');
 const html=i=>'<b>'+S[i][1]+'</b><i>'+S[i][2]+'</i>';
-function frame(t){const T=t%TT;let i=N-1;while(T<T0[i])i--;const u=T-T0[i],first=t<D[0],{g,W,H}=M.fit(c),s=.243,GY=H-12,X=W/2-10,E=M.ease;
+function frame(t){const T=t%TT;let i=N-1;while(T<T0[i])i--;const u=T-T0[i],first=t<D[0],{g,W,H}=M.fit(c),s=.2,GY=H-11,X=W/2-10,E=M.ease;
  if(i!==last){L[0].innerHTML=html(i);L[1].innerHTML=html((i+N-1)%N);last=i}
  const a=E((u-.12)/.33),b=E((u-.75)/.5),z=first?0:1-E(u/.25);L[0].style.opacity=1;L[0].children[0].style.opacity=a;L[0].children[1].style.opacity=b;L[1].style.opacity=z;
  const cur=M.POS[S[i][0]];let p,v=1;if(i===0){v=first?1:E(u/.5);p=u<1.5?cur:M.mix(cur,M.POS.CHEST,E((u-1.5)/.8))}else p=M.mix(i===1?M.POS.CHEST:M.POS[S[i-1][0]],cur,E(u/1.05));if(i===N-1)v=1-E((u-(D[i]-.45))/.45);
