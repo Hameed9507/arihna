@@ -28,3 +28,4 @@
 
 @media(min-width:1200px) and (min-height:700px){.mn{width:540px}.mn .ic{width:62px;height:62px;border-radius:15.5px}.mn h2{font-size:38px}.mn .q{font-size:21.53px}.mn .say{height:136px}.mn .say b{font-size:38px}.mn .say i{font-size:23px}.mn canvas{height:172px;margin-top:-40px}.mn .go{height:56px;font-size:24px}}
 @media(min-width:1000px) and (max-height:860px){header.band{padding-top:28px!important}header.band h1{font-size:98px!important;line-height:1.26!important}header.band .start{margin-top:10px!important}.newep{margin-top:14px!important}.mns{margin-top:10px!important}header.band .arcade{margin-top:14px!important}}
+.mns,.mn .go{transition:transform .15s ease-out}.mns:active,.mn:active .go{transform:scale(.97)}@media(prefers-reduced-motion:reduce){.mns,.mn .go{transition:none}}

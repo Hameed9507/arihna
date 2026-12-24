@@ -82,12 +82,12 @@ https://hameed9507.github.io/arihna/maani/
 const share=async()=>{if(TRIAL)return toast('المشاركة تعمل بعد النشر');try{if(navigator.share){await navigator.share({text:MSG});hit('share');return}await navigator.clipboard.writeText(MSG);toast('نُسخت الرسالة مع الرابط');hit('share')}catch(x){}};
 $('share').onclick=share;document.addEventListener('click',v=>{if(v.target.closest('.shr'))share()});
 // ===== الاختبار =====
-const CK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>',XX='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>';
+const CK='<svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 13l5 5L20 6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>',XX='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>';
 const mixUp=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function startQ(list){Z={l:list||QUIZ.map((_,i)=>i),k:0,ok:0,bad:[],o:null,pick:null,retry:!!list};drawQ();hit(list?'quiz-retry':'quiz')}
 function head(t,sub){document.querySelectorAll('.t').forEach(t=>{t.classList.remove('on');t.removeAttribute('aria-current')});cur=-1;minis();return `<div class="hh"><h2 id="qh" tabindex="-1">${t}</h2><span>${sub}</span></div>`}
 function drawQ(){const n=Z.l.length,Q=QUIZ[Z.l[Z.k]];if(!Z.o){Z.o=mixUp([0,1,2]);Z.pick=null}
- $('card').innerHTML=head('اختبر نفسك','السؤال '+AR(Z.k+1)+' من '+AR(n))+`<div class="pb"><i style="width:${(Z.k+(Z.pick!==null))/n*100}%"></i></div><div class="say qq">${Q.q.map(x=>`<b>${x}</b>`).join('')}</div><div class="in">`+
+ $('card').innerHTML=head('اختبر نفسك','السؤال '+AR(Z.k+1)+' من '+AR(n))+`<div class="pb"><i style="width:${(Z.k+(Z.pick!==null))/n*100}%"></i></div><div class="say qq">${Q.q.map(x=>`<b>${x}</b>`).join('')}</div><div class="in ${Z.an?Z.pick===0?'anr':'anw':''}">`+
  Z.o.map(k=>{const d=Z.pick!==null,c=d?(k===0?'ok':k===Z.pick?'no':'dim'):'';return `<button type="button" class="op ${c}" data-k="${k}" ${d?'disabled':''}>${c==='ok'?CK:c==='no'?XX:''}<span>${Q.o[k]}</span></button>`}).join('')+
  `<div id="fb" role="status">${Z.pick===null?'':`<div class="kh"><em>${Z.pick===0?'أحسنت':'الجواب الصحيح بالعلامة الخضراء'}</em><p class="ex">${Q.e}</p></div>`}</div>`+
  (Z.pick===null?'':`<div class="nav">${Z.pick===0?'':`<a data-card="${Q.c}" role="button" tabindex="0">اقرأ البطاقة</a>`}<a data-nx role="button" tabindex="0" ${Z.pick===0?'class="solo"':''}>${Z.k<n-1?'السؤال التالي':'النتيجة'}${aL}</a></div>`)+'</div>';
@@ -95,10 +95,11 @@ function drawQ(){const n=Z.l.length,Q=QUIZ[Z.l[Z.k]];if(!Z.o){Z.o=mixUp([0,1,2])
 function doneQ(){const n=Z.l.length,full=Z.ok===n,bad=Z.bad.slice();$('card').innerHTML=head('انتهى الاختبار','أصبت في '+AR(Z.ok)+' من '+AR(n))+`<div class="pb"><i style="width:100%"></i></div><div class="say qq"><b>${full?'ما شاء الله أحسنت':'بارك الله فيك'}</b><small>${full?'عرفت هذه المعاني<br>فاستحضرها في صلاتك القادمة':'أعد ما أخطأت فيه<br>حتى يثبت معناه في ذهنك'}</small></div><div class="in fin">${full?'':'<button type="button" class="big" data-again>أعد ما أخطأت فيه</button>'}<button type="button" class="big ${full?'':'lt'}" data-read>أعد القراءة من البداية</button><button class="shr" type="button">${$('share').innerHTML}شارك الصفحة</button></div>`;
  $('end').innerHTML='';Z={fin:1,bad};fitSay();hit('quiz-done')}
 document.addEventListener('click',v=>{const t=v.target;let b;
- if(b=t.closest('.op')){if(Z.pick!==null)return;Z.pick=+b.dataset.k;if(Z.pick===0)Z.ok++;else Z.bad.push(Z.l[Z.k]);drawQ();const f=$('fb').getBoundingClientRect();if(f.bottom+90>innerHeight)scrollBy({top:f.bottom+100-innerHeight,behavior:'smooth'})}
+ if(b=t.closest('.op')){if(Z.pick!==null)return;Z.pick=+b.dataset.k;Z.an=1;if(Z.pick===0)Z.ok++;else Z.bad.push(Z.l[Z.k]);drawQ();Z.an=0;const f=$('fb').getBoundingClientRect();if(f.bottom+90>innerHeight)scrollBy({top:f.bottom+100-innerHeight,behavior:'smooth'})}
  else if(t.closest('[data-nx]')){Z.k++;Z.o=null;Z.k<Z.l.length?drawQ():doneQ();scrollTo({top:0});$('qh')&&$('qh').focus({preventScroll:true})}
  else if(b=t.closest('[data-card]')){show(+b.dataset.card);scrollTo({top:0})}
  else if(t.closest('[data-quiz]')){if(Z&&!Z.fin)drawQ();else startQ();scrollTo({top:0})}
  else if(t.closest('[data-again]')){startQ(Z.bad);scrollTo({top:0})}
  else if(t.closest('[data-read]')){Z=null;show(0);scrollTo({top:0})}});
 document.addEventListener('keydown',v=>{if((v.key==='Enter'||v.key===' ')&&v.target.matches('[data-nx],[data-card]')){v.preventDefault();v.target.click()}});
+document.addEventListener('touchstart',()=>{},{passive:true});
