@@ -6,7 +6,7 @@ from playwright.async_api import async_playwright
 HERE = pathlib.Path(__file__).parent
 FONTS = pathlib.Path(sys.argv[1]).resolve()
 ONLY = sys.argv[2] if len(sys.argv) > 2 else None
-ORDW = ['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة','التاسعة','العاشرة','الحادية عشرة','الثانية عشرة','الثالثة عشرة','الرابعة عشرة','الخامسة عشرة','السادسة عشرة','السابعة عشرة','الثامنة عشرة','التاسعة عشرة','العشرون','الحادية والعشرون','الثانية والعشرون','الثالثة والعشرون','الرابعة والعشرون','الخامسة والعشرون','السادسة والعشرون','السابعة والعشرون']
+ORDW = ['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة','التاسعة','العاشرة','الحادية عشرة','الثانية عشرة','الثالثة عشرة','الرابعة عشرة','الخامسة عشرة','السادسة عشرة','السابعة عشرة','الثامنة عشرة','التاسعة عشرة','العشرون','الحادية والعشرون','الثانية والعشرون','الثالثة والعشرون','الرابعة والعشرون','الخامسة والعشرون','السادسة والعشرون','السابعة والعشرون','الثامنة والعشرون']
 
 KEEP=['رضي الله عنهما','رضي الله عنها','رضي الله عنه','رسول الله','الشيخ ابن باز','صلاة الكسوف','صلاة العيد','صلاة الجمعة']
 GLUE=r'(?:(?<=[\s\u00A0])|^)(لا|في|إلى|على|عن|من|حتى|أن|أو|ثم|قبل|بعد|حين|عند|التي|الذين|ولا|ولو|وفي|وإلى|ومن|وعلى|وأن|وحتى|إن|وإن|فإن|إذا|وإذا|مع|أي|كما|أما|وأما|يوم|قال|غير|فما|فهل|فكم|فماذا|هل|ما|كم|أم|أنك|بأنه|مثل|صلاة|يبدو) '
@@ -42,7 +42,8 @@ def page(m):
 body{{margin:0;width:1200px;height:630px;overflow:hidden;position:relative;color:#3B2416;font-family:Tajawal;
 background:radial-gradient(120% 90% at 70% 20%,#FBF4E8,#F1E2C9);--a:{m['accent']}}}
 .txt{{position:absolute;right:70px;top:0;bottom:0;width:650px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}}
-.ser{{font:700 60px/1.2 Amiri,serif;display:flex;align-items:baseline;gap:18px;white-space:nowrap}}
+@font-face{{font-family:Shiar;font-weight:700;src:url({(pathlib.Path(__file__).resolve().parents[1] / 'shiar/shiar.woff2').as_uri()})}}
+.ser{{font:700 60px/1.2 Shiar,Amiri,serif;display:flex;align-items:baseline;gap:18px;white-space:nowrap}}
 .ser small{{font:900 23px Tajawal;color:#7A5A44;background:linear-gradient(transparent 55%,rgba(240,140,60,.35) 55% 92%,transparent 92%);padding:0 4px}}
 .no{{margin:22px 0 10px;font:900 26px Tajawal;color:#fff;background:var(--a);border-radius:999px;padding:4px 22px}}
 h1{{font:700 100px/1.3 Amiri,serif;color:var(--a);margin:0 0 8px;white-space:nowrap}}

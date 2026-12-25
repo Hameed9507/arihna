@@ -7,7 +7,7 @@ const ROOT = path.resolve(__dirname, '../..');
 const MODE = process.argv[2] === 'live' ? 'live' : 'trial';
 const SITE = 'https://hameed9507.github.io/arihna/';
 
-const ORDW = ['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة','التاسعة','العاشرة','الحادية عشرة','الثانية عشرة','الثالثة عشرة','الرابعة عشرة','الخامسة عشرة','السادسة عشرة','السابعة عشرة','الثامنة عشرة','التاسعة عشرة','العشرون','الحادية والعشرون','الثانية والعشرون','الثالثة والعشرون','الرابعة والعشرون','الخامسة والعشرون','السادسة والعشرون','السابعة والعشرون'];
+const ORDW = ['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة','التاسعة','العاشرة','الحادية عشرة','الثانية عشرة','الثالثة عشرة','الرابعة عشرة','الخامسة عشرة','السادسة عشرة','السابعة عشرة','الثامنة عشرة','التاسعة عشرة','العشرون','الحادية والعشرون','الثانية والعشرون','الثالثة والعشرون','الرابعة والعشرون','الخامسة والعشرون','السادسة والعشرون','السابعة والعشرون','الثامنة والعشرون'];
 const AD = s => String(s).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const KEEP = ['رضي الله عنهما','رضي الله عنها','رضي الله عنه','رسول الله','الشيخ ابن باز','اللجنة الدائمة','ذي الحجة','صلاة الكسوف','صلاة العيد','صلاة الجمعة'];
@@ -55,7 +55,7 @@ const CSS = `
 header.band,#list,.howwrap,.info .titlerow{display:none!important}
 .pbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px max(4vw,14px);border-bottom:1px solid var(--line);background:var(--bg)}
 .pbrand{display:flex;align-items:baseline;gap:8px;color:var(--ink);text-decoration:none;min-width:0}
-.pbrand b{font:700 30px/1.1 Amiri,serif;flex:none}
+.pbrand b{font:700 30px/1.1 Shiar,Amiri,serif;flex:none}
 .pbrand small{font:700 13px/1.3 Tajawal;color:var(--soft);white-space:nowrap}
 .phead .epno span{white-space:nowrap}
 @media(max-width:420px){.pbrand b{font-size:26px}.pbrand small{font-size:12px}.pall{font-size:13px;padding:6px 10px;gap:5px}.pbar{padding-inline:12px}}
@@ -164,7 +164,8 @@ const askKw = h => h.replace(/^(«[^»]+»)\s*/, '<span class="kw">$1</span><br>
 // أسطر السؤال المحددة سلفًا (askLines) حتى لا ينكسر السطر وسط عبارة على أي شاشة (طلبه حميد 14 ديسمبر 2026)
 // {{كلمة}} داخل سطر السؤال تبرز بلون الحلقة بالخط نفسه وحجمه (طلبه حميد 18 ديسمبر 2026، الحلقة السادسة من الطهارة)
 const askMark = x => String(x).split(/(\{\{.+?\}\})/).map(p => p.startsWith('{{') ? `<span class="aw">${saw(p.slice(2, -2))}</span>` : saw(p)).join('');
-const askLinesHtml = L => L.map((x, i) => `<span class="al">${i === 0 && /^«[^»]+»$/.test(x) ? `<span class="kw">${x}</span>` : askMark(x)}</span>`).join('<br>');
+// askQ: السطر الأخير (السؤال) بلون الحلقة وأكبر قليلًا (اعتمده حميد 25 ديسمبر 2026، الحلقة ٢٨)
+const askLinesHtml = (L, q) => L.map((x, i) => `<span class="al"${q && i === L.length - 1 ? ' style="display:inline-block;margin-top:5px;font-weight:900;font-size:1.16em;color:var(--accent)"' : ''}>${i === 0 && /^«[^»]+»$/.test(x) ? `<span class="kw">${x}</span>` : askMark(x)}</span>`).join('<br>');
 function askHtml(a, always) { return askKw(askHtml0(a, always)); }
 function askHtml0(a, always) {
   const cs = [...a.matchAll(/، | (?=ف(?:هل|ما|ماذا|كيف|متى|كم) )/g)].map(m => [m.index, m[0].length]);
@@ -334,7 +335,7 @@ for (const [si, S] of SECTIONS.entries()) {
       ? `<a class="arrow" href="../${x.id}/" data-l="${label.replace('الحلقة ', '')}" aria-label="${label}: ${esc(x.title)}">${svg}</a>`
       : `<span class="arrow off" aria-hidden="true">${svg}</span>`;
     const top = `<nav class="pbar" aria-label="السلسلة"><a class="pbrand" href="../"><b>أرِحنا بها</b><small>${S.brand}</small></a><span class="pacts">${SXBTN}<button class="pall" type="button" data-drw aria-expanded="false" aria-controls="drw">${GRID}كل الحلقات</button></span></nav>
-<div class="band phead"><div class="wrap"><div class="titlerow">${arrow(prev, '', 'الحلقة السابقة', AR_R)}<div class="tt"><div class="epno"><span>الحلقة ${ORDW[e.n - 1].replace(/ /g, '\u00A0')}</span>${e.count ? ` <span>· ${esc(e.count)}</span>` : ''}</div><h1>${saw(noLone(t))}</h1></div>${arrow(next, '', 'الحلقة التالية', AR_L)}</div><div class="marc"><div class="arcade" id="arcade" aria-label="حلقات السلسلة"></div></div>${e.ask ? `<p class="pask">${e.askLines ? askLinesHtml(e.askLines) : askHtml(e.ask, S.sub === 'tahara/')}</p>` : ''}</div></div>
+<div class="band phead"><div class="wrap"><div class="titlerow">${arrow(prev, '', 'الحلقة السابقة', AR_R)}<div class="tt"><div class="epno"><span>الحلقة ${ORDW[e.n - 1].replace(/ /g, '\u00A0')}</span>${e.count ? ` <span>· ${esc(e.count)}</span>` : ''}</div><h1>${saw(noLone(t))}</h1></div>${arrow(next, '', 'الحلقة التالية', AR_L)}</div><div class="marc"><div class="arcade" id="arcade" aria-label="حلقات السلسلة"></div></div>${e.ask ? `<p class="pask">${e.askLines ? askLinesHtml(e.askLines, e.askQ) : askHtml(e.ask, S.sub === 'tahara/')}</p>` : ''}</div></div>
 <script>(function(){var h=document.querySelector('.phead h1');if(!h)return;function fit(){h.style.fontSize='';var s=parseFloat(getComputedStyle(h).fontSize);while(h.scrollWidth>h.clientWidth+1&&s>26){s-=1;h.style.setProperty('font-size',s+'px','important');}}fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('resize',fit);})();</script>
 `;
     const O = OTHER[si];

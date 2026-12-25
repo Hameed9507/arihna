@@ -60,7 +60,8 @@ body{margin:0;background:#ECE6DC;color:#111;font:500 13pt/1.7 Tajawal,sans-serif
 .sheet{width:min(210mm,100%);min-height:297mm;margin:14px auto;padding:15mm 16mm;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.15)}
 @media(max-width:600px){.sheet{padding:7mm 6mm;min-height:0}body{font-size:12.5pt}}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:5px;border-bottom:2px solid var(--a)}
-.br b{display:block;font:700 25pt/1.1 Amiri,serif;color:var(--a)}
+@font-face{font-family:Shiar;font-weight:700;src:url(data:font/woff2;base64,${require('fs').readFileSync(require('path').join(__dirname, '../shiar/shiar.woff2'), 'base64')}) format('woff2')}
+.br b{display:block;font:700 25pt/1.1 Shiar,Amiri,serif;color:var(--a)}
 .br span{display:block;font:700 11pt/1.4 Tajawal;color:#333}
 .br .sb{color:var(--a);font-weight:900}
 .qr{margin:0;text-align:center;flex:none}

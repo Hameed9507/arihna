@@ -28,6 +28,7 @@ module.exports = {
   'istikhara': ['duha', 'nahy'],
   'tilawa':   ['sahw', 'sifa'],
   'tarawih':  ['qiyam', 'masbuq'],
+  'jamaah':   ['masbuq', 'usra'],
   // مفتاح الصلاة: أحكام الطهارة
   'shurut-wudu': ['furud-wudu', 'shurut'],
   'furud-wudu':  ['sifat-wudu', 'shurut-wudu'],
