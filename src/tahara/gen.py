@@ -172,6 +172,8 @@ def tahara_page(back, extra_head=''):
     # the review heading names the source of the count
     t = sub(t, "$('rvbody').innerHTML=`<ol class=\"rvlist\">", "$('rvbody').innerHTML=`${e.head?`<p class=\"rvhead\">${e.head}</p>`:''}<ol class=\"rvlist\">")
     # share header, progress storage and private counters are the section's own
+    # msg: a full share message for one episode, {link} becomes its page address
+    t = sub(t, "const epMsg=e=>(e.share||e.ask)?", "const epMsg=e=>e.msg?e.msg.replace('{link}',epUrl(e)):(e.share||e.ask)?")
     t = sub(t, "const HEAD='«أرِحنا بها» سلسلة في أحكام الصلاة';", "const HEAD='«أرِحنا بها» مفتاح الصلاة أحكام الطهارة';")
     t = t.replace("'arihna:'", "'tahara:'").replace("const DLN='أرحنا بها';", "const DLN='مفتاح الصلاة';")
     t = t.replace("GC('itmam/", "GC('tahara/itmam/").replace("GC('mushahada/", "GC('tahara/mushahada/").replace("GC('ikhtibar/", "GC('tahara/ikhtibar/")
