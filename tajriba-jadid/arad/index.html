@@ -14,5 +14,5 @@ b:[['../jamaah/',async d=>{d.getElementById('watch').scrollIntoView();}],
  ['../jamaah/',async d=>{const f=d.querySelector('.pfold');f.open=true;await w(400);d.getElementById('revbtn').scrollIntoView({block:'start'});}],
  ['../',async()=>{}],
  ['../',async d=>{d.getElementById('list').scrollIntoView({block:'end'});}]]}[V];
-S.forEach(([u,f])=>{const p=document.createElement('div');p.className='p';const i=document.createElement('iframe');i.src=u;i.onload=async()=>{const d=i.contentDocument;hide(d);await w(1200);try{await f(d)}catch(e){console.log(e)}};p.append(i);document.body.append(p);});
+const I=new URLSearchParams(location.search).get('i');(I?I.split(',').map(k=>S[+k]):S).forEach(([u,f])=>{const p=document.createElement('div');p.className='p';const i=document.createElement('iframe');i.src=u;i.onload=async()=>{const d=i.contentDocument;hide(d);await w(1200);try{await f(d)}catch(e){console.log(e)}};p.append(i);document.body.append(p);});
 </script></body></html>
