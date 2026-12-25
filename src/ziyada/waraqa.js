@@ -12,6 +12,8 @@ function order(id, k, n) {
   for (let i = n - 1; i > 0; i--) { r = Math.imul(r ^ (r >>> 15), 2246822507) >>> 0; const j = r % (i + 1); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
 }
+// أوراق يزيد فيها سطر أو سؤال على صفحته فتُضيّق فراغاتها وحدها: tq الأسئلة و ts الملخص و tk نموذج الإجابة
+const TIGHT = { jumuah: 'tq', qada: 'tq', tayammum: 'ts tk', usra: 'tk' };
 module.exports = function waraqa({ e, quiz, brand, epLabel, url, back, qr, glue, dark, orn }) {
   const T = t => esc(glue(t).replace(/«[^»]{1,32}»/g, m => m.replace(/ /g, '\u00A0'))).replace(/ﷺ/g, '<span class="saw">ﷺ</span>');
   const opc = q => { const m = Math.max(...q.o.map(x => x.length)); return m <= 16 && q.o.length > 2 ? 'g' + q.o.length : 'w'; };
@@ -105,10 +107,13 @@ h2 small{font-weight:700;color:#333}
 .kk i{font:700 10pt Tajawal;font-style:normal;color:#333;border-bottom:1px solid #CFCFCF;padding:1px 0}
 .kk b{font:900 13pt Tajawal;color:var(--a);padding:1px 0}
 .key .ky>li{padding:2px 0}.key .tt h1{font-size:17pt}.key .qr svg{width:17mm;height:17mm}.key .br b{font-size:21pt;padding-top:.36em}.key .hd{padding-bottom:0}.key .orn{display:none}
-.saw{font-family:Amiri,serif}
+${TIGHT[e.id] ? `.tq .qs>li{padding:1px 0}.tq .qs p,.tq .op li{line-height:1.3}.tq .who{row-gap:0}.tq .op.g4{display:flex;flex-wrap:wrap;column-gap:6mm}.tq .n{margin-top:0}
+.ts .it li{line-height:1.36}.ts .tz li{line-height:1.38}.ts .src{line-height:1.35;margin-top:5px}.ts .ft{margin-top:5px;padding-top:3px}
+.tk .key .ky>li{padding:1px 0}.tk .kq,.tk .ka{line-height:1.32}.tk .ka{margin:0}.tk .kx{line-height:1.27}.tk .key .n{margin-top:0}.tk .key .kk{margin:4px 0 2px}.tk .key .ft{margin-top:5px;padding-top:3px}
+` : ''}.saw{font-family:Amiri,serif}
 @media(max-width:600px){.it{columns:1}}
 .stu.one .it{columns:1}
-body.mz .sheet{width:186mm!important;padding:0!important;min-height:0!important;margin:0!important;box-shadow:none}body.mz .bar{display:none}
+body.mz .sheet{width:186mm!important;padding:0!important;min-height:0!important;margin:0!important;box-shadow:none}body.mz .bar{display:none}body.mz .stu:not(.one) .it{columns:2}
 body.nosum .stu .sum,body.nosum .stu .qr,body.nosum .stu .n1{display:none}.stu .orn{display:none}
 @media screen and (max-width:600px){.bar{position:static}}
 @page{size:A4;margin:11mm 12mm 13mm;@bottom-center{content:"الصفحة " counter(page,arabic-indic) " من " counter(pages,arabic-indic);font:500 9pt Tajawal;color:#333}@top-center{content:"${pageTitle}";font:500 9pt Tajawal;color:#333}}
@@ -124,7 +129,7 @@ body.nosum .stu .sum,body.nosum .stu .qr,body.nosum .stu .n1{display:none}.stu .
 }
 </style>
 </head>
-<body>
+<body${TIGHT[e.id] ? ` class="${TIGHT[e.id]}"` : ''}>
 <nav class="bar"><div class="grp"><button class="main" type="button" data-p="stu">${PR}اطبع ورقة الطالب</button><label><input type="checkbox" id="sum" checked>تضمين ملخص الحلقة</label></div><button type="button" data-p="key">${PR}اطبع نموذج الإجابة</button><a href="${back}">عودة للحلقة</a></nav>
 ${stu}
 ${key}
