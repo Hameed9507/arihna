@@ -2,7 +2,9 @@
 body{margin:0;background:#D9D2C6;height:992px;display:flex;justify-content:center;align-items:center;gap:22px;overflow:hidden}
 .p{width:440px;height:952px;border-radius:44px;overflow:hidden;border:7px solid #222;box-sizing:border-box;background:#fff;position:relative}
 iframe{width:390px;height:860px;border:0;transform-origin:top right;transform:scale(1.0923);display:block}
-</style></head><body><script>
+</style><!--tathbit--><link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" href="../tathbit/icon-192.png"><link rel="apple-touch-icon" href="../tathbit/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="أرحنا بها"><meta name="theme-color" content="#F7EEDF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1E1712" media="(prefers-color-scheme: dark)"><link rel="stylesheet" href="../tathbit/tathbit.css?v=103e268a"><!--/tathbit-->
+</head><body>
+<div style="background:#B3261E;color:#fff;text-align:center;font:700 15px/1.6 Tajawal,sans-serif;padding:6px 12px">نسخة تجربة لا تُنشر · <a href="/arihna/" style="color:#fff">افتح الموقع الأصلي</a></div><script>
 const V=new URLSearchParams(location.search).get('v')||'a';
 const w=ms=>new Promise(r=>setTimeout(r,ms));
 const hide=d=>{const s=d.createElement('style');s.textContent='::-webkit-scrollbar{display:none}*{scrollbar-width:none}';d.head.append(s)};
@@ -18,4 +20,5 @@ c:[...Array(10).keys()].map(n=>['../tahiyya/',async d=>{d.getElementById('quizbt
 d:[...['.rvlist>li:nth-child(3)','.rvlist>li:nth-child(6)','.rvnotes li:nth-child(3)','.rvnotes li:last-child'].map((s,j)=>['../tahiyya/',async d=>{d.getElementById('revbtn').click();await w(1800);d.querySelector('#rvbody '+s).scrollIntoView({block:j==3?'end':'start'});}])]
 }[V];
 const I=new URLSearchParams(location.search).get('i');(I?I.split(',').map(k=>S[+k]):S).forEach(([u,f])=>{const p=document.createElement('div');p.className='p';const i=document.createElement('iframe');i.src=u;i.onload=async()=>{const d=i.contentDocument;hide(d);await w(1200);try{await f(d)}catch(e){console.log(e)}};p.append(i);document.body.append(p);});
-</script></body></html>
+</script><!--tathbit--><script src="../tathbit/tathbit.js?v=103e268a" defer></script><!--/tathbit-->
+</body></html>
