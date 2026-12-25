@@ -2,9 +2,8 @@
 body{margin:0;background:#D9D2C6;height:992px;display:flex;justify-content:center;align-items:center;gap:22px;overflow:hidden}
 .p{width:440px;height:952px;border-radius:44px;overflow:hidden;border:7px solid #222;box-sizing:border-box;background:#fff;position:relative}
 iframe{width:390px;height:860px;border:0;transform-origin:top right;transform:scale(1.0923);display:block}
-</style><!--tathbit--><link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" href="../tathbit/icon-192.png"><link rel="apple-touch-icon" href="../tathbit/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="أرحنا بها"><meta name="theme-color" content="#F7EEDF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1E1712" media="(prefers-color-scheme: dark)"><link rel="stylesheet" href="../tathbit/tathbit.css?v=103e268a"><!--/tathbit-->
-</head><body>
-<div style="background:#B3261E;color:#fff;text-align:center;font:700 15px/1.6 Tajawal,sans-serif;padding:6px 12px">نسخة تجربة لا تُنشر · <a href="/arihna/" style="color:#fff">افتح الموقع الأصلي</a></div><script>
+</style></head><body>
+<script>
 const V=new URLSearchParams(location.search).get('v')||'a';
 const w=ms=>new Promise(r=>setTimeout(r,ms));
 const hide=d=>{const s=d.createElement('style');s.textContent='::-webkit-scrollbar{display:none}*{scrollbar-width:none}';d.head.append(s)};
@@ -19,6 +18,17 @@ b:[['../tahiyya/',async d=>{d.getElementById('watch').scrollIntoView();}],
 c:[...Array(10).keys()].map(n=>['../tahiyya/',async d=>{d.getElementById('quizbtn').click();await w(700);for(let k=0;k<=n;k++){d.querySelector('#qbody .opt[data-k="0"]').click();await w(120);if(k<n)d.getElementById('qnext').click();await w(120);}}]),
 d:[...['.rvlist>li:nth-child(3)','.rvlist>li:nth-child(6)','.rvnotes li:nth-child(3)','.rvnotes li:last-child'].map((s,j)=>['../tahiyya/',async d=>{d.getElementById('revbtn').click();await w(1800);d.querySelector('#rvbody '+s).scrollIntoView({block:j==3?'end':'start'});}])]
 }[V];
-const I=new URLSearchParams(location.search).get('i');(I?I.split(',').map(k=>S[+k]):S).forEach(([u,f])=>{const p=document.createElement('div');p.className='p';const i=document.createElement('iframe');i.src=u;i.onload=async()=>{const d=i.contentDocument;hide(d);await w(1200);try{await f(d)}catch(e){console.log(e)}};p.append(i);document.body.append(p);});
-</script><!--tathbit--><script src="../tathbit/tathbit.js?v=103e268a" defer></script><!--/tathbit-->
-</body></html>
+if(V==='t'){(async()=>{const out=document.createElement('pre');out.style.cssText='font:16px/1.7 sans-serif;white-space:pre-wrap;height:960px;overflow:auto;width:1700px';document.body.append(out);const log=t=>out.textContent+=t+'\n';
+ const f=document.createElement('iframe');f.style.cssText='position:absolute;left:-2000px;width:390px';f.src='../tahiyya/?z='+Date.now();document.body.append(f);await new Promise(r=>f.onload=r);await w(1500);const W=f.contentWindow,d=f.contentDocument;
+ for(const mode of ['صحيح','خطأ']){d.getElementById('quizbtn').click();await w(700);
+  for(let k=0;k<10;k++){const os=[...d.querySelectorAll('#qbody .opt')];const pos=os.findIndex(o=>o.dataset.k==='0');const b=mode==='صحيح'?os[pos]:os.find(o=>o.dataset.k!=='0');const t=b.innerText.replace(/\s+/g,' ');b.click();await w(150);const c=[...d.querySelectorAll('#qbody .opt')].map(o=>o.className.replace('opt','').trim()||'-').join('/');log(mode+' '+(k+1)+' | موضع الصواب '+(pos+1)+' | اخترت: '+t+' | '+c+' | '+d.querySelector('#qbody').innerText.replace(/\s+/g,' ').match(/إجابة صحيحة|إجابة غير[^ ]* [^ ]*|الصواب[^.]*|ليست[^.]*/));if(k<9){d.getElementById('qnext').click();await w(150);}}
+  const n=d.getElementById('qnext');if(n){n.click();await w(900);}log('النتيجة: '+d.getElementById('qbody').innerText.replace(/\s+/g,' ').slice(0,300));const x=[...d.querySelectorAll('#qbox button')].find(b=>/إغلاق/.test(b.getAttribute('aria-label')||''));x&&x.click();await w(600);}
+ W.open=(u)=>{log('فتح: '+decodeURIComponent(u));return {}};try{Object.defineProperty(W.navigator,'share',{value:o=>{log('مشاركة: '+JSON.stringify(o));return Promise.resolve()},configurable:true})}catch(e){}
+ try{Object.defineProperty(W.navigator,'clipboard',{value:{writeText:t=>{log('نسخ: '+t);return Promise.resolve()}},configurable:true})}catch(e){log('clip '+e)}
+ for(const b of d.querySelectorAll('main button'))if(/شارك عبر|نسخ الرابط/.test(b.innerText)){b.click();await w(500);}
+ log('الروابط: '+[...d.querySelectorAll('a.arrow,.zrc')].map(a=>a.href.replace(location.origin,'')).join(' | '));
+ const v=d.querySelector('video');log('المقطع: '+(v&&(v.currentSrc||v.src||v.querySelector('source')&&v.querySelector('source').src)));const q=document.createElement('video');q.muted=true;q.src='../ep29-edu.mp4';q.onloadedmetadata=()=>log('مدة المقطع '+q.duration+' '+q.videoWidth+'x'+q.videoHeight);q.load();
+ for(const u of ['../ep29.jpg','../tahiyya/og.jpg','../tahiyya/waraqa/','../jamaah/']){const r=await fetch(u);log(u+' '+r.status);}
+ const j=await (await fetch('../jamaah/')).text();log('سهم 28 إلى 29: '+/href="\.\.\/tahiyya\//.test(j));log('انتهى');})()}
+else{const _=0;const I=new URLSearchParams(location.search).get('i');(I?I.split(',').map(k=>S[+k]):S).forEach(([u,f])=>{const p=document.createElement('div');p.className='p';p.setAttribute('aria-hidden','true');const i=document.createElement('iframe');i.src=u+(u.includes('?')?'&':'?')+'z='+Date.now();i.onload=async()=>{const d=i.contentDocument;hide(d);await w(1200);try{await f(d)}catch(e){console.log(e)}};p.append(i);document.body.append(p);});}
+</script></body></html>
