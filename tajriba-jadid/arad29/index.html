@@ -14,7 +14,9 @@ const S={a:[['../tahiyya/',async()=>{}],
 b:[['../tahiyya/',async d=>{d.getElementById('watch').scrollIntoView();}],
  ['../tahiyya/',async d=>{const f=d.querySelector('.pfold');f.open=true;await w(400);d.getElementById('revbtn').scrollIntoView({block:'start'});}],
  ['../',async()=>{}],
- ['../',async d=>{d.getElementById('list').scrollIntoView({block:'end'});}]],
+ ['../',async d=>{d.getElementById('list').scrollIntoView({block:'end'});}],
+ ['../jamaah/',async()=>{}],
+ ['../tahiyya/waraqa/',async()=>{}]],
 c:[...Array(10).keys()].map(n=>['../tahiyya/',async d=>{d.getElementById('quizbtn').click();await w(700);for(let k=0;k<=n;k++){d.querySelector('#qbody .opt[data-k="0"]').click();await w(120);if(k<n)d.getElementById('qnext').click();await w(120);}}]),
 d:[...['.rvlist>li:nth-child(3)','.rvlist>li:nth-child(6)','.rvnotes li:nth-child(3)','.rvnotes li:last-child'].map((s,j)=>['../tahiyya/',async d=>{d.getElementById('revbtn').click();await w(1800);d.querySelector('#rvbody '+s).scrollIntoView({block:j==3?'end':'start'});}])]
 }[V];
