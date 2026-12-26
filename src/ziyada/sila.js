@@ -29,7 +29,8 @@ module.exports = {
   'tilawa':   ['sahw', 'sifa'],
   'tarawih':  ['qiyam', 'masbuq'],
   'jamaah':   ['masbuq', 'usra'],
-  'tahiyya':  ['jamaah', 'nahy'],
+  'tahiyya':  ['ijaba', 'nahy'],
+  'ijaba':    ['tahiyya', 'jamaah'],
   // مفتاح الصلاة: أحكام الطهارة
   'shurut-wudu': ['furud-wudu', 'shurut'],
   'furud-wudu':  ['sifat-wudu', 'shurut-wudu'],

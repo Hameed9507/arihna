@@ -28,7 +28,7 @@ module.exports = function waraqa({ e, quiz, brand, epLabel, url, back, qr, glue,
 <div class="sum">
 <h2>ثانيًا: ملخص الحلقة${e.count ? ` <small>(${esc(e.count)})</small>` : ''}</h2>
 <ol class="it">${(e.items || []).map((t, k) => `<li><b>${AD(k + 1)}</b><span>${T(t)}</span></li>`).join('')}</ol>
-${(e.notes || []).length ? `<div class="tz"><h3>تذكّر</h3><ul>${e.notes.map(t => `<li>${T(t)}</li>`).join('')}</ul></div>` : ''}
+${(e.notes || []).length ? `<div class="tz"><h3>تذكّر</h3><ul>${e.notes.map(t => `<li>${T(t).replace(/\n/g, '<br>')}</li>`).join('')}</ul></div>` : ''}
 ${e.src ? `<p class="src">${esc(AD(e.src))}</p>` : ''}</div>
 <footer class="ft">إعداد: حميد بن علي هزازي · ${site}</footer></section>`;
   const key = `<section class="sheet key">${head('نموذج الإجابة للمعلم')}

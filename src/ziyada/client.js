@@ -13,7 +13,7 @@ function zRev(e){
 // فتح الحلقة على بند بعينه (#b3 بند #t2 تذكّر): تُفتح المراجعة ويُبرز البند
 function zHit(kind,i){
  const li=$('rvbody').querySelectorAll(kind==='b'?'.rvlist>li':'.rvnotes li')[i-1];if(!li)return;
- li.classList.add('zhit');setTimeout(()=>li.scrollIntoView({block:'center',behavior:'smooth'}),350);
+ const kd=li.querySelector('details');if(kd)kd.open=true;li.classList.add('zhit');setTimeout(()=>li.scrollIntoView({block:'center',behavior:'smooth'}),350);
 }
 // ٥ راجع ما أخطأت فيه: إعادة الأسئلة التي فاتتك وحدها
 function zMiss(){
