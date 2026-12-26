@@ -191,7 +191,8 @@ const X = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="curre
 // يُبنى ملف واحد bahth.js فيه نص المراجعة المعتمد للقسمين والعبارات الدارجة، ويُضاف إلى كل صفحة.
 // ما يُضاف إلى الصفحتين الأم يكون بين <!--bahth--> و<!--/bahth-->، ويُحذف قبل توليد صفحات الحلقات.
 const unT = require('../tathbit/unapply.js'); // ميزة «أضف الموقع إلى جوالك»: تُزال قبل البناء ثم يعيدها apply.js في آخر الملف
-const unB = h => h.replace(/<!--(bahth|raisiya|ziyada)-->[\s\S]*?<!--\/\1-->\n?/g, '').replace(/\/\*z\*\/[\s\S]*?\/\*\/z\*\//g, '');
+const FAHS = require('../fahs/fix.js'); // إصلاحات 26 ديسمبر وألوان الليل: تُزال قبل البناء ثم تعاد في آخر الملف
+const unB = h => FAHS.strip(h).replace(/<!--(bahth|raisiya|ziyada)-->[\s\S]*?<!--\/\1-->\n?/g, '').replace(/\/\*z\*\/[\s\S]*?\/\*\/z\*\//g, '');
 const ORN = '<svg class="orn" viewBox="0 0 320 40" aria-hidden="true"><defs><linearGradient id="orng" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="0"><stop offset="0" style="stop-color:var(--accent);stop-opacity:0"/><stop offset=".5" style="stop-color:var(--accent);stop-opacity:.9"/><stop offset="1" style="stop-color:var(--accent);stop-opacity:0"/></linearGradient></defs><path d="M10 26H132M188 26H310" stroke="url(#orng)" stroke-width="2" stroke-linecap="round"/><path d="M142 32V20Q160 2 178 20V32" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/><rect x="155.5" y="18" width="9" height="11" rx="2.5" fill="#FFE7A8" stroke="var(--accent)" stroke-width="1.8"/><circle cx="136" cy="26" r="2.2" fill="var(--accent)"/><circle cx="184" cy="26" r="2.2" fill="var(--accent)"/></svg>';
 const LENS = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>';
 const SXBTN = `<button class="sxo" type="button" data-sx aria-expanded="false" aria-controls="sx" aria-label="ابحث عن حكم"><i>${LENS}</i>ابحث</button>`;
@@ -435,3 +436,4 @@ if (MODE === 'trial') {
 console.log('pages:', built, 'mode:', MODE);
 // ===== إعادة ميزة «أضف الموقع إلى جوالك» على الصفحات المبنية =====
 if (fs.existsSync(path.join(ROOT, 'src/tathbit/apply.js'))) require('child_process').execFileSync(process.execPath, [path.join(ROOT, 'src/tathbit/apply.js'), MODE], { stdio: 'inherit' });
+require('child_process').execFileSync(process.execPath, [path.join(ROOT, 'src/fahs/fix.js'), MODE], { stdio: 'inherit' });
