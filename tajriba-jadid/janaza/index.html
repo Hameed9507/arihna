@@ -205,7 +205,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 16px 40px
 .rvnotes li.kf summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:8px}
 .rvnotes li.kf .ln{display:block;text-wrap:balance}
 .rvnotes li.kf .ln:nth-of-type(even){margin-bottom:5px}
-.rvnotes li.kf details>span,.rvnotes li.kf p{margin-inline-end:-30px}
+.rvnotes li.kf details>span,.rvnotes li.kf p{display:block;margin-inline:-42px -30px;font-size:16px}
 .rvnotes li.kf p{margin-block:2px 8px}
 .rvnotes li.kf .by{display:block;margin-bottom:4px;font-weight:900}
 .rvnotes li.hd small{display:block;margin-top:2px;font:700 14px Tajawal;color:var(--soft)}
@@ -1315,7 +1315,7 @@ INIT=cur.id;
 // ===== الاختبار =====
 const LET=['أ','ب','ج','د'];
 const fmt=t=>t.replace(/ﷺ/g,'<span class="saw">ﷺ</span>');
-const KEEP=['فتاوى اللجنة الدائمة','رضي الله عنهما','رضي الله عنها','رضي الله عنه','رسول الله','الشيخ ابن باز','ابن عمر','عبد الله','الثالث عشر','اللجنة الدائمة','أول ذي الحجة','ذي الحجة','عند الشهادتين ما جاء','الصلاة خير من النوم','أقامها الله وأدامها','من رواية البيهقي','ابن باز والألباني'];
+const KEEP=['فتاوى اللجنة الدائمة','رضي الله عنهما','رضي الله عنها','رضي الله عنه','رسول الله','الشيخ ابن باز','ابن عمر','عبد الله','الثالث عشر','اللجنة الدائمة','أول ذي الحجة','ذي الحجة','عند الشهادتين ما جاء','الصلاة خير من النوم','أقامها الله وأدامها','ثابتة من رواية البيهقي','باز والألباني','أذان الفجر','«قل كما يقولون','فسل تعطه','غفر له ذنبه','«إنك لا','الله أكبر','رقم ٢٣٦٩٤','رقم ١٥٥٨٩','رقم ١٣٢٦٨','رقم ٣٩٤٣','رقم ٢٠٤٠٢','رقم ١٧٠٢٣','رقم ١٥٢٤٢'];
 const keep=t=>KEEP.reduce((s,p)=>s.split(p).join(p.replace(/ /g,'\u00A0')),t).replace(/\s+(بن|ﷺ)(?=[\s\u00A0».:]|$)/g,'\u00A0$1').replace(/(\sبن)\s/g,'$1\u00A0');
 const glue=t=>keep(t).replace(/(?<=^|[\s\u00A0])(لا|في|إلى|على|عن|من|حتى|أن|أو|ثم|قبل|بعد|حين|عند|التي|الذين|ولا|ولو|وفي|وإلى|ومن|وعلى|وأن|وحتى|إن|وإن|فإن|إذا|وإذا|مع|أي|كما|أما|وأما|يوم|قال|غير)\s/g,'$1\u00A0');
 const noteLi=t=>{if(t.includes('\n')){const[h,p,d]=t.split('\n');return noteLi(d).replace('<li class="hd"><i></i><span>',()=>`<li class="hd kf"><i></i><details><summary>${fmt(glue(h))}</summary><p>${fmt(glue(p))}</p><span>`).replace('</span></li>','</span></details></li>').replace(/(«)([^»]+)(»)/,(m,a,b,c)=>(a+b+c).split(/\s(?=ثم\sقال\s)|(?<!ثم|إذا)\s(?=(?:قال|فقال|من\sقلبه)\s)/).map(x=>`<span class="ln">${x}</span>`).join(' '));}t=glue(t);const m=t.match(/^([^«]*)(«[^»]+»)\s*((?:(?:جزء\sمن\sحديث\s)?رواه|متفق).*)$/);return m?`<li class="hd"><i></i><span>${m[1]?`<em class="by${/^قصة/.test(m[1])?' ti':''}">${fmt(m[1])}</em>`:''}${fmt(m[2])}<small>${m[3].replace(/\.\s(?=ومعنى)/,'<br>').replace(/\.\s((?:ويقال\sعند|فأجب\s).*)$/,'</small><em class="by af">$1</em><small hidden>')}</small></span></li>`:`<li><i></i><span>${fmt(t)}</span></li>`};
