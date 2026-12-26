@@ -31,6 +31,7 @@ module.exports = {
   'jamaah':   ['masbuq', 'usra'],
   'tahiyya':  ['ijaba', 'nahy'],
   'ijaba':    ['tahiyya', 'jamaah'],
+  'sutra':    ['masbuq'],
   // مفتاح الصلاة: أحكام الطهارة
   'shurut-wudu': ['furud-wudu', 'shurut'],
   'furud-wudu':  ['sifat-wudu', 'shurut-wudu'],

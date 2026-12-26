@@ -7,7 +7,7 @@ const ROOT = path.resolve(__dirname, '../..');
 const MODE = process.argv[2] === 'live' ? 'live' : 'trial';
 const SITE = 'https://hameed9507.github.io/arihna/';
 
-const ORDW = ['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة','التاسعة','العاشرة','الحادية عشرة','الثانية عشرة','الثالثة عشرة','الرابعة عشرة','الخامسة عشرة','السادسة عشرة','السابعة عشرة','الثامنة عشرة','التاسعة عشرة','العشرون','الحادية والعشرون','الثانية والعشرون','الثالثة والعشرون','الرابعة والعشرون','الخامسة والعشرون','السادسة والعشرون','السابعة والعشرون','الثامنة والعشرون','التاسعة والعشرون','الثلاثون'];
+const ORDW = ['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة','التاسعة','العاشرة','الحادية عشرة','الثانية عشرة','الثالثة عشرة','الرابعة عشرة','الخامسة عشرة','السادسة عشرة','السابعة عشرة','الثامنة عشرة','التاسعة عشرة','العشرون','الحادية والعشرون','الثانية والعشرون','الثالثة والعشرون','الرابعة والعشرون','الخامسة والعشرون','السادسة والعشرون','السابعة والعشرون','الثامنة والعشرون','التاسعة والعشرون','الثلاثون','الحادية والثلاثون'];
 const AD = s => String(s).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const KEEP = ['رضي الله عنهما','رضي الله عنها','رضي الله عنه','رسول الله','الشيخ ابن باز','اللجنة الدائمة','ذي الحجة','صلاة الكسوف','صلاة العيد','صلاة الجمعة'];
@@ -203,7 +203,7 @@ const SXV = (function buildSearch() {
   SECTIONS.forEach((S, si) => {
     grab(unB(fs.readFileSync(path.join(ROOT, S.src), 'utf8')), 'EPS').filter(e => e.ready).forEach(e => E.push({
       id: e.id, n: e.n, t: e.title, c: e.count || '', a: e.accent, b: e.btn || e.accent, s: e.src ? AD(e.src) : '', u: S.sub + e.id + '/',
-      l: (si ? 'مفتاح الصلاة' : 'أحكام الصلاة') + ' · الحلقة ' + ORDW[e.n - 1], I: e.items || [], N: (e.notes || []).map(t => t.replace(/\n/g, ' · ')),
+      l: (si ? 'مفتاح الصلاة' : 'أحكام الصلاة') + ' · الحلقة ' + ORDW[e.n - 1], I: e.items || [], N: (e.notes || []).map(t => t.replace(/\n+/g, ' · ')),
     }));
   });
   const ids = new Set(E.map(e => e.id));
@@ -336,7 +336,7 @@ for (const [si, S] of SECTIONS.entries()) {
       ? `<a class="arrow" href="../${x.id}/" data-l="${label.replace('الحلقة ', '')}" aria-label="${label}: ${esc(x.title)}">${svg}</a>`
       : `<span class="arrow off" aria-hidden="true">${svg}</span>`;
     const top = `<nav class="pbar" aria-label="السلسلة"><a class="pbrand" href="../"><b>أرِحنا بها</b><small>${S.brand}</small></a><span class="pacts">${SXBTN}<button class="pall" type="button" data-drw aria-expanded="false" aria-controls="drw">${GRID}كل الحلقات</button></span></nav>
-<div class="band phead"><div class="wrap"><div class="titlerow">${arrow(prev, '', 'الحلقة السابقة', AR_R)}<div class="tt"><div class="epno"><span>الحلقة ${ORDW[e.n - 1].replace(/ /g, '\u00A0')}</span>${e.count ? ` <span>· ${esc(e.count)}</span>` : ''}</div><h1>${saw(noLone(t))}</h1></div>${arrow(next, '', 'الحلقة التالية', AR_L)}</div><div class="marc"><div class="arcade" id="arcade" aria-label="حلقات السلسلة"></div></div>${e.ask ? `<p class="pask">${e.askLines ? askLinesHtml(e.askLines, e.askQ) : askHtml(e.ask, S.sub === 'tahara/')}</p>` : ''}</div></div>
+<div class="band phead"><div class="wrap"><div class="titlerow">${arrow(prev, '', 'الحلقة السابقة', AR_R)}<div class="tt"><div class="epno"><span>الحلقة ${ORDW[e.n - 1].replace(/ /g, '\u00A0')}</span>${e.count ? ` <span>· ${esc(e.count)}</span>` : ''}</div><h1${e.n>30&&/ي$/.test(t)?' style="padding-bottom:.2em"':''}>${saw(noLone(t))}</h1></div>${arrow(next, '', 'الحلقة التالية', AR_L)}</div><div class="marc"><div class="arcade" id="arcade" aria-label="حلقات السلسلة"></div></div>${e.ask ? `<p class="pask">${e.askLines ? askLinesHtml(e.askLines, e.askQ) : askHtml(e.ask, S.sub === 'tahara/')}</p>` : ''}</div></div>
 <script>(function(){var h=document.querySelector('.phead h1');if(!h)return;function fit(){h.style.fontSize='';var s=parseFloat(getComputedStyle(h).fontSize);while(h.scrollWidth>h.clientWidth+1&&s>26){s-=1;h.style.setProperty('font-size',s+'px','important');}}fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('resize',fit);})();</script>
 `;
     const O = OTHER[si];
@@ -349,7 +349,7 @@ for (const [si, S] of SECTIONS.entries()) {
 </div></div>
 <script>(function(){var d=document.getElementById('drw'),sy=0;function op(ev){sy=scrollY;var dn=[];try{dn=JSON.parse(localStorage.getItem('${si ? 'tahara' : 'arihna'}:done')||'[]')}catch(_){}d.querySelectorAll('.dec[data-id]').forEach(function(x){x.classList.toggle('done',dn.indexOf(x.dataset.id)>-1)});d.hidden=false;document.body.style.overflow='hidden';document.querySelectorAll('[data-drw]').forEach(function(b){b.setAttribute('aria-expanded','true')});var cu=d.querySelector('.dec.cur');if(cu){var r=cu.getBoundingClientRect();d.scrollTop=Math.max(0,r.top-d.clientHeight/2+r.height/2);}if(ev&&ev.detail===0){var c=d.querySelector('[data-close]');if(c)c.focus({preventScroll:true});}}
 function cl(){d.hidden=true;document.body.style.overflow='';scrollTo(0,sy);document.querySelectorAll('[data-drw]').forEach(function(b){b.setAttribute('aria-expanded','false')});}
-document.querySelectorAll('[data-drw]').forEach(function(b){b.addEventListener('click',op)});function ctr(){var a=document.getElementById('arcade'),c=a&&a.querySelector('.arc[aria-current=true]');if(c)a.scrollLeft=c.offsetLeft-a.clientWidth/2+c.clientWidth/2;}addEventListener('load',ctr);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ctr);d.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',cl)});addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!d.hidden)cl();});})();</script>
+document.querySelectorAll('[data-drw]').forEach(function(b){b.addEventListener('click',op)});function ctr(){var a=document.getElementById('arcade'),c=a&&a.querySelector('.arc[aria-current=true]');if(c)${e.n>30&&!si?'{var x=a.getBoundingClientRect(),y=c.getBoundingClientRect();a.scrollLeft+=y.left+y.width/2-x.left-x.width/2}':'a.scrollLeft=c.offsetLeft-a.clientWidth/2+c.clientWidth/2;'}}addEventListener('load',ctr);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ctr);d.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',cl)});addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!d.hidden)cl();});})();</script>
 `;
     h = must(h, '<main>', top + '<main>');
     h = must(h, '<footer>', drw + '<footer>');
