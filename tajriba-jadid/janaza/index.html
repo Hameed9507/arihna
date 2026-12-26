@@ -203,7 +203,10 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 16px 40px
 .rvnotes li.kf summary::after{content:'';flex:none;width:10px;height:10px;margin:0 4px 5px;border:solid var(--qa);border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .25s}
 .rvnotes li.kf details[open]>summary::after{transform:rotate(-135deg);margin-bottom:-5px}
 .rvnotes li.kf summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:8px}
-.rvnotes li.kf p{margin:2px 0 8px}
+.rvnotes li.kf .ln{display:block;text-wrap:balance}
+.rvnotes li.kf .ln:nth-of-type(even){margin-bottom:5px}
+.rvnotes li.kf details>span,.rvnotes li.kf p{margin-inline-end:-30px}
+.rvnotes li.kf p{margin-block:2px 8px}
 .rvnotes li.kf .by{display:block;margin-bottom:4px;font-weight:900}
 .rvnotes li.hd small{display:block;margin-top:2px;font:700 14px Tajawal;color:var(--soft)}
 .rvnotes{margin-top:24px;padding:0;overflow:hidden;background:color-mix(in srgb,var(--qa) 9%,#fff);border:1.5px solid var(--qa)}
@@ -1312,10 +1315,10 @@ INIT=cur.id;
 // ===== الاختبار =====
 const LET=['أ','ب','ج','د'];
 const fmt=t=>t.replace(/ﷺ/g,'<span class="saw">ﷺ</span>');
-const KEEP=['فتاوى اللجنة الدائمة','رضي الله عنهما','رضي الله عنها','رضي الله عنه','رسول الله','الشيخ ابن باز','ابن عمر','عبد الله','الثالث عشر','اللجنة الدائمة','أول ذي الحجة','ذي الحجة'];
+const KEEP=['فتاوى اللجنة الدائمة','رضي الله عنهما','رضي الله عنها','رضي الله عنه','رسول الله','الشيخ ابن باز','ابن عمر','عبد الله','الثالث عشر','اللجنة الدائمة','أول ذي الحجة','ذي الحجة','عند الشهادتين ما جاء','الصلاة خير من النوم','أقامها الله وأدامها','من رواية البيهقي','ابن باز والألباني'];
 const keep=t=>KEEP.reduce((s,p)=>s.split(p).join(p.replace(/ /g,'\u00A0')),t).replace(/\s+(بن|ﷺ)(?=[\s\u00A0».:]|$)/g,'\u00A0$1').replace(/(\sبن)\s/g,'$1\u00A0');
 const glue=t=>keep(t).replace(/(?<=^|[\s\u00A0])(لا|في|إلى|على|عن|من|حتى|أن|أو|ثم|قبل|بعد|حين|عند|التي|الذين|ولا|ولو|وفي|وإلى|ومن|وعلى|وأن|وحتى|إن|وإن|فإن|إذا|وإذا|مع|أي|كما|أما|وأما|يوم|قال|غير)\s/g,'$1\u00A0');
-const noteLi=t=>{if(t.includes('\n')){const[h,p,d]=t.split('\n');return noteLi(d).replace('<li class="hd"><i></i><span>',()=>`<li class="hd kf"><i></i><details><summary>${fmt(glue(h))}</summary><p>${fmt(glue(p))}</p><span>`).replace('</span></li>','</span></details></li>').replace(/\s(?=ثم\sقال\s)/g,'<br>');}t=glue(t);const m=t.match(/^([^«]*)(«[^»]+»)\s*((?:(?:جزء\sمن\sحديث\s)?رواه|متفق).*)$/);return m?`<li class="hd"><i></i><span>${m[1]?`<em class="by${/^قصة/.test(m[1])?' ti':''}">${fmt(m[1])}</em>`:''}${fmt(m[2])}<small>${m[3].replace(/\.\s(?=ومعنى)/,'<br>').replace(/\.\s((?:ويقال\sعند|فأجب\s).*)$/,'</small><em class="by af">$1</em><small hidden>')}</small></span></li>`:`<li><i></i><span>${fmt(t)}</span></li>`};
+const noteLi=t=>{if(t.includes('\n')){const[h,p,d]=t.split('\n');return noteLi(d).replace('<li class="hd"><i></i><span>',()=>`<li class="hd kf"><i></i><details><summary>${fmt(glue(h))}</summary><p>${fmt(glue(p))}</p><span>`).replace('</span></li>','</span></details></li>').replace(/(«)([^»]+)(»)/,(m,a,b,c)=>(a+b+c).split(/\s(?=ثم\sقال\s)|(?<!ثم|إذا)\s(?=(?:قال|فقال|من\sقلبه)\s)/).map(x=>`<span class="ln">${x}</span>`).join(' '));}t=glue(t);const m=t.match(/^([^«]*)(«[^»]+»)\s*((?:(?:جزء\sمن\sحديث\s)?رواه|متفق).*)$/);return m?`<li class="hd"><i></i><span>${m[1]?`<em class="by${/^قصة/.test(m[1])?' ti':''}">${fmt(m[1])}</em>`:''}${fmt(m[2])}<small>${m[3].replace(/\.\s(?=ومعنى)/,'<br>').replace(/\.\s((?:ويقال\sعند|فأجب\s).*)$/,'</small><em class="by af">$1</em><small hidden>')}</small></span></li>`:`<li><i></i><span>${fmt(t)}</span></li>`};
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const CHECK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 let QS=null, lastFocus=null;
