@@ -476,6 +476,11 @@ footer{text-wrap:balance}
 @media(hover:hover){.zqanat:hover{background:color-mix(in srgb,#1E9E58 14%,var(--card))}}
 </style><!--/ziyada-->
 <!--tathbit--><link rel="manifest" href="../tahara/manifest.webmanifest"><link rel="icon" type="image/png" href="../tathbit/tahara/icon-192.png"><link rel="apple-touch-icon" href="../tathbit/tahara/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="مفتاح الصلاة"><meta name="theme-color" content="#EEF7FD" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#121B22" media="(prefers-color-scheme: dark)"><link rel="stylesheet" href="../tathbit/tathbit.css?v=103e268a"><!--/tathbit-->
+<style>/* إصلاح تزاحم الأبواب: سحب على الجوال، وكلها ظاهرة على الآيباد والحاسوب */
+.arc b{max-width:5em;margin-inline:auto}#swipe:not([hidden]){display:block;font-weight:500}
+@media(max-width:759px){.arow{width:max-content}.arc{flex:none;width:clamp(92px,24vw,106px)}.arc:last-child{width:calc(clamp(92px,24vw,106px) + 10px)}}
+@media(min-width:760px){.arc:last-child{flex:1 1 10px}}
+@media(min-width:1100px){.arcade{width:min(900px,calc(100vw - 40px))}}</style>
 </head>
 <body>
 <header class="band" style="padding-bottom:0;padding-top:10px">
@@ -488,7 +493,7 @@ footer{text-wrap:balance}
   <div class="ref">رواه أبو داود</div>
   <p class="start"><button class="cta" id="cta" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff" opacity=".22"/><path d="M15.8 12 9.6 15.9V8.1z" fill="#fff"/></svg><span id="ctatxt"></span><small id="ctadur"></small></button></p>
   <div class="arcade" id="arcade" aria-label="حلقات السلسلة"></div>
-  <p class="avail">المتاح الآن ثماني حلقات من عشر<span id="swipe" hidden></span></p><details class="plan"><summary>خطة الحلقات العشر</summary><h4>متاح الآن</h4><ol><li class="on">شروط الوضوء</li><li class="on">فروض الوضوء</li><li class="on">صفة الوضوء</li><li class="on">نواقض الوضوء</li><li class="on">المسح على الخفين والجوارب</li><li class="on">الغسل</li><li class="on">الحيض والنفاس</li><li class="on">التيمم</li></ol><h4>الحلقات القادمة</h4><ol start="9"><li>الاستنجاء وإزالة النجاسة</li><li>أخطاء شائعة في الطهارة</li></ol></details>
+  <p class="avail">المتاح الآن ثماني حلقات من عشر<span id="swipe" hidden>اسحب لترى بقية الحلقات</span></p><details class="plan"><summary>خطة الحلقات العشر</summary><h4>متاح الآن</h4><ol><li class="on">شروط الوضوء</li><li class="on">فروض الوضوء</li><li class="on">صفة الوضوء</li><li class="on">نواقض الوضوء</li><li class="on">المسح على الخفين والجوارب</li><li class="on">الغسل</li><li class="on">الحيض والنفاس</li><li class="on">التيمم</li></ol><h4>الحلقات القادمة</h4><ol start="9"><li>الاستنجاء وإزالة النجاسة</li><li>أخطاء شائعة في الطهارة</li></ol></details>
   <p class="prog" id="prog" hidden></p>
  </div>
 </header>
