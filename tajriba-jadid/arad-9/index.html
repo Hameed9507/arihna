@@ -1,6 +1,6 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>معاينة الجوال (تجربة)</title><style>
 body{margin:0;background:#D9D2C6;height:992px;display:flex;justify-content:center;align-items:center;gap:22px;overflow:hidden}
-.p{width:440px;height:952px;border-radius:44px;overflow:hidden;border:7px solid #222;box-sizing:border-box;background:#fff;position:relative}
+.p{visibility:hidden;width:440px;height:952px;border-radius:44px;overflow:hidden;border:7px solid #222;box-sizing:border-box;background:#fff;position:relative}
 iframe{width:390px;height:860px;border:0;transform-origin:top right;transform:scale(1.0923);display:block}
 </style></head><body aria-hidden="true"><script>
 const V=new URLSearchParams(location.search).get('v')||'a';
@@ -20,4 +20,5 @@ c:[...Array(10).keys()].map(n=>[E,async d=>{d.getElementById('quizbtn').click();
 const I=new URLSearchParams(location.search).get('i');(I?I.split(',').map(k=>S[+k]):S).forEach(([u,f])=>{const p=document.createElement('div');p.className='p';p.setAttribute('aria-hidden','true');p.inert=true;const i=document.createElement('iframe');i.src=u;i.onload=async()=>{const d=i.contentDocument;hide(d);await w(1200);try{await f(d)}catch(e){console.log(e)}};p.append(i);document.body.append(p);});
 if(new URLSearchParams(location.search).get('pad')){const c=document.createElement('style');c.textContent='.p{width:706px;height:952px;border-radius:30px}iframe{width:820px;height:1106px;transform:scale(.8439)}';document.head.append(c);}
 if(new URLSearchParams(location.search).get('lap')){const c=document.createElement('style');c.textContent='.p{width:1720px;height:982px;border-radius:14px}iframe{width:1440px;height:820px;transform:scale(1.1847)}';document.head.append(c);}
+setTimeout(()=>{const c=document.createElement('style');c.textContent='.p{visibility:visible!important}';document.head.append(c);},5000);
 </script></body></html>
