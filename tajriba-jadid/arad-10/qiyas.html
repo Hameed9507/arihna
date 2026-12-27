@@ -11,5 +11,5 @@ if(S.includes('n')){$('.rvnotes details').forEach(e=>e.open=true);await w(300);$
 }
 if(S.includes('q')){const g=await load(E,wd);g.getElementById('quizbtn').click();await w(700);for(let k=0;k<10;k++){const b=g.getElementById('qbody');b.querySelector('.opt[data-k="0"]').click();await w(150);[...b.querySelectorAll('*')].filter(e=>e.children.length===0||[...e.childNodes].some(n=>n.nodeType===3&&n.data.trim().length>12)).forEach(e=>{if(!e.closest('svg')&&e.textContent.trim().length>14&&![...e.children].some(c=>c.textContent.length>14))rep('سؤال'+(k+1),e)});g.getElementById('qnext').click();await w(200)}}
 if(S.includes('k')&&wd!==390){const g=await load(E+'waraqa/',wd);[...g.querySelectorAll('.qs p,.op li,.it li,.tz li,.src,.ky p')].forEach((e,i)=>rep('ورقة'+i,e))}
-document.getElementById('o').textContent=out}document.getElementById('o').textContent=out+'\nتم';})().catch(e=>document.getElementById('o').textContent=out+'\nخطأ '+e.stack);
+document.getElementById('o').textContent=out}document.querySelectorAll('iframe').forEach(f=>f.remove());document.getElementById('o').textContent=out+'\nتم';})().catch(e=>document.getElementById('o').textContent=out+'\nخطأ '+e.stack);
 </script></body></html>
