@@ -1,0 +1,8 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="robots" content="noindex"><title>قياس</title><pre id="o" style="font:20px monospace;direction:ltr">...</pre><iframe id="f" style="width:900px;height:300px;visibility:hidden" ></iframe><script>
+f.onload=async()=>{const w=f.contentWindow,d=f.contentDocument;await d.fonts.ready;await new Promise(r=>setTimeout(r,800));const b=d.body,st=d.querySelector('.stu'),k=d.querySelector('.key'),out=['PH '+(273*96/25.4-16).toFixed(0)];
+const css=`.tq .qs>li{padding:1px 0}.tq .qs p,.tq .op li{line-height:1.3}.tq .who{row-gap:0}.tq .n{margin-top:0}
+.ts .it li{line-height:1.36}.ts .tz li{line-height:1.38}.ts .src{line-height:1.35;margin-top:5px}.ts .ft{margin-top:5px;padding-top:3px}
+.tk .key .ky>li{padding:1px 0}.tk .kq,.tk .ka{line-height:1.32}.tk .ka{margin:0}.tk .kx{line-height:1.27}.tk .key .n{margin-top:0}.tk .key .kk{margin:4px 0 2px}.tk .key .ft{margin-top:5px;padding-top:3px}`;const s=d.createElement('style');s.textContent=css;d.head.append(s);
+const cls=b.className.replace(/\bt[qsk]\b/g,'');
+for(const c of ['','tq ts tk']){b.className=cls+' '+c+' mz';for(const g of [12.5,12,11.75,11.5,11]){st.classList.remove('one');st.style.setProperty('--qf',13.5);st.style.setProperty('--sf',g);const t=st.getBoundingClientRect().top;out.push(`[${c}] sf ${g} q ${(d.querySelector('.qs').getBoundingClientRect().bottom-t).toFixed(0)} sum ${(d.querySelector('.stu .sum').getBoundingClientRect().height+d.querySelector('.stu .ft').getBoundingClientRect().height+16).toFixed(0)} key ${k.getBoundingClientRect().height.toFixed(0)}`);}}
+o.textContent=out.join('\n');f.style.visibility='hidden'};f.src='../tahara/akhta-tahara/waraqa/?t='+Date.now();</script></html>
