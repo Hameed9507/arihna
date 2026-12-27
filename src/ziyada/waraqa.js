@@ -13,7 +13,9 @@ function order(id, k, n) {
   return a;
 }
 // أوراق يزيد فيها سطر أو سؤال على صفحته فتُضيّق فراغاتها وحدها: tq الأسئلة و ts الملخص و tk نموذج الإجابة
-const TIGHT = { jumuah: 'tq', qada: 'tq', tayammum: 'ts tk', usra: 'tk' };
+const TIGHT = { jumuah: 'tq', qada: 'tq', tayammum: 'ts tk', usra: 'tk', istinja: 'ts' };
+// ملخص طويل: أسطر «تذكّر» متصلة بنقطة بينها كما في المادة المعتمدة، وخطه يبدأ أصغر قليلًا حتى يتسع له وجه واحد
+const FLOW = { istinja: 11.5 };
 module.exports = function waraqa({ e, quiz, brand, epLabel, url, back, qr, glue, dark, orn }) {
   const T = t => esc(glue(t).replace(/«[^»]{1,32}»/g, m => m.replace(/ /g, '\u00A0'))).replace(/ﷺ/g, '<span class="saw">ﷺ</span>');
   const opc = q => { const m = Math.max(...q.o.map(x => x.length)); return m <= 16 && q.o.length > 2 ? 'g' + q.o.length : 'w'; };
@@ -28,7 +30,7 @@ module.exports = function waraqa({ e, quiz, brand, epLabel, url, back, qr, glue,
 <div class="sum">
 <h2>ثانيًا: ملخص الحلقة${e.count ? ` <small>(${esc(e.count)})</small>` : ''}</h2>
 <ol class="it">${(e.items || []).map((t, k) => `<li><b>${AD(k + 1)}</b><span>${T(t)}</span></li>`).join('')}</ol>
-${(e.notes || []).length ? `<div class="tz"><h3>تذكّر</h3><ul>${e.notes.map(t => `<li>${T(t).replace(/\n+/g, '<br>')}</li>`).join('')}</ul></div>` : ''}
+${(e.notes || []).length ? `<div class="tz"><h3>تذكّر</h3><ul>${e.notes.map(t => `<li>${T(t).replace(/(.)\n+/g, (m, c) => FLOW[e.id] ? c + (c === '؟' ? ' ' : '. ') : c + '<br>')}</li>`).join('')}</ul></div>` : ''}
 ${e.src ? `<p class="src">${esc(AD(e.src))}</p>` : ''}</div>
 <footer class="ft">إعداد: حميد بن علي هزازي · ${site}</footer></section>`;
   const key = `<section class="sheet key">${head('نموذج الإجابة للمعلم')}
@@ -139,7 +141,7 @@ ${key}
 function fit(){var b=document.body;b.classList.add('mz');var t=st.getBoundingClientRect().top,q=st.querySelector('.qs'),sm=st.querySelector('.sum'),ft=st.querySelector('.ft');
 function h1(){return (b.classList.contains('nosum')?ft.getBoundingClientRect().bottom:q.getBoundingClientRect().bottom)-t}function h2(){return sm.getBoundingClientRect().height+ft.getBoundingClientRect().height+16}
 var f=13.5;st.style.setProperty('--qf',f);if(h1()<=PH){while(f<16){st.style.setProperty('--qf',f+.25);if(h1()>PH)break;f+=.25}}st.style.setProperty('--qf',f);
-var g=12.5;st.classList.remove('one');st.style.setProperty('--sf',g);if(h2()<=PH){while(g<18){var ng=g+.25;st.style.setProperty('--sf',ng);st.classList.toggle('one',ng>=14.5);if(h2()>PH)break;g=ng}}st.style.setProperty('--sf',g);st.classList.toggle('one',g>=14.5);
+var g=${FLOW[e.id] || 12.5};st.classList.remove('one');st.style.setProperty('--sf',g);if(h2()<=PH){while(g<18){var ng=g+.25;st.style.setProperty('--sf',ng);st.classList.toggle('one',ng>=14.5);if(h2()>PH)break;g=ng}}st.style.setProperty('--sf',g);st.classList.toggle('one',g>=14.5);
 b.classList.remove('mz')}
 function nos(){document.body.classList.toggle('nosum',!s.checked);fit();}s.addEventListener('change',nos);document.body.classList.toggle('nosum',!s.checked);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);else fit();addEventListener('beforeprint',fit);
 document.querySelectorAll('[data-p]').forEach(function(b){b.addEventListener('click',function(){document.body.classList.remove('p-stu','p-key');document.body.classList.add('p-'+b.dataset.p);var go=function(){setTimeout(function(){window.print();},60);};if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);else go();});});
