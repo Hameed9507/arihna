@@ -238,12 +238,13 @@ function ziyada(h) {
   after('function result(){', 'if(QS.sub){zSubRes();return;}');
   before("requestAnimationFrame(()=>requestAnimationFrame(()=>{$('qring')", 'zSoon(nx);');
   after("if(H0.endsWith('-review'))openReview(H0.slice(0,-7));", '\n' + ZJS);
+  if (h.includes('function nSec(')) { h = must(h, " const nx=ready[ready.indexOf(QS.e)+1];\n const msg=", " const nx=ready[ready.indexOf(QS.e)+1]||nSec(QS.e);\n const msg="); h = h.split('id="qgo">شاهد الحلقة التالية · ').join('id="qgo">${nx.href?\'ابدأ أحكام الصلاة\':\'شاهد الحلقة التالية\'} · '); }
   h = must(h, '</head>', `<!--ziyada--><style>\n${ZCSS}</style><!--/ziyada-->\n</head>`);
   return h;
 }
 // عدد الحلقات في بطاقة «أقسام السلسلة» يُحسب من الحلقات الجاهزة عند كل توليد حتى لا يبقى عدد قديم
 const TWN = {3:'ثلاث',4:'أربع',5:'خمس',6:'ست',7:'سبع',8:'ثماني',9:'تسع',10:'عشر'};
-const tahLine = n => n === 1 ? 'حلقة واحدة من عشر' : n === 2 ? 'حلقتان من عشر' : (TWN[n] || AD(n)) + ' حلقات من عشر';
+const tahLine = n => n === 10 ? 'عشر حلقات كاملة' : n === 1 ? 'حلقة واحدة من عشر' : n === 2 ? 'حلقتان من عشر' : (TWN[n] || AD(n)) + ' حلقات من عشر';
 const secsFix = h => h.replace(/(<b>أحكام الصلاة<\/b><small>)[^<]*(<\/small>)/g, (m, a, b) => a + AWORD(COUNTS[0]) + b)
   .replace(/(<b>أحكام الطهارة<\/b><small>)[^<]*(<\/small>)/g, (m, a, b) => a + tahLine(COUNTS[1]) + b);
 // ===== موقع «معاني ما تقوله في صلاتك» المستقل (مصدره في مستودع hameed9507.github.io/src/maani) =====
@@ -324,7 +325,7 @@ for (const [si, S] of SECTIONS.entries()) {
     h = h.replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${url}">`);
     h = h.replace(/<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${url}og.jpg${e.ogv ? "?v=" + e.ogv : ""}">`);
     h = h.replace(/<meta name="twitter:image" content="[^"]*">/, `<meta name="twitter:image" content="${url}og.jpg${e.ogv ? "?v=" + e.ogv : ""}">`);
-    h = h.replace('<html lang="ar" dir="rtl">', `<html lang="ar" dir="rtl"${t.length >= 16 ? ` class="longt${t.length >= 24 ? ' xlongt' : ''}"` : ''} style="--accent:${e.accent};--btn:${e.btn || e.accent}">`);
+    h = h.replace('<html lang="ar" dir="rtl">', `<html lang="ar" dir="rtl"${t.length >= 16 ? ` class="longt${t.length >= 22 ? ' xlongt' : ''}"` : ''} style="--accent:${e.accent};--btn:${e.btn || e.accent}">`);
     if (MODE === 'trial') { if (!h.includes('name="robots"')) h = h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">'); }
     else h = h.replace('</title>', `</title>\n<link rel="canonical" href="${liveUrlBase + e.id}/">`);
     h = must(h, '</style>', CSS + '</style>');
@@ -336,7 +337,7 @@ for (const [si, S] of SECTIONS.entries()) {
       ? `<a class="arrow" href="../${x.id}/" data-l="${label.replace('الحلقة ', '')}" aria-label="${label}: ${esc(x.title)}">${svg}</a>`
       : `<span class="arrow off" aria-hidden="true">${svg}</span>`;
     const top = `<nav class="pbar" aria-label="السلسلة"><a class="pbrand" href="../"><b>أرِحنا بها</b><small>${S.brand}</small></a><span class="pacts">${SXBTN}<button class="pall" type="button" data-drw aria-expanded="false" aria-controls="drw">${GRID}كل الحلقات</button></span></nav>
-<div class="band phead"><div class="wrap"><div class="titlerow">${arrow(prev, '', 'الحلقة السابقة', AR_R)}<div class="tt"><div class="epno"><span>الحلقة ${ORDW[e.n - 1].replace(/ /g, '\u00A0')}</span>${e.count ? ` <span>· ${esc(e.count)}</span>` : ''}</div><h1${e.n>30&&/ي$/.test(t)?' style="padding-bottom:.2em"':''}>${saw(noLone(t))}</h1></div>${arrow(next, '', 'الحلقة التالية', AR_L)}</div><div class="marc"><div class="arcade" id="arcade" aria-label="حلقات السلسلة"></div></div>${e.ask ? `<p class="pask">${e.askLines ? askLinesHtml(e.askLines, e.askQ) : askHtml(e.ask, S.sub === 'tahara/')}</p>` : ''}</div></div>
+<div class="band phead"><div class="wrap"><div class="titlerow">${arrow(prev, '', 'الحلقة السابقة', AR_R)}<div class="tt"><div class="epno"><span>الحلقة ${ORDW[e.n - 1].replace(/ /g, '\u00A0')}</span>${e.count ? ` <span>· ${esc(e.count)}</span>` : ''}</div><h1${e.n>30&&/ي$/.test(t)?' style="padding-bottom:.2em"':''}>${saw(noLone(t))}</h1></div>${si && !next && e === EPS[EPS.length - 1] ? `<a class="arrow" href="../../shurut/" data-l="التالية" aria-label="الحلقة التالية: شروط الصلاة">${AR_L}</a>` : arrow(next, '', 'الحلقة التالية', AR_L)}</div><div class="marc"><div class="arcade" id="arcade" aria-label="حلقات السلسلة"></div></div>${e.ask ? `<p class="pask">${e.askLines ? askLinesHtml(e.askLines, e.askQ) : askHtml(e.ask, S.sub === 'tahara/')}</p>` : ''}</div></div>
 <script>(function(){var h=document.querySelector('.phead h1');if(!h)return;function fit(){h.style.fontSize='';var s=parseFloat(getComputedStyle(h).fontSize);while(h.scrollWidth>h.clientWidth+1&&s>26){s-=1;h.style.setProperty('font-size',s+'px','important');}}fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('resize',fit);})();</script>
 `;
     const O = OTHER[si];
@@ -360,7 +361,7 @@ document.querySelectorAll('[data-drw]').forEach(function(b){b.addEventListener('
     h = must(h, '<section class="band">\n <div class="wrap">\n  <details class="howto">', '<section class="band howwrap" hidden>\n <div class="wrap">\n  <details class="howto">');
 
     // سطر «تُضاف الحلقات الجديدة…» يخص الصفحة الرئيسية، فلا يظهر في صفحة الحلقة
-    h = must(h, 'تُضاف الحلقات الجديدة إلى هذه الصفحة تباعًا والرابط لا يتغير.</footer>', '</footer>');
+    if (!si) h = must(h, 'تُضاف الحلقات الجديدة إلى هذه الصفحة تباعًا والرابط لا يتغير.</footer>', '</footer>');
     // زخرفة القوس تحت الاسم، بلون الحلقة
     h = must(h, '<div class="credit">إعداد: حميد بن علي هزازي</div>', '<div class="credit">إعداد: حميد بن علي هزازي</div>' + ORN);
 
@@ -402,6 +403,7 @@ document.querySelectorAll('[data-drw]').forEach(function(b){b.addEventListener('
       fs.writeFileSync(path.join(dir, 'waraqa', 'index.html'), WARAQA({ e, quiz: QZ[e.id], brand: S.brand, epLabel: (si ? 'أحكام الطهارة' : 'أحكام الصلاة') + ' · الحلقة ' + ORDW[e.n - 1], url: liveUrlBase + e.id + '/', back: '../', qr: fs.readFileSync(qf, 'utf8'), glue: t => glue(nbp(t)), dark: DARK(e.accent, 6.2), orn: ORN.replace(/var\(--accent\)/g, 'var(--a)').replace('#FFE7A8', '#fff') }));
     }
     fs.mkdirSync(dir, { recursive: true });
+    if (e.id === 'akhta-tahara') h = must(h, '</head>', '<style>.pfold li{text-wrap:balance}@media(max-width:600px){.rvlist li,.rvnotes li{position:relative}.rvlist li .zsh,.rvnotes li:not(.kf) .zsh{position:absolute;inset-inline-end:8px;bottom:8px;margin:0}.rvlist .rby{font-size:min(14px,3.6vw);padding-inline-end:36px}.rvnotes li>i{display:none}.rvnotes li:not(.kf) .np>:last-child{padding-bottom:28px}.rvnotes li.kf{gap:6px}.rvnotes li.kf summary{gap:4px;font-size:16px}.rvnotes li.kf .np{margin-inline:0 -40px}}</style></head>');
     fs.writeFileSync(path.join(dir, 'index.html'), secsFix(h));
     manifest.push({ id: e.id, n: e.n, title: t, ask: e.ask || '', askLines: e.askLines || null, askHl: !!e.askHl, accent: HEX(e.accent), poster: path.join(ROOT, S.sub, e.poster.split('?')[0]), out: path.join(dir, 'og.jpg'), section: S.sub ? 'tahara' : 'salah' });
     built++;

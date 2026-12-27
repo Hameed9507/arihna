@@ -13,9 +13,9 @@ function order(id, k, n) {
   return a;
 }
 // أوراق يزيد فيها سطر أو سؤال على صفحته فتُضيّق فراغاتها وحدها: tq الأسئلة و ts الملخص و tk نموذج الإجابة
-const TIGHT = { jumuah: 'tq', qada: 'tq', tayammum: 'ts tk', usra: 'tk', istinja: 'ts' };
+const TIGHT = { jumuah: 'tq', qada: 'tq', tayammum: 'ts tk', usra: 'tk', istinja: 'ts', 'akhta-tahara': 'tq ts tk' };
 // ملخص طويل: أسطر «تذكّر» متصلة بنقطة بينها كما في المادة المعتمدة، وخطه يبدأ أصغر قليلًا حتى يتسع له وجه واحد
-const FLOW = { istinja: 11.5 };
+const FLOW = { istinja: 11.5, 'akhta-tahara': 11 };
 module.exports = function waraqa({ e, quiz, brand, epLabel, url, back, qr, glue, dark, orn }) {
   const T = t => esc(glue(t).replace(/«[^»]{1,32}»/g, m => m.replace(/ /g, '\u00A0'))).replace(/ﷺ/g, '<span class="saw">ﷺ</span>');
   const opc = q => { const m = Math.max(...q.o.map(x => x.length)); return m <= 16 && q.o.length > 2 ? 'g' + q.o.length : 'w'; };
