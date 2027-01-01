@@ -33,6 +33,7 @@ module.exports = {
   'ijaba':    ['tahiyya', 'jamaah'],
   'sutra':    ['masbuq'],
   'adhan':    ['ijaba', 'safar'],
+  'mawaqit':  ['qada', 'nahy', 'qiyam'],
   // مفتاح الصلاة: أحكام الطهارة
   'shurut-wudu': ['furud-wudu', 'shurut'],
   'furud-wudu':  ['sifat-wudu', 'shurut-wudu'],

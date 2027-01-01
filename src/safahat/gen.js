@@ -7,7 +7,7 @@ const ROOT = path.resolve(__dirname, '../..');
 const MODE = process.argv[2] === 'live' ? 'live' : 'trial';
 const SITE = 'https://hameed9507.github.io/arihna/';
 
-const ORDW = ['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة','التاسعة','العاشرة','الحادية عشرة','الثانية عشرة','الثالثة عشرة','الرابعة عشرة','الخامسة عشرة','السادسة عشرة','السابعة عشرة','الثامنة عشرة','التاسعة عشرة','العشرون','الحادية والعشرون','الثانية والعشرون','الثالثة والعشرون','الرابعة والعشرون','الخامسة والعشرون','السادسة والعشرون','السابعة والعشرون','الثامنة والعشرون','التاسعة والعشرون','الثلاثون','الحادية والثلاثون','الثانية والثلاثون'];
+const ORDW = ['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة','التاسعة','العاشرة','الحادية عشرة','الثانية عشرة','الثالثة عشرة','الرابعة عشرة','الخامسة عشرة','السادسة عشرة','السابعة عشرة','الثامنة عشرة','التاسعة عشرة','العشرون','الحادية والعشرون','الثانية والعشرون','الثالثة والعشرون','الرابعة والعشرون','الخامسة والعشرون','السادسة والعشرون','السابعة والعشرون','الثامنة والعشرون','التاسعة والعشرون','الثلاثون','الحادية والثلاثون','الثانية والثلاثون','الثالثة والثلاثون'];
 const AD = s => String(s).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const KEEP = ['رضي الله عنهما','رضي الله عنها','رضي الله عنه','رسول الله','الشيخ ابن باز','اللجنة الدائمة','ذي الحجة','صلاة الكسوف','صلاة العيد','صلاة الجمعة'];
@@ -404,7 +404,8 @@ document.querySelectorAll('[data-drw]').forEach(function(b){b.addEventListener('
     }
     fs.mkdirSync(dir, { recursive: true });
     if (e.id === 'adhan') h = must(h, '</head>', '<style>.pask{font-size:20px}.pask .al{font-weight:900;word-spacing:.06em}.pask .al:nth-of-type(2){word-spacing:.141em}.pask .al:nth-of-type(3){word-spacing:0;font-size:1em!important;margin-top:0!important}</style></head>');
-    if (e.id === 'akhta-tahara' || e.id === 'adhan') h = must(h, '</head>', '<style>.pfold li{text-wrap:balance}@media(max-width:600px){.rvlist li,.rvnotes li{position:relative}.rvlist li .zsh,.rvnotes li:not(.kf) .zsh{position:absolute;inset-inline-end:8px;bottom:8px;margin:0}.rvlist .rby{font-size:min(14px,3.6vw);padding-inline-end:36px}.rvnotes li>i{display:none}.rvnotes li:not(.kf) .np>:last-child{padding-bottom:28px}.rvnotes li.kf{gap:6px}.rvnotes li.kf summary{gap:4px;font-size:16px}.rvnotes li.kf .np{margin-inline:0 -40px}}</style></head>');
+    if (e.id === 'mawaqit') h = must(h, '</head>', '<style>.pask{font-size:20px}.pask .al{font-weight:900;word-spacing:0.02em}.pask .al:nth-of-type(2){word-spacing:0.065em}.pask .al:nth-of-type(3){word-spacing:0.078em;font-size:1em!important;margin-top:0!important}.rvnotes .np small+p{margin-top:7px;padding-top:7px;border-top:1px dashed var(--line)}</style></head>');
+    if (e.id === 'akhta-tahara' || e.id === 'adhan' || e.id === 'mawaqit') h = must(h, '</head>', '<style>.pfold li{text-wrap:balance}@media(max-width:600px){.rvlist li,.rvnotes li{position:relative}.rvlist li .zsh,.rvnotes li:not(.kf) .zsh{position:absolute;inset-inline-end:8px;bottom:8px;margin:0}.rvlist .rby{font-size:min(14px,3.6vw);padding-inline-end:36px}.rvnotes li>i{display:none}.rvnotes li:not(.kf) .np>:last-child{padding-bottom:28px}.rvnotes li.kf{gap:6px}.rvnotes li.kf summary{gap:4px;font-size:16px}.rvnotes li.kf .np{margin-inline:0 -40px}}</style></head>');
     fs.writeFileSync(path.join(dir, 'index.html'), secsFix(h));
     manifest.push({ id: e.id, n: e.n, title: t, ask: e.ask || '', askLines: e.askLines || null, askHl: !!e.askHl, accent: HEX(e.accent), poster: path.join(ROOT, S.sub, e.poster.split('?')[0]), out: path.join(dir, 'og.jpg'), section: S.sub ? 'tahara' : 'salah' });
     built++;

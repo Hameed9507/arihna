@@ -13,9 +13,9 @@ function order(id, k, n) {
   return a;
 }
 // أوراق يزيد فيها سطر أو سؤال على صفحته فتُضيّق فراغاتها وحدها: tq الأسئلة و ts الملخص و tk نموذج الإجابة
-const TIGHT = { jumuah: 'tq', qada: 'tq', tayammum: 'ts tk', usra: 'tk', istinja: 'ts', 'akhta-tahara': 'tq ts tk', adhan: 'tq ts tk' };
+const TIGHT = { jumuah: 'tq', qada: 'tq', tayammum: 'ts tk', usra: 'tk', istinja: 'ts', 'akhta-tahara': 'tq ts tk', adhan: 'tq ts tk', mawaqit: 'tq tk' };
 // ملخص طويل: أسطر «تذكّر» متصلة بنقطة بينها كما في المادة المعتمدة، وخطه يبدأ أصغر قليلًا حتى يتسع له وجه واحد
-const FLOW = { istinja: 11.5, 'akhta-tahara': 11, adhan: 10.5 };
+const FLOW = { istinja: 11.5, 'akhta-tahara': 11, adhan: 10.5, mawaqit: 10.5 };
 module.exports = function waraqa({ e, quiz, brand, epLabel, url, back, qr, glue, dark, orn }) {
   const T = t => esc(glue(t).replace(/«[^»]{1,32}»/g, m => m.replace(/ /g, '\u00A0'))).replace(/ﷺ/g, '<span class="saw">ﷺ</span>');
   const opc = q => { const m = Math.max(...q.o.map(x => x.length)); return m <= 16 && q.o.length > 2 ? 'g' + q.o.length : 'w'; };
@@ -129,7 +129,7 @@ body.nosum .stu .sum,body.nosum .stu .qr,body.nosum .stu .n1{display:none}.stu .
  .sheet+.sheet{break-before:page}
  .stu:not(.one) .it{columns:2}
  .sum{break-before:page}
-}
+${e.id === 'mawaqit' ? ' .tz{break-before:page;margin-top:0}\n' : ''}}
 </style>
 </head>
 <body${TIGHT[e.id] ? ` class="${TIGHT[e.id]}"` : ''}>
@@ -139,7 +139,7 @@ ${key}
 <script>(function(){var s=document.getElementById('sum'),st=document.querySelector('.stu'),PH=273*96/25.4-16;
 /* تملأ كل صفحة نفسها: يكبر خط الأسئلة ثم خط الملخص حتى تمتلئ الصفحة ولا يتجاوزها */
 function fit(){var b=document.body;b.classList.add('mz');var t=st.getBoundingClientRect().top,q=st.querySelector('.qs'),sm=st.querySelector('.sum'),ft=st.querySelector('.ft');
-function h1(){return (b.classList.contains('nosum')?ft.getBoundingClientRect().bottom:q.getBoundingClientRect().bottom)-t}function h2(){return sm.getBoundingClientRect().height+ft.getBoundingClientRect().height+16}
+function h1(){return (b.classList.contains('nosum')?ft.getBoundingClientRect().bottom:q.getBoundingClientRect().bottom)-t}function h2(){${e.id === 'mawaqit' ? "var z=sm.querySelector('.tz').getBoundingClientRect(),m=sm.getBoundingClientRect();return Math.max(z.top-m.top,m.bottom-z.top+ft.getBoundingClientRect().height+16)}" : "return sm.getBoundingClientRect().height+ft.getBoundingClientRect().height+16}"}
 var f=13.5;st.style.setProperty('--qf',f);if(h1()<=PH){while(f<16){st.style.setProperty('--qf',f+.25);if(h1()>PH)break;f+=.25}}st.style.setProperty('--qf',f);
 var g=${FLOW[e.id] || 12.5};st.classList.remove('one');st.style.setProperty('--sf',g);if(h2()<=PH){while(g<18){var ng=g+.25;st.style.setProperty('--sf',ng);st.classList.toggle('one',ng>=14.5);if(h2()>PH)break;g=ng}}st.style.setProperty('--sf',g);st.classList.toggle('one',g>=14.5);
 b.classList.remove('mz')}
